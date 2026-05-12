@@ -47,6 +47,7 @@ Requires:
 - macOS or Linux
 - Python 3.12+ (uv will install if needed)
 - [`uv`](https://docs.astral.sh/uv/) 0.7+
+- [`gitleaks`](https://github.com/gitleaks/gitleaks) (for pre-commit secret scanning): `brew install gitleaks`
 
 One-shot:
 
@@ -64,6 +65,23 @@ cp config/settings.dev.toml.example config/settings.dev.toml
 uv run alembic upgrade head
 uv run aeo --help
 ```
+
+Wire pre-commit hooks (one-time, after clone):
+
+```bash
+uv run pre-commit install
+```
+
+## Secret scanning
+
+[gitleaks](https://github.com/gitleaks/gitleaks) runs on every commit via pre-commit and scans staged changes against the default ruleset plus the project allowlists in [`.gitleaks.toml`](.gitleaks.toml). Manual scans:
+
+```bash
+make gitleaks         # full git-history scan
+gitleaks dir          # working-tree scan
+```
+
+If a real false positive trips the hook (e.g. a new model ID), add a minimal allowlist block to `.gitleaks.toml` — never disable a rule globally. If gitleaks flags a real secret you committed, rotate it before doing anything else; rewriting history alone does not invalidate a leaked key.
 
 ## Phase status
 

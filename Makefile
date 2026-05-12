@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help bootstrap test lint typecheck check clean migrate live-record
+.PHONY: help bootstrap test lint typecheck check clean migrate live-record gitleaks
 
 help: ## Show available targets
 	@awk 'BEGIN {FS = ":.*?## "} /^[a-zA-Z_-]+:.*?## / {printf "  %-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -24,7 +24,14 @@ format: ## Auto-format with ruff
 typecheck: ## Run mypy strict
 	uv run mypy src/aeo
 
-check: lint typecheck test ## Run all gates (lint + types + tests)
+check: lint typecheck test gitleaks ## Run all gates (lint + types + tests + secret scan)
+
+gitleaks: ## Scan full git history for leaked secrets
+	@command -v gitleaks >/dev/null 2>&1 || { \
+		echo "gitleaks not installed. Install: brew install gitleaks"; \
+		exit 1; \
+	}
+	gitleaks git --no-banner --config .gitleaks.toml
 
 migrate: ## Run alembic upgrade head
 	uv run alembic upgrade head

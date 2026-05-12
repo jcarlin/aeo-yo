@@ -33,9 +33,16 @@ repos:
         pass_filenames: false
         stages: [pre-commit]
 
+      - id: gitleaks
+        name: gitleaks (scan staged changes for secrets)
+        entry: gitleaks git --staged --redact --no-banner --config .gitleaks.toml
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]
+
       - id: tdd-discipline-reminder
         name: TDD reminder (advisory)
-        entry: bash -c 'echo "TDD reminder: did you write the failing test BEFORE the implementation it tests? See docs/PLAN.md Section 3."'
+        entry: "bash -c 'echo \"TDD reminder: did you write the failing test BEFORE the implementation it tests? See docs/PLAN.md Section 3.\"'"
         language: system
         always_run: true
         pass_filenames: false

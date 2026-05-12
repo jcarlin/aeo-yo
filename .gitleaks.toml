@@ -1,0 +1,58 @@
+# Gitleaks configuration for AEO Platform.
+#
+# Run locally:   make gitleaks            (full git history scan)
+#                gitleaks dir              (working-tree scan)
+# Pre-commit:    runs `gitleaks protect --staged` on every commit.
+#
+# Extends the upstream default ruleset so all built-in detectors stay active.
+# Add only project-specific allowlists here — never weaken a rule globally.
+
+[extend]
+useDefault = true
+
+# ---------------------------------------------------------------------------
+# Global allowlist — paths and patterns that are NOT secrets.
+# Per gitleaks v8: a finding must match ALL conditions in an allowlist block
+# (default condition = "AND") to be suppressed, so each false-positive class
+# gets its own block.
+# ---------------------------------------------------------------------------
+
+# Model identifiers (Anthropic, OpenAI, Google, Perplexity) trip the
+# entropy-based generic-api-key rule. They are public product names, not
+# credentials.
+[[allowlists]]
+description = "LLM model identifiers used in config and docs"
+regexes = [
+  '''claude-(opus|sonnet|haiku)-[0-9-]+''',
+  '''gpt-[0-9a-z.\-]+''',
+  '''gemini-[0-9a-z.\-]+''',
+  '''sonar(-pro)?''',
+]
+
+# Placeholder API keys in the committed env template.
+[[allowlists]]
+description = ".env.example placeholder values"
+paths = ['''^\.env\.example$''']
+
+# uv lockfile contains content hashes that look like high-entropy secrets.
+[[allowlists]]
+description = "Python lockfile hashes"
+paths = ['''^uv\.lock$''']
+
+# VCR cassettes are committed but must be scrubbed before commit (see
+# tests/conftest.py). Allowlist the directory but NOT the file extensions
+# globally — accidental cassettes outside this path should still be caught.
+[[allowlists]]
+description = "Scrubbed VCR cassette fixtures"
+paths = ['''^tests/fixtures/cassettes/''']
+
+# Reference docs the user dropped into the repo root (PRD, brief, marketing
+# HTML). They are vendored reading material, not code we control.
+[[allowlists]]
+description = "Vendored reference docs at repo root"
+paths = [
+  '''^AEO-Platform-PRD\.md$''',
+  '''^AEO-Agency-Brief\.pdf$''',
+  '''^citationos-doc2-tech-stack\.html$''',
+  '''^ovation-.*\.html$''',
+]
