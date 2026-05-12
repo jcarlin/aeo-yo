@@ -199,7 +199,27 @@ def analyze(
     judge_sample_rate: float = typer.Option(1.0, "--judge-sample-rate"),
 ) -> None:
     """LLM-as-judge analysis of simulation responses."""
-    _not_yet(4, "aeo analyze")
+    from aeo.analyze.runner import AnalyzeRunNotFound
+    from aeo.cli_render import render_analysis_results
+    from aeo.observe.budget import BudgetExceeded
+    from aeo.orchestrate import driver
+    from aeo.simulate.exceptions import ProviderAuthError
+
+    try:
+        returned_run_id, result = asyncio.run(
+            driver.run_analyze(run_id=run_id, judge_sample_rate=judge_sample_rate)
+        )
+    except AnalyzeRunNotFound as e:
+        console.print(f"[red]not found:[/red] {e}")
+        raise typer.Exit(code=2) from e
+    except ProviderAuthError as e:
+        console.print(f"[red]auth failed:[/red] {e}")
+        raise typer.Exit(code=2) from e
+    except BudgetExceeded as e:
+        console.print(f"[red]budget exceeded:[/red] {e}")
+        raise typer.Exit(code=2) from e
+
+    render_analysis_results(returned_run_id, result, console)
 
 
 @app.command()

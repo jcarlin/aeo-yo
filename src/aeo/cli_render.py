@@ -6,9 +6,12 @@ functions. All rendering (formatting, loops, status-color mapping) lives here.
 
 from __future__ import annotations
 
+from collections import Counter
+
 from rich.console import Console
 
 from aeo.simulate.runner import RunSimulateResult
+from aeo.types.analyze import AnalyzeResult
 from aeo.types.audit import AuditResult
 from aeo.types.crawl import CrawlResult
 
@@ -40,6 +43,36 @@ def render_audit_result(run_id: str, result: AuditResult, console: Console) -> N
             f"  [{color}]{cr.status:<4}[/{color}] "
             f"{cr.checker_id:<20} {cr.points_earned:>5.1f}/{cr.points_possible:.0f}"
         )
+
+
+def render_analysis_results(run_id: str, result: AnalyzeResult, console: Console) -> None:
+    """Render an analyze run's headline numbers + hallucination + competitor tables."""
+    total = len(result.analyses)
+    appeared = sum(1 for a in result.analyses if a.appeared)
+    console.print(
+        f"[green]analyze complete[/green] run_id={run_id} "
+        f"appeared={appeared}/{total} judged={result.n_judged} "
+        f"heuristic_only={result.n_heuristic_only} "
+        f"judge_cost=${result.judge_cost_usd:.4f}"
+    )
+    if result.errors:
+        console.print(f"[yellow]errors:[/yellow] {len(result.errors)}")
+
+    hallucinations_by_type: Counter[str] = Counter(
+        h.claim_type for a in result.analyses for h in a.hallucinations
+    )
+    if hallucinations_by_type:
+        console.print("\n[bold]hallucinations[/bold]")
+        for claim_type, count in hallucinations_by_type.most_common():
+            console.print(f"  {claim_type:<10} {count}")
+
+    competitor_freq: Counter[str] = Counter(
+        c.name for a in result.analyses for c in a.competitors_mentioned
+    )
+    if competitor_freq:
+        console.print("\n[bold]top competitors[/bold]")
+        for name, count in competitor_freq.most_common(10):
+            console.print(f"  {count:>3}  {name}")
 
 
 def render_simulate_result(run_id: str, result: RunSimulateResult, console: Console) -> None:
