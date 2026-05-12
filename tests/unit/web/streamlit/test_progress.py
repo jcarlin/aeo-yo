@@ -66,6 +66,42 @@ def test_parse_call_failed_returns_error() -> None:
     assert event.status == "error"
 
 
+def test_parse_analyze_start_returns_analyze_running() -> None:
+    event = LogTailParser(run_id=RUN_ID).parse_line(_line("analyze_run_starting"))
+    assert event == ProgressEvent(phase=Phase.ANALYZE, status="running", detail="")
+
+
+def test_parse_analyze_judge_persisted_includes_model_id() -> None:
+    event = LogTailParser(run_id=RUN_ID).parse_line(
+        _line("analyze_judge_call_persisted", model_id="claude-haiku-4-5")
+    )
+    assert event is not None
+    assert event.phase is Phase.ANALYZE
+    assert event.status == "running"
+    assert "claude-haiku-4-5" in event.detail
+
+
+def test_parse_analyze_judge_failed_returns_error() -> None:
+    event = LogTailParser(run_id=RUN_ID).parse_line(
+        _line("analyze_judge_call_failed", error="judge timeout")
+    )
+    assert event is not None
+    assert event.phase is Phase.ANALYZE
+    assert event.status == "error"
+    assert "judge timeout" in event.detail
+
+
+def test_parse_analyze_complete_returns_done_with_both_counts() -> None:
+    event = LogTailParser(run_id=RUN_ID).parse_line(
+        _line("analyze_complete", n_judged=8, n_heuristic_only=4)
+    )
+    assert event is not None
+    assert event.phase is Phase.ANALYZE
+    assert event.status == "done"
+    assert "8" in event.detail
+    assert "4" in event.detail
+
+
 def test_other_run_id_returns_none() -> None:
     """Events from a different run_id must not bleed into this parser."""
     event = LogTailParser(run_id=RUN_ID).parse_line(

@@ -27,7 +27,7 @@ PAGES: dict[str, str] = {
 def main() -> None:
     st.set_page_config(page_title="AEO local UI", page_icon=":bar_chart:", layout="wide")
     st.sidebar.title("AEO")
-    st.sidebar.caption("local UI · phases 0-3")
+    st.sidebar.caption("local UI · phases 0-4")
 
     nav_key = "nav_choice"
     if nav_key not in st.session_state:

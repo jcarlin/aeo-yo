@@ -56,18 +56,27 @@ def _render_run_list() -> None:
         return
 
     st.write(f"{len(rows)} run(s)")
+    header_cols = st.columns([3, 1, 1.5, 1.2, 1, 1, 1, 1])
+    for label, col in zip(
+        ["Domain", "Vertical", "Started", "Status", "Score", "Sims", "Analyzed", "Cost"],
+        header_cols,
+        strict=True,
+    ):
+        col.caption(label)
     for r in rows:
         status_icon = _status_icon(r)
         score_str = f"{r['score']:.0f}" if r["score"] is not None else "—"
         cost_str = f"${r['cost_usd']:.4f}" if r["cost_usd"] else "—"
-        cols = st.columns([3, 1, 1.5, 1, 1, 1, 1])
+        analyzed_str = str(r["analysis_count"]) if r["analysis_count"] else "—"
+        cols = st.columns([3, 1, 1.5, 1.2, 1, 1, 1, 1])
         cols[0].write(f"**{r['domain']}**")
         cols[1].write(r["vertical"] or "—")
         cols[2].write(r["started_at"].strftime("%Y-%m-%d %H:%M") if r["started_at"] else "—")
         cols[3].write(f"{status_icon} {r['status']}")
         cols[4].write(score_str)
         cols[5].write(str(r["sim_count"]))
-        cols[6].write(cost_str)
+        cols[6].write(analyzed_str)
+        cols[7].write(cost_str)
         if st.button("Inspect", key=f"inspect_{r['run_id']}"):
             st.query_params["run_id"] = r["run_id"]
             st.rerun()
@@ -100,9 +109,7 @@ def _render_run_detail(run_id: str) -> None:
         )
         sim_ids = [s.id for s in sims]
         analyses: list[AnalysisRow] = (
-            session.query(AnalysisRow)
-            .filter(AnalysisRow.simulation_id.in_(sim_ids))
-            .all()
+            session.query(AnalysisRow).filter(AnalysisRow.simulation_id.in_(sim_ids)).all()
             if sim_ids
             else []
         )
@@ -334,10 +341,11 @@ def _render_analyze_tab(
             key="analysis_inspect_idx",
         )
         chosen = analyses[int(idx)]
-        st.write(f"**appeared**: {chosen.appeared} · **rank**: {chosen.rank} · "
-                 f"**citation_type**: {chosen.citation_type}")
-        st.write(f"**judge**: {chosen.judge_model} · "
-                 f"**cost**: ${chosen.judge_cost_usd}")
+        st.write(
+            f"**appeared**: {chosen.appeared} · **rank**: {chosen.rank} · "
+            f"**citation_type**: {chosen.citation_type}"
+        )
+        st.write(f"**judge**: {chosen.judge_model} · **cost**: ${chosen.judge_cost_usd}")
         if chosen.context_snippet:
             st.caption(chosen.context_snippet)
         with st.expander("Full analysis JSON"):
@@ -355,6 +363,8 @@ def _render_errors_tab(run: RunRow) -> None:
 
 
 def _status_icon(row: dict[str, Any]) -> str:
+    if row["analysis_count"] > 0:
+        return ":sparkles:"
     if row["audit_id"] is not None:
         return ":white_check_mark:"
     if row["crawl_id"] is not None:
@@ -377,6 +387,12 @@ def _list_run_summaries() -> list[dict[str, Any]]:
             crawl = session.query(CrawlRow).filter(CrawlRow.run_id == run.id).first()
             audit = session.query(AuditRow).filter(AuditRow.run_id == run.id).first()
             sim_count = session.query(SimulationRow).filter(SimulationRow.run_id == run.id).count()
+            analysis_count = (
+                session.query(AnalysisRow)
+                .join(SimulationRow, AnalysisRow.simulation_id == SimulationRow.id)
+                .filter(SimulationRow.run_id == run.id)
+                .count()
+            )
             biz: BusinessRow = run.business
             summaries.append(
                 {
@@ -384,9 +400,10 @@ def _list_run_summaries() -> list[dict[str, Any]]:
                     "domain": biz.domain,
                     "vertical": biz.vertical,
                     "started_at": run.started_at,
-                    "status": _status_label(run, audit, crawl),
+                    "status": _status_label(run, audit, crawl, analysis_count),
                     "score": audit.score_total if audit is not None else None,
                     "sim_count": sim_count,
+                    "analysis_count": analysis_count,
                     "cost_usd": float(run.cost_total_usd or 0),
                     "audit_id": audit.id if audit is not None else None,
                     "crawl_id": crawl.id if crawl is not None else None,
@@ -395,9 +412,13 @@ def _list_run_summaries() -> list[dict[str, Any]]:
         return summaries
 
 
-def _status_label(run: RunRow, audit: AuditRow | None, crawl: CrawlRow | None) -> str:
+def _status_label(
+    run: RunRow, audit: AuditRow | None, crawl: CrawlRow | None, analysis_count: int
+) -> str:
     if run.errors_json:
         return "errored"
+    if analysis_count > 0:
+        return "analyzed"
     if audit is not None:
         return "audit done"
     if crawl is not None:

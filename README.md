@@ -74,7 +74,7 @@ uv run pre-commit install
 
 ## Usage
 
-The `aeo` CLI exposes one subcommand per pipeline phase. Phases 1–3 are wired; later phases (`analyze`, `remediate`, `report`, …) exit with code 2 and a "implemented in phase N" hint.
+The `aeo` CLI exposes one subcommand per pipeline phase. Phases 1–4 are wired; later phases (`remediate`, `report`, …) exit with code 2 and a "implemented in phase N" hint.
 
 ### Environment
 
@@ -150,6 +150,23 @@ Cost discipline:
 - All four provider clients (Anthropic, OpenAI, Perplexity, Gemini) skip with a warn-log if their key is absent; `NoUsableLLMClientsError` only fires when *no* requested model has a key.
 - `data/logs/spend.jsonl` is an append-only audit trail of every paid call.
 
+### `aeo analyze` — Phase 4
+
+LLM-as-judge over an existing run's simulations. Re-judges idempotently (delete-then-insert), so re-running is safe.
+
+```bash
+uv run aeo analyze --run-id <run_id_from_simulate>
+```
+
+Useful flags:
+
+| Flag | Effect |
+|---|---|
+| `--run-id` | **Required.** The simulate run to analyze. |
+| `--judge-sample-rate 0.5` | Fraction of `SimulationRow`s to send to the judge (default 1.0). Non-sampled rows get heuristic-only verdicts (no LLM cost). |
+
+Prereqs: at least one `aeo simulate` run for the same `run_id`. Output lands as `AnalysisRow` + `CompetitorMentionRow` + `HallucinationRow` joined back to each `SimulationRow.id`. Headline numbers (appeared count, judged count, hallucinations, top competitors) print via `cli_render.render_analysis_results`.
+
 ### `aeo resume` — recover an interrupted run
 
 ```bash
@@ -173,8 +190,8 @@ Four pages, accessible via the sidebar:
 
 | Page | What it does |
 |---|---|
-| **All Runs** | Lists every persisted run; click into a run to drill down through Crawl / Audit / Simulate / Errors sub-tabs. |
-| **Run Pipeline** | Three trigger cards (crawl / audit / simulate) backed by `aeo.orchestrate.driver`. Long ops run in a daemon thread; live progress polled from the structured log. |
+| **All Runs** | Lists every persisted run with sim count, analyzed count, and a status badge that promotes to ✨ once a run has analyses. Click into a run to drill through Crawl / Audit / Simulate / Analyze / Errors sub-tabs. |
+| **Run Pipeline** | Four trigger cards (crawl / audit / simulate / analyze) backed by `aeo.orchestrate.driver`. Long ops run in a daemon thread; live progress polled from the structured log. |
 | **Resume** | Lists runs that started but never produced an `AuditRow` and still have a LangGraph checkpoint on disk. One-click resume. |
 | **Models & Costs** | Read-only view of `config/models.yaml` plus a cost calculator (N queries × M models, defaults match `estimate_simple`). |
 
@@ -203,7 +220,7 @@ The build progresses through phases tracked in `docs/PLAN.md`.
 | 1 — Crawl + orchestrator | done | 7-platform registry, render-mode pair, LangGraph DAG with checkpoint resume |
 | 2 — Audit | done | 10 checkers, 100-point rubric, deterministic scoring |
 | 3 — Simulate | done | 4 LLM clients (Claude / GPT / Perplexity / Gemini), concurrent runner, budget pre-flight, snapshot-then-DB atomicity, CLI |
-| 4 — Analyze | next | LLM-as-judge over simulation responses, hallucination detection |
+| 4 — Analyze | done | LLM-as-judge over simulation responses, heuristic + judge fan-in, idempotent re-runs, hallucination + competitor detection |
 | 5 — Competitive intel | future | Cross-run leaderboards |
 | 6 — Remediate | future | Generate deploy-ready assets (llms.txt, robots.txt, schema, …) |
 | 7 — Report | future | Sales-grade PDF reports |

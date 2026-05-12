@@ -191,9 +191,7 @@ def _analyze_card() -> None:
     judge_model_id = settings.analyze.judge_model
     judge_spec = models_cfg.get(judge_model_id)
     if judge_spec is None:
-        st.error(
-            f"settings.analyze.judge_model = {judge_model_id!r} not in config/models.yaml"
-        )
+        st.error(f"settings.analyze.judge_model = {judge_model_id!r} not in config/models.yaml")
         return
 
     prefill = st.query_params.get("prefill_run") or st.query_params.get("run_id") or ""
