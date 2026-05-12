@@ -12,11 +12,12 @@ UnregisteredPlatformError rather than silently degrading.
 from __future__ import annotations
 
 from collections import deque
-from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Protocol
+from typing import Protocol, runtime_checkable
 from urllib.parse import urljoin, urlparse
+
+from pydantic import BaseModel, ConfigDict, Field
 
 from aeo.crawl import ground_truth, parse, snapshot
 from aeo.crawl.antibot import detect_antibot
@@ -30,20 +31,26 @@ from aeo.types.crawl import CrawlResult, PageSnapshot
 log = get_logger(__name__)
 
 
-@dataclass(slots=True)
-class RawFetch:
+class RawFetch(BaseModel):
     """The raw response from a fetcher."""
+
+    model_config = ConfigDict(extra="forbid")
 
     url: str
     html: str
     status_code: int
     rendered: bool
     fetch_duration_ms: int = 0
-    headers: dict[str, str] = field(default_factory=dict)
+    headers: dict[str, str] = Field(default_factory=dict)
 
 
+@runtime_checkable
 class Fetcher(Protocol):
-    """Anything that can fetch a URL with or without JS rendering."""
+    """Anything that can fetch a URL with or without JS rendering.
+
+    `@runtime_checkable` so that Pydantic models embedding Fetcher fields
+    (e.g. `ProductionFetcher`) can validate via isinstance.
+    """
 
     async def fetch(self, url: str, *, render: bool) -> RawFetch | None: ...
 
@@ -58,14 +65,15 @@ AUX_FILE_BASENAMES: tuple[str, ...] = (
 )
 
 
-@dataclass(slots=True)
-class FileFetcher:
+class FileFetcher(BaseModel):
     """Deterministic in-test fetcher reading HTML from fixture dirs.
 
     Also serves auxiliary text files (robots.txt, llms.txt, AGENTS.md,
     sitemap.xml, agent-permissions.json) from the same fixture directory
     when their URL path matches a known aux basename.
     """
+
+    model_config = ConfigDict(extra="forbid")
 
     url_to_fixture_dir: dict[str, Path]
 

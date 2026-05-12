@@ -50,7 +50,9 @@ def test_pure_spa_zero_score() -> None:
     result = ssr.check(crawl)
     assert math.isclose(result.points_earned, 0.0)
     assert result.status == "fail"
-    assert any("javascript" in f.message.lower() or "js" in f.message.lower() for f in result.findings)
+    assert any(
+        "javascript" in f.message.lower() or "js" in f.message.lower() for f in result.findings
+    )
 
 
 def test_partial_ssr_half_score() -> None:

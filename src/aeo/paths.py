@@ -14,28 +14,28 @@ from aeo.config import settings
 
 def data_dir() -> Path:
     """Root for runtime data (DB, snapshots, logs). Created if missing."""
-    p = Path(settings.paths.data_dir).resolve()
+    p = settings.paths.data_dir.resolve()
     p.mkdir(parents=True, exist_ok=True)
     return p
 
 
 def output_dir() -> Path:
     """Root for client-facing artifacts (PDFs, asset bundles). Created if missing."""
-    p = Path(settings.paths.output_dir).resolve()
+    p = settings.paths.output_dir.resolve()
     p.mkdir(parents=True, exist_ok=True)
     return p
 
 
 def snapshot_dir() -> Path:
     """Root for per-run snapshot blobs (HTML, raw LLM responses)."""
-    p = Path(settings.paths.snapshot_dir).resolve()
+    p = settings.paths.snapshot_dir.resolve()
     p.mkdir(parents=True, exist_ok=True)
     return p
 
 
 def log_dir() -> Path:
     """Root for structured JSON logs."""
-    p = Path(settings.paths.log_dir).resolve()
+    p = settings.paths.log_dir.resolve()
     p.mkdir(parents=True, exist_ok=True)
     return p
 

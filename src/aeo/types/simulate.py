@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 from decimal import Decimal
 from functools import cached_property
+from pathlib import Path
 from typing import Any, Literal
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
@@ -56,6 +57,6 @@ class ModelResponse(BaseModel):
     output_tokens: int = 0
     cost_usd: Decimal = Decimal("0")
     latency_ms: int = 0
-    raw_response_path: str  # Filesystem path to full JSON snapshot
+    raw_response_path: Path  # Filesystem path to full JSON snapshot
     run_at: AwareDatetime
     raw: dict[str, Any] = Field(default_factory=dict)  # Provider response (for audit)

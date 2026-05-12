@@ -104,7 +104,7 @@ def _score_page(page: PageSnapshot) -> tuple[float, set[str]]:
     else:
         problems.add("skip")
 
-    body = (page.markdown or "")
+    body = page.markdown or ""
     if sum(1 for c in body if not c.isspace()) >= _SUBSTANTIVE_BODY_CHARS:
         score += 3.0
     else:

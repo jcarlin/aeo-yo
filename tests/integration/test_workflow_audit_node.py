@@ -39,7 +39,7 @@ def _state(run_id: str, fixture: str) -> WorkflowState:
 
 
 async def test_audit_node_runs_after_crawl(tmp_data_dir: Path) -> None:
-    fetcher = FileFetcher({"https://wordpress.example/": FIXTURES / "wordpress"})
+    fetcher = FileFetcher(url_to_fixture_dir={"https://wordpress.example/": FIXTURES / "wordpress"})
     checkpoint_path = tmp_data_dir / "checkpoints.sqlite"
 
     async with workflow.build_graph(
@@ -61,7 +61,7 @@ async def test_audit_node_runs_after_crawl(tmp_data_dir: Path) -> None:
 
 
 async def test_audit_node_checkpoint_recoverable(tmp_data_dir: Path) -> None:
-    fetcher = FileFetcher({"https://raw_html.example/": FIXTURES / "raw_html"})
+    fetcher = FileFetcher(url_to_fixture_dir={"https://raw_html.example/": FIXTURES / "raw_html"})
     checkpoint_path = tmp_data_dir / "checkpoints.sqlite"
     cfg = {"configurable": {"thread_id": "run-audit-2"}}
 
@@ -87,7 +87,7 @@ async def test_resume_between_crawl_and_audit_completes(
     tmp_data_dir: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Crawl checkpoints succeed; audit fails first time. Resuming re-runs audit only."""
-    fetcher = FileFetcher({"https://wordpress.example/": FIXTURES / "wordpress"})
+    fetcher = FileFetcher(url_to_fixture_dir={"https://wordpress.example/": FIXTURES / "wordpress"})
     checkpoint_path = tmp_data_dir / "checkpoints.sqlite"
     cfg = {"configurable": {"thread_id": "run-audit-resume"}}
 

@@ -45,7 +45,9 @@ async def run_crawl(
     with bind_run_id(run_id, module="orchestrate.driver"):
         log.info("crawl_run_starting", url=url, run_id=run_id, vertical=vertical)
         with get_session() as session:
-            business = _upsert_business(session, domain=domain, vertical=vertical, city=city, state=state)
+            business = _upsert_business(
+                session, domain=domain, vertical=vertical, city=city, state=state
+            )
             session.add(RunRow(id=run_id, business_id=business.id))
             session.flush()
             business_id = business.id
@@ -182,9 +184,7 @@ def _upsert_business(
     state: str | None,
 ) -> BusinessRow:
     """Idempotent business row creation. Same domain -> same row across runs."""
-    existing: BusinessRow | None = (
-        session.query(BusinessRow).filter_by(domain=domain).one_or_none()
-    )
+    existing: BusinessRow | None = session.query(BusinessRow).filter_by(domain=domain).one_or_none()
     if existing is not None:
         return existing
     row = BusinessRow(domain=domain, name=domain, vertical=vertical, city=city, state=state)

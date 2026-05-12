@@ -20,9 +20,7 @@ _CF_HTML_SIGNATURES = (
     re.compile(r"DDoS protection by\s*<a[^>]*cloudflare", re.IGNORECASE),
 )
 
-_DATADOME_SIGNATURES = (
-    re.compile(r"datadome", re.IGNORECASE),
-)
+_DATADOME_SIGNATURES = (re.compile(r"datadome", re.IGNORECASE),)
 
 
 class AntiBotBlock(BaseModel):
@@ -37,7 +35,9 @@ class AntiBotBlock(BaseModel):
 
 
 def _server_is(headers: dict[str, str], needle: str) -> bool:
-    return any(name.lower() == "server" and needle in value.lower() for name, value in headers.items())
+    return any(
+        name.lower() == "server" and needle in value.lower() for name, value in headers.items()
+    )
 
 
 def _has_header(headers: dict[str, str], name: str) -> bool:
@@ -62,7 +62,11 @@ def _detect_cloudflare(html: str, status_code: int, headers: dict[str, str]) -> 
             platform="cloudflare",
             signal=f"status {status_code} with cloudflare server/cf-mitigated header",
             status_code=status_code,
-            raw_evidence={"headers": {k: v for k, v in headers.items() if k.lower().startswith(("cf", "server"))}},
+            raw_evidence={
+                "headers": {
+                    k: v for k, v in headers.items() if k.lower().startswith(("cf", "server"))
+                }
+            },
         )
     return None
 
@@ -93,4 +97,6 @@ def detect_antibot(
 ) -> AntiBotBlock | None:
     """Return an AntiBotBlock if the page is a known challenge surface, else None."""
     headers = headers or {}
-    return _detect_cloudflare(html, status_code, headers) or _detect_datadome(html, status_code, headers)
+    return _detect_cloudflare(html, status_code, headers) or _detect_datadome(
+        html, status_code, headers
+    )

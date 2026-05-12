@@ -39,10 +39,10 @@ def tmp_data_dir(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     # Monkey-patch the settings module's paths config
     from aeo import config as cfg
 
-    monkeypatch.setattr(cfg.settings.paths, "data_dir", str(data))
-    monkeypatch.setattr(cfg.settings.paths, "output_dir", str(output))
-    monkeypatch.setattr(cfg.settings.paths, "snapshot_dir", str(snapshots))
-    monkeypatch.setattr(cfg.settings.paths, "log_dir", str(logs))
+    monkeypatch.setattr(cfg.settings.paths, "data_dir", data)
+    monkeypatch.setattr(cfg.settings.paths, "output_dir", output)
+    monkeypatch.setattr(cfg.settings.paths, "snapshot_dir", snapshots)
+    monkeypatch.setattr(cfg.settings.paths, "log_dir", logs)
     return tmp_path
 
 

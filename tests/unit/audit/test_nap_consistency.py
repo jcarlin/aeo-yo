@@ -23,14 +23,14 @@ from .conftest import make_crawl, make_page
 
 def test_no_nap_signals_warns() -> None:
     page = make_page(json_ld=[])
-    result = nap_consistency.check(
-        make_crawl(pages=[page], business_facts=BusinessFacts())
-    )
+    result = nap_consistency.check(make_crawl(pages=[page], business_facts=BusinessFacts()))
     assert result.checker_id == "nap_consistency"
     assert result.points_possible == 10.0
     assert result.points_earned == 0.0
     assert result.status == "warn"
-    assert any("no nap" in f.message.lower() or "absent" in f.message.lower() for f in result.findings)
+    assert any(
+        "no nap" in f.message.lower() or "absent" in f.message.lower() for f in result.findings
+    )
 
 
 def test_consistent_nap_across_sources_full_score() -> None:

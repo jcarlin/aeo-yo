@@ -94,6 +94,12 @@ select = [
   "RET", # returns
   "TRY", # tryceratops (catches blind except + raise NotImplementedError patterns)
   "BLE", # blind-except
+  # PLR0915 (too-many-statements, default 50) — catches >50 LOC functions per
+  # the May 2026 quality-sweep findings (audit checker `check()` bodies and
+  # `crawl_site`). PLR0913 deliberately omitted: the keyword-only driver
+  # signatures (`run_crawl(*, url, vertical, city, state, fetcher, ...)`)
+  # routinely exceed 5 params by design.
+  "PLR0915",
 ]
 ignore = [
   "E501",   # line length (formatter handles)

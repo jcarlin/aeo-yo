@@ -33,7 +33,7 @@ def _state_for(fixture: str, run_id: str) -> WorkflowState:
 
 
 async def test_crawl_node_runs_via_orchestrator_and_returns_result(tmp_data_dir: Path) -> None:
-    fetcher = FileFetcher({"https://wordpress.example/": FIXTURES / "wordpress"})
+    fetcher = FileFetcher(url_to_fixture_dir={"https://wordpress.example/": FIXTURES / "wordpress"})
     checkpoint_path = tmp_data_dir / "checkpoints.sqlite"
 
     async with workflow.build_graph(
@@ -52,7 +52,7 @@ async def test_crawl_node_runs_via_orchestrator_and_returns_result(tmp_data_dir:
 
 async def test_crawl_node_checkpoint_recoverable(tmp_data_dir: Path) -> None:
     """After the run completes, the SqliteSaver retains state we can re-read."""
-    fetcher = FileFetcher({"https://raw_html.example/": FIXTURES / "raw_html"})
+    fetcher = FileFetcher(url_to_fixture_dir={"https://raw_html.example/": FIXTURES / "raw_html"})
     checkpoint_path = tmp_data_dir / "checkpoints.sqlite"
     config = {"configurable": {"thread_id": "run-raw-1"}}
 

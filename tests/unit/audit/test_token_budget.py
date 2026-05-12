@@ -43,7 +43,9 @@ def test_bloated_band() -> None:
     pages = [make_page(token_count=12000)]
     result = token_budget.check(make_crawl(pages=pages))
     assert math.isclose(result.points_earned, 3.0)
-    assert any("bloat" in f.message.lower() or "token" in f.message.lower() for f in result.findings)
+    assert any(
+        "bloat" in f.message.lower() or "token" in f.message.lower() for f in result.findings
+    )
 
 
 def test_extreme_bloat_zero() -> None:
@@ -70,7 +72,9 @@ def test_bloated_page_surfaces_individual_finding() -> None:
         make_page(url="https://x.com/ok", token_count=2000),
     ]
     result = token_budget.check(make_crawl(pages=pages))
-    bloated_findings = [f for f in result.findings if "bloat" in f.location or "x.com/bloat" in f.location]
+    bloated_findings = [
+        f for f in result.findings if "bloat" in f.location or "x.com/bloat" in f.location
+    ]
     assert bloated_findings
 
 

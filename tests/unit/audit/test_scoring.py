@@ -47,11 +47,7 @@ def test_score_total_sums_check_results() -> None:
     from aeo.types.audit import CheckResult
 
     results = [
-        CheckResult(
-            checker_id="x", points_earned=7.0, points_possible=10.0, status="warn"
-        ),
-        CheckResult(
-            checker_id="y", points_earned=3.0, points_possible=5.0, status="warn"
-        ),
+        CheckResult(checker_id="x", points_earned=7.0, points_possible=10.0, status="warn"),
+        CheckResult(checker_id="y", points_earned=3.0, points_possible=5.0, status="warn"),
     ]
     assert math.isclose(scoring.total_points(results), 10.0)

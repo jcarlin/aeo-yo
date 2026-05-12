@@ -24,7 +24,7 @@ FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "sites"
 async def test_run_crawl_persists_business_run_and_crawl_rows(
     in_memory_db: Session, tmp_data_dir: Path
 ) -> None:
-    fetcher = FileFetcher({"https://wordpress.example/": FIXTURES / "wordpress"})
+    fetcher = FileFetcher(url_to_fixture_dir={"https://wordpress.example/": FIXTURES / "wordpress"})
 
     run_id, crawl_result = await driver.run_crawl(
         url="https://wordpress.example/",
@@ -49,11 +49,9 @@ async def test_run_crawl_persists_business_run_and_crawl_rows(
 
 
 @pytest.mark.usefixtures("tmp_data_dir")
-async def test_run_crawl_idempotent_business_row(
-    in_memory_db: Session, tmp_data_dir: Path
-) -> None:
+async def test_run_crawl_idempotent_business_row(in_memory_db: Session, tmp_data_dir: Path) -> None:
     """Two crawls on the same domain create 2 runs but only 1 business."""
-    fetcher = FileFetcher({"https://wordpress.example/": FIXTURES / "wordpress"})
+    fetcher = FileFetcher(url_to_fixture_dir={"https://wordpress.example/": FIXTURES / "wordpress"})
     await driver.run_crawl(
         url="https://wordpress.example/",
         vertical="plumbing",

@@ -24,10 +24,10 @@ _REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 
 class PathsConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    data_dir: str = "./data"
-    output_dir: str = "./output"
-    snapshot_dir: str = "./data/snapshots"
-    log_dir: str = "./data/logs"
+    data_dir: Path = Path("./data")
+    output_dir: Path = Path("./output")
+    snapshot_dir: Path = Path("./data/snapshots")
+    log_dir: Path = Path("./data/logs")
 
 
 class DatabaseConfig(BaseModel):
@@ -74,7 +74,7 @@ class BudgetsConfig(BaseModel):
 class ReportConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
     agency_name: str = "TBD"
-    agency_logo_path: str = "./src/aeo/report/assets/logo.svg"
+    agency_logo_path: Path = Path("./src/aeo/report/assets/logo.svg")
     primary_color: str = "#0A2540"
     accent_color: str = "#00D4AA"
     contact_email: str = "hello@aeo.example"

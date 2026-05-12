@@ -29,7 +29,7 @@ FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "sites"
 async def test_run_audit_persists_audit_and_check_result_rows(
     in_memory_db: Session, tmp_data_dir: Path
 ) -> None:
-    fetcher = FileFetcher({"https://wordpress.example/": FIXTURES / "wordpress"})
+    fetcher = FileFetcher(url_to_fixture_dir={"https://wordpress.example/": FIXTURES / "wordpress"})
 
     run_id, audit = await driver.run_audit(
         url="https://wordpress.example/",

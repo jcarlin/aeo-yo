@@ -23,7 +23,7 @@ class Asset(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     asset_type: AssetType
-    filename: str  # e.g., "llms.txt", "schema.json"
+    filename: Path  # e.g., Path("llms.txt"), Path("schema.json")
     content: str
     content_hash: str  # sha256 hex
     version: int = 1

@@ -54,7 +54,7 @@ def _state_for(fixture: str, run_id: str) -> WorkflowState:
 async def test_kill_mid_node_then_resume_restores_and_completes(tmp_data_dir: Path) -> None:
     fixture = "raw_html"
     url = f"https://{fixture}.example/"
-    backing = FileFetcher({url: FIXTURES / fixture})
+    backing = FileFetcher(url_to_fixture_dir={url: FIXTURES / fixture})
     flaky = _OnceFailFetcher(backing)
     checkpoint_path = tmp_data_dir / "checkpoints.sqlite"
     config = {"configurable": {"thread_id": "run-resume-1"}}

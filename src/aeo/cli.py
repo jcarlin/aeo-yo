@@ -72,6 +72,7 @@ def crawl(
     max_pages: int = typer.Option(500, "--max-pages"),
 ) -> None:
     """Crawl a site and snapshot it to disk + DB."""
+    from aeo.cli_render import render_crawl_result
     from aeo.crawl.fetch import ProductionFetcher
     from aeo.orchestrate.driver import run_crawl
 
@@ -87,15 +88,7 @@ def crawl(
             max_pages=max_pages,
         )
     )
-    console.print(
-        f"[green]crawl complete[/green] run_id={run_id} "
-        f"platform={result.platform_id} pages={result.pages_succeeded}"
-    )
-    if result.antibot_block is not None:
-        console.print(
-            f"[yellow]antibot detected:[/yellow] {result.antibot_block.platform} "
-            f"({result.antibot_block.signal})"
-        )
+    render_crawl_result(run_id, result, console)
 
 
 @app.command()
@@ -108,6 +101,7 @@ def audit(
     max_pages: int = typer.Option(50, "--max-pages"),
 ) -> None:
     """Run AEO audit checkers against a crawled site."""
+    from aeo.cli_render import render_audit_result
     from aeo.crawl.fetch import ProductionFetcher
     from aeo.orchestrate.driver import run_audit
 
@@ -123,16 +117,7 @@ def audit(
             max_pages=max_pages,
         )
     )
-    console.print(
-        f"[green]audit complete[/green] run_id={run_id} "
-        f"score={audit_result.score_total:.1f}/100 band={audit_result.band}"
-    )
-    for cr in audit_result.check_results:
-        status_color = {"pass": "green", "warn": "yellow", "fail": "red"}.get(cr.status, "white")
-        console.print(
-            f"  [{status_color}]{cr.status:<4}[/{status_color}] "
-            f"{cr.checker_id:<20} {cr.points_earned:>5.1f}/{cr.points_possible:.0f}"
-        )
+    render_audit_result(run_id, audit_result, console)
 
 
 @app.command()
@@ -194,9 +179,7 @@ def resume(run_id: str = typer.Option(..., "--run-id")) -> None:
     if result is None:
         console.print(f"[yellow]no crawl result restored for run {run_id}[/yellow]")
         raise typer.Exit(code=1)
-    console.print(
-        f"[green]resume complete[/green] run_id={run_id} pages={result.pages_succeeded}"
-    )
+    console.print(f"[green]resume complete[/green] run_id={run_id} pages={result.pages_succeeded}")
 
 
 @app.command()

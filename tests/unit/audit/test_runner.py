@@ -108,9 +108,7 @@ def _perfect_crawl():
     return make_crawl(
         pages=[page],
         no_js_pages={page.url: page},
-        business_facts=BusinessFacts(
-            phone="(303) 555-0142", address="1820 Welton St, Denver, CO"
-        ),
+        business_facts=BusinessFacts(phone="(303) 555-0142", address="1820 Welton St, Denver, CO"),
         robots_txt_content=_PERFECT_ROBOTS,
         llms_txt_content=_PERFECT_LLMS,
         agents_md_content=_PERFECT_AGENTS,

@@ -14,9 +14,9 @@ gate) is what exercises these in anger.
 from __future__ import annotations
 
 import time
-from dataclasses import dataclass
 
 import httpx
+from pydantic import BaseModel, ConfigDict
 
 from aeo.crawl.ingest import Fetcher, RawFetch
 from aeo.crawl.politeness import user_agent
@@ -26,9 +26,10 @@ from aeo.utils import http as http_utils
 log = get_logger(__name__)
 
 
-@dataclass(slots=True)
-class HttpxFetcher:
+class HttpxFetcher(BaseModel):
     """Pure-HTTP fetcher (no JS). Backed by the shared async httpx client."""
+
+    model_config = ConfigDict(extra="forbid")
 
     timeout_seconds: float = 30.0
 
@@ -59,9 +60,10 @@ async def _httpx_fetch(client: httpx.AsyncClient, url: str, *, rendered: bool) -
     )
 
 
-@dataclass(slots=True)
-class Crawl4AIFetcher:
+class Crawl4AIFetcher(BaseModel):
     """JS-rendered fetcher backed by Crawl4AI's AsyncWebCrawler."""
+
+    model_config = ConfigDict(extra="forbid")
 
     wait_for: str | None = None
 
@@ -82,7 +84,9 @@ class Crawl4AIFetcher:
             )
         elapsed_ms = int((time.monotonic() - start) * 1000)
         if not result.success:
-            log.warning("crawl4ai_fetch_failed", url=url, error=getattr(result, "error_message", None))
+            log.warning(
+                "crawl4ai_fetch_failed", url=url, error=getattr(result, "error_message", None)
+            )
             return None
         return RawFetch(
             url=url,
@@ -94,9 +98,12 @@ class Crawl4AIFetcher:
         )
 
 
-@dataclass(slots=True)
-class ProductionFetcher:
+class ProductionFetcher(BaseModel):
     """Composite production fetcher: Crawl4AI for rendered, httpx for no-JS."""
+
+    # arbitrary_types_allowed: `Fetcher` is a Protocol — Pydantic stores the
+    # injected instances without trying to validate them as concrete schema.
+    model_config = ConfigDict(arbitrary_types_allowed=True, extra="forbid")
 
     rendered: Fetcher
     no_js: Fetcher

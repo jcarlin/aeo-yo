@@ -17,7 +17,7 @@ FIXTURES = Path(__file__).resolve().parents[2] / "fixtures" / "sites"
 
 
 async def test_filefetcher_serves_robots_txt_from_fixture_dir() -> None:
-    fetcher = FileFetcher({"https://wordpress.example/": FIXTURES / "wordpress"})
+    fetcher = FileFetcher(url_to_fixture_dir={"https://wordpress.example/": FIXTURES / "wordpress"})
     raw = await fetcher.fetch("https://wordpress.example/robots.txt", render=False)
     assert raw is not None
     assert raw.status_code == 200
@@ -26,7 +26,7 @@ async def test_filefetcher_serves_robots_txt_from_fixture_dir() -> None:
 
 
 async def test_filefetcher_serves_sitemap_from_fixture_dir() -> None:
-    fetcher = FileFetcher({"https://wordpress.example/": FIXTURES / "wordpress"})
+    fetcher = FileFetcher(url_to_fixture_dir={"https://wordpress.example/": FIXTURES / "wordpress"})
     raw = await fetcher.fetch("https://wordpress.example/sitemap.xml", render=False)
     assert raw is not None
     assert raw.status_code == 200
@@ -38,7 +38,7 @@ async def test_filefetcher_aux_missing_returns_404() -> None:
 
     Returning 404 lets crawl_site distinguish 'no file' from 'fetcher refused'.
     """
-    fetcher = FileFetcher({"https://wordpress.example/": FIXTURES / "wordpress"})
+    fetcher = FileFetcher(url_to_fixture_dir={"https://wordpress.example/": FIXTURES / "wordpress"})
     raw = await fetcher.fetch("https://wordpress.example/llms.txt", render=False)
     assert raw is not None
     assert raw.status_code == 404
@@ -47,6 +47,6 @@ async def test_filefetcher_aux_missing_returns_404() -> None:
 
 async def test_filefetcher_unmapped_aux_returns_none() -> None:
     """A URL on an unknown domain → None (fetcher genuinely doesn't know it)."""
-    fetcher = FileFetcher({"https://wordpress.example/": FIXTURES / "wordpress"})
+    fetcher = FileFetcher(url_to_fixture_dir={"https://wordpress.example/": FIXTURES / "wordpress"})
     raw = await fetcher.fetch("https://other.example/robots.txt", render=False)
     assert raw is None

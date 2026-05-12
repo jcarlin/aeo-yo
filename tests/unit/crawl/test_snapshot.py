@@ -21,7 +21,9 @@ from aeo.types.crawl import CrawlResult, PageSnapshot
 
 @pytest.fixture
 def seeded_business_and_run(in_memory_db: Session) -> tuple[Session, BusinessRow, RunRow]:
-    business = BusinessRow(domain="denverdrains.example", name="Denver Drain Pros", vertical="plumbing", city="Denver")
+    business = BusinessRow(
+        domain="denverdrains.example", name="Denver Drain Pros", vertical="plumbing", city="Denver"
+    )
     in_memory_db.add(business)
     in_memory_db.flush()
     run = RunRow(id="run-abc", business_id=business.id)
@@ -49,7 +51,9 @@ def _make_crawl_result(snapshot_dir: Path, *, run_id: str = "run-abc") -> CrawlR
         domain="denverdrains.example",
         pages=[page],
         no_js_pages={},
-        business_facts=BusinessFacts(phone="3035550142", address="1820 Welton St, Denver, CO 80202"),
+        business_facts=BusinessFacts(
+            phone="3035550142", address="1820 Welton St, Denver, CO 80202"
+        ),
         snapshot_dir=snapshot_dir,
         crawl_duration_ms=500,
         pages_attempted=1,

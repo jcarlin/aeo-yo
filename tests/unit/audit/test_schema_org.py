@@ -27,7 +27,9 @@ def test_no_jsonld_fails() -> None:
     assert result.points_possible == 15.0
     assert result.points_earned == 0.0
     assert result.status == "fail"
-    assert any("local" in f.message.lower() or "schema" in f.message.lower() for f in result.findings)
+    assert any(
+        "local" in f.message.lower() or "schema" in f.message.lower() for f in result.findings
+    )
 
 
 def test_unrelated_jsonld_fails() -> None:

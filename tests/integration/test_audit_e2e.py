@@ -28,16 +28,14 @@ FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "sites"
 
 
 async def _crawl_and_audit(fixture: str, url: str, run_id: str) -> AuditResult:
-    fetcher = FileFetcher({url: FIXTURES / fixture})
+    fetcher = FileFetcher(url_to_fixture_dir={url: FIXTURES / fixture})
     crawl = await crawl_site(url=url, run_id=run_id, fetcher=fetcher, max_depth=0, max_pages=1)
     return runner.run_audit(crawl, run_id=run_id)
 
 
 @pytest.mark.usefixtures("tmp_data_dir")
 def test_wordpress_fixture_scores_in_adequate_or_better_band(tmp_data_dir: Path) -> None:
-    audit = asyncio.run(
-        _crawl_and_audit("wordpress", "https://wordpress.example/", "run-wp-aud")
-    )
+    audit = asyncio.run(_crawl_and_audit("wordpress", "https://wordpress.example/", "run-wp-aud"))
     assert len(audit.check_results) == 10
     assert audit.score_total >= 60.0, (
         f"WordPress fixture has robots.txt + sitemap + JSON-LD; "

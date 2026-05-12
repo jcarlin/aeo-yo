@@ -26,7 +26,9 @@ def test_invalid_sitemap_only_exists() -> None:
     result = sitemap.check(make_crawl(sitemap_xml_content="<html>nope</html>"))
     assert result.points_earned == 3.0
     assert result.status == "warn"
-    assert any("xml" in f.message.lower() or "invalid" in f.message.lower() for f in result.findings)
+    assert any(
+        "xml" in f.message.lower() or "invalid" in f.message.lower() for f in result.findings
+    )
 
 
 def test_garbage_sitemap_unparseable_only_exists() -> None:
@@ -63,9 +65,7 @@ def test_perfect_sitemap_with_robots_ref() -> None:
 <url><loc>https://example.com/</loc></url>
 </urlset>"""
     robots = "User-agent: *\nAllow: /\nSitemap: https://example.com/sitemap.xml\n"
-    result = sitemap.check(
-        make_crawl(sitemap_xml_content=content, robots_txt_content=robots)
-    )
+    result = sitemap.check(make_crawl(sitemap_xml_content=content, robots_txt_content=robots))
     assert result.points_earned == 5.0
     assert result.status == "pass"
 

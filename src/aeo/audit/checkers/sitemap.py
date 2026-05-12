@@ -98,10 +98,7 @@ def _is_valid_sitemap_xml(content: str) -> bool:
 def _robots_references_sitemap(robots_content: str | None) -> bool:
     if not robots_content:
         return False
-    return any(
-        line.strip().lower().startswith("sitemap:")
-        for line in robots_content.splitlines()
-    )
+    return any(line.strip().lower().startswith("sitemap:") for line in robots_content.splitlines())
 
 
 def _status_from_points(points: float) -> CheckStatus:

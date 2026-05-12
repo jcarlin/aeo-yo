@@ -55,8 +55,7 @@ def check(crawl: CrawlResult) -> CheckResult:
             Finding(
                 severity="error" if mean_score < 0.2 else "warn",
                 message=(
-                    f"{len(js_only_pages)} page(s) have JS-dependent content "
-                    "invisible to agents."
+                    f"{len(js_only_pages)} page(s) have JS-dependent content invisible to agents."
                 ),
                 remediation_hint=(
                     "Render critical content server-side or pre-render the page. "

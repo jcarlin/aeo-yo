@@ -45,9 +45,7 @@ def check(crawl: CrawlResult) -> CheckResult:
             findings.append(
                 Finding(
                     severity="warn" if score >= 0.3 else "error",
-                    message=(
-                        f"{page.url} is bloated ({page.token_count} tokens)."
-                    ),
+                    message=(f"{page.url} is bloated ({page.token_count} tokens)."),
                     location=page.url,
                     remediation_hint=(
                         "Split long pages, move non-essential content to subpages, "

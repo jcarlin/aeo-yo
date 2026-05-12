@@ -76,9 +76,7 @@ def _walk_functions(
     """Yield (function, in_protocol_class) pairs for every function in the tree."""
     if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef):
         yield node, in_protocol
-    next_in_protocol = in_protocol or (
-        isinstance(node, ast.ClassDef) and _is_protocol_class(node)
-    )
+    next_in_protocol = in_protocol or (isinstance(node, ast.ClassDef) and _is_protocol_class(node))
     for child in ast.iter_child_nodes(node):
         yield from _walk_functions(child, in_protocol=next_in_protocol)
 
@@ -93,7 +91,5 @@ def test_no_stub_function_bodies(py_file: Path) -> None:
         if _is_pass_only(func):
             offenders.append(f"{py_file.name}:{func.lineno}:{func.name} has empty body")
         if _raises_not_implemented(func):
-            offenders.append(
-                f"{py_file.name}:{func.lineno}:{func.name} raises NotImplementedError"
-            )
+            offenders.append(f"{py_file.name}:{func.lineno}:{func.name} raises NotImplementedError")
     assert not offenders, "Stub guard violations:\n  " + "\n  ".join(offenders)

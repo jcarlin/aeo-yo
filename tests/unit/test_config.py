@@ -12,7 +12,7 @@ from aeo.config import APIKeys, Settings, load_settings
 def test_settings_loads_from_default_toml() -> None:
     settings = load_settings()
     assert isinstance(settings, Settings)
-    assert settings.paths.data_dir == "./data"
+    assert settings.paths.data_dir == Path("./data")
     assert settings.database.url.startswith("sqlite")
     assert settings.crawl.max_depth == 3
     assert settings.crawl.user_agent.startswith("AEO-Auditor")
