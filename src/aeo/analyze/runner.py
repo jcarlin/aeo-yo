@@ -30,7 +30,7 @@ from aeo.analyze.matcher import match
 from aeo.analyze.persist import persist_analyses
 from aeo.analyze.prompts import load_prompt
 from aeo.config import settings
-from aeo.observe.costs import log_spend
+from aeo.observe.costs import aggregate_run_cost, log_spend
 from aeo.observe.logging import bind_run_id, get_logger
 from aeo.persist.db import get_session
 from aeo.persist.models import (
@@ -134,6 +134,13 @@ async def run_analyze_for_run(
                 simulation_ids=simulation_ids,
                 business=business,
             )
+
+            # Cost discipline (CLAUDE.md §6): RunRow.cost_total_usd must reflect
+            # the *current* sum of simulation + judge spend after analyze runs.
+            run = session.get(RunRow, run_id)
+            if run is not None:
+                run.cost_total_usd = aggregate_run_cost(session, run_id)
+                session.flush()
 
             log.info(
                 "analyze_complete",

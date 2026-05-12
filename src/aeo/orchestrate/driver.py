@@ -14,6 +14,7 @@ from urllib.parse import urlparse
 from langchain_core.runnables import RunnableConfig
 from sqlalchemy.orm import Session
 
+from aeo.analyze.runner import JudgeClientFactory, run_analyze_for_run
 from aeo.audit.persist import persist_audit
 from aeo.config import APIKeys, settings
 from aeo.crawl.ingest import Fetcher
@@ -27,9 +28,11 @@ from aeo.persist.models import BusinessRow, RunRow
 from aeo.simulate.exceptions import BusinessNotFoundError, VerticalConfigError
 from aeo.simulate.models import build_clients
 from aeo.simulate.models.base import ModelClient
+from aeo.simulate.models.judge import JudgeClient
 from aeo.simulate.models_config import load_models_config
 from aeo.simulate.runner import RunSimulateResult
 from aeo.simulate.runner import run_simulate as _runner_run_simulate
+from aeo.types.analyze import AnalyzeResult
 from aeo.types.audit import AuditResult
 from aeo.types.business import BusinessProfile, Location
 from aeo.types.crawl import CrawlResult
@@ -453,4 +456,54 @@ async def _run_simulate_url(
         )
 
 
-__all__ = ["resume_run", "run_audit", "run_crawl", "run_simulate"]
+async def run_analyze(
+    *,
+    run_id: str,
+    judge_sample_rate: float = 1.0,
+    judge_client_factory: JudgeClientFactory | None = None,
+    dry_run: bool = False,
+) -> tuple[str, AnalyzeResult]:
+    """Drive the analyze stage. Symmetric with `run_simulate`.
+
+    Standalone CLI bypasses the LangGraph DAG and re-judges existing
+    SimulationRows for `run_id` directly. Re-runs are delete-and-reinsert
+    idempotent (see `analyze.persist`).
+    """
+    if dry_run:
+        return run_id, AnalyzeResult(run_id=run_id)
+    factory = judge_client_factory or _default_judge_factory
+    result = await run_analyze_for_run(
+        run_id=run_id,
+        judge_sample_rate=judge_sample_rate,
+        judge_client_factory=factory,
+        session_factory=get_session,
+    )
+    return run_id, result
+
+
+def _default_judge_factory() -> JudgeClient:
+    """Build the configured judge client lazily (only when judging is needed).
+
+    Reads `settings.analyze.judge_model` and looks it up in
+    `config/models.yaml` (or `models.dev.yaml` in dev). Raises if the configured
+    judge model isn't present in the models config — that's an actionable
+    operator error, not something to silently degrade past.
+    """
+    judge_model_id = settings.analyze.judge_model
+    models_cfg = load_models_config()
+    spec = models_cfg.get(judge_model_id)
+    if spec is None:
+        raise ValueError(
+            f"settings.analyze.judge_model = {judge_model_id!r} not present in "
+            "config/models.yaml; add it or override --judge-model."
+        )
+    return JudgeClient(model_id=judge_model_id, spec=spec)
+
+
+__all__ = [
+    "resume_run",
+    "run_analyze",
+    "run_audit",
+    "run_crawl",
+    "run_simulate",
+]
