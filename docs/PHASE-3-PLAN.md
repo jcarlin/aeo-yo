@@ -21,6 +21,16 @@ Phase 3 implements the AEO Platform's "moat" per PRD §2: longitudinal LLM simul
 3. **All-keys-missing:** abort pre-flight with `NoUsableLLMClientsError` listing missing env vars; never produce a degenerate empty run.
 4. **VCR layout:** one cassette per test function under `tests/fixtures/cassettes/simulate/`.
 
+**Sub-phase split (added 2026-05-12 after replanning):**
+
+Plan executes in three sub-phases, each ending in a gate + squash commit. This breaks the original "one commit at gate-pass" into three to keep blast-radius small and make the work bisectable.
+
+- **3a — Foundation + Anthropic E2E** (Tasks 1–7 + 11 + 12; execution order: 1, 2, 4, 6, 11, 12, 3, 5, 7): proves ABC, snapshot ordering, cost rollup, persistence schema with one provider end-to-end. Gate: Anthropic + snapshot + persist + query-bank tests green; ruff + mypy clean.
+- **3b — Remaining providers** (Tasks 8, 9, 10): OpenAI / Perplexity / Gemini follow the now-proven pattern; three independent normalizers, parallelizable. Gate: all 4 providers' normalizer tests green.
+- **3c — Runner + workflow + CLI** (Tasks 13–22): concurrent runner, LangGraph simulate node, driver, CLI, full gate including VCR e2e + atomicity + budget pre-flight + auth-fail-fast tests. Gate: §22 verification list.
+
+Each sub-phase commit follows the same convention: `feat(phase-3a): …`, `feat(phase-3b): …`, `feat(phase-3c): …`.
+
 ---
 
 ## File map
@@ -2619,3 +2629,37 @@ This file is a living document. The expected cadence:
 3. **At gate-pass:** all checkboxes `[x]`. Then update `docs/PLAN.md` §Phase 3: status flips `[ ]` → `[x]`, Progress Log gets one-line summary entry.
 4. **If a task is descoped or split:** edit this file in-place; never delete history. If splitting, add new sub-tasks; if descoping, leave the task with a strikethrough and a note explaining why.
 5. **Open questions discovered mid-implementation:** add to a "Mid-implementation Questions" section at the bottom; surface to the user before continuing.
+
+---
+
+## Phase 3a Completion Log — 2026-05-12
+
+**Status:** DONE. Committed as `feat(phase-3a): simulate scaffolding + Anthropic client`.
+
+**Tasks completed (in execution order):**
+- [x] Task 1 — `simulate/exceptions.py` (4 exception types, 4 tests green)
+- [x] Task 2 — `simulate/models_config.py` (`ModelSpec` + `load_models_config` + dev overlay, 4 tests)
+- [x] Task 4 — `simulate/query_bank.py` (`build_query_bank` over 5 shapes, dedupe, year default, 8 tests)
+- [x] Task 11 — `simulate/snapshot.py` (atomic tmp→rename, 3 tests)
+- [x] Task 12 — `simulate/persist.py` (`persist_simulation` + `update_run_cost_total`, 2 tests)
+- [x] Task 3 — `simulate/grounding.py` (`grounding_kwargs` per provider, 4 tests)
+- [x] Task 5 — `simulate/models/base.py` (`ModelClient` ABC + `validate_credentials`, 3 tests incl. provider-mismatch)
+- [x] Task 7 — `simulate/models/anthropic.py` (`_normalize` pure fn + `AnthropicClient`, 4 normalizer tests)
+
+**Tasks deferred:**
+- [ ] Task 6 (VCR cassette infra) — deferred to Phase 3c. Reason: no consumer in 3a (the Anthropic normalizer test uses crafted JSON, not a cassette). Adding `pytest-recording` + the `vcr_config` fixture earlier provides no value until Task 18 (3c).
+
+**Deviations from plan:**
+1. **AnthropicClient.query reads `APIKeys()` at call time, not from module singleton.** Reason: the singleton `api_keys` is frozen at import; tests that `monkeypatch.setenv("ANTHROPIC_API_KEY", …)` after import wouldn't see the override. Re-instantiating `APIKeys()` is cheap (just env read). Will apply the same pattern to OpenAI/Perplexity/Gemini clients in 3b.
+2. **`is_auth_error` extension skipped.** Plan said to extend `utils/retry.is_auth_error` for `ProviderAuthError` short-circuit. Reviewed `is_retryable` — `ProviderAuthError` already returns `False` from `is_retryable` because it doesn't match any of the `httpx` types in the predicate chain. No extension needed.
+3. **Test for provider-mismatch added (+1 over plan's 2 credentials tests).** The ABC's `__init__` validates `spec.provider == self.provider`; added a test (`test_spec_provider_mismatch_raises`) to lock the invariant.
+
+**Gate verification (2026-05-12):**
+- `ruff check src/aeo/simulate tests/unit/simulate` — clean
+- `ruff format --check src/aeo/simulate tests/unit/simulate` — clean
+- `mypy src/aeo/simulate` (strict) — clean (10 source files)
+- `pytest tests/unit/simulate/` — 32 passed in 1.24s
+- `pytest tests/test_no_stubs.py tests/test_invariants.py` — 69 passed (CLAUDE.md §15 invariants hold; new `simulate/models/anthropic.py` and `simulate/models/base.py` registered as non-stub)
+- `pytest -q` (full suite) — 351 passed in 166s (no regressions; 32 new + 319 existing)
+
+**Next:** Phase 3b — OpenAI / Perplexity / Gemini client + normalizer (Tasks 8, 9, 10).
