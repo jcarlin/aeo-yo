@@ -2663,3 +2663,26 @@ This file is a living document. The expected cadence:
 - `pytest -q` (full suite) — 351 passed in 166s (no regressions; 32 new + 319 existing)
 
 **Next:** Phase 3b — OpenAI / Perplexity / Gemini client + normalizer (Tasks 8, 9, 10).
+
+---
+
+## Phase 3b Completion Log — 2026-05-12
+
+**Status:** DONE. Committed as `feat(phase-3b): OpenAI + Perplexity + Gemini clients`.
+
+**Tasks completed:**
+- [x] Task 8 — `simulate/models/openai.py` (`_normalize` for `url_citation` annotations + `OpenAIClient` via Responses API + `web_search_preview`, 3 tests)
+- [x] Task 9 — `simulate/models/perplexity.py` (`_normalize` for `citations[]` URL array + `PerplexityClient` via REST + `with_retries` + native grounding, 3 tests)
+- [x] Task 10 — `simulate/models/gemini.py` (`_normalize` for `grounding_chunks` + `GeminiClient` via `google.genai` + `google_search`, 4 tests)
+
+**Deviations from plan:**
+1. **Gemini `config=` typing.** Plan passes `kwargs` (a `dict[str, Any]`) directly. mypy strict mode rejects this (`Argument "config" expects "GenerateContentConfig | GenerateContentConfigDict | None"`). Fix: `cast(GenerateContentConfigDict, kwargs)` after importing the TypedDict from `google.genai.types`.
+2. **Gemini broad `except Exception` retained without noqa.** Plan's code uses `except Exception` with a `# noqa: BLE001` to suppress ruff. After re-checking, ruff's BLE001 accepts the re-raise pattern (we either convert to `ProviderAuthError` or `raise` unchanged), so the noqa is unused and was dropped.
+3. **All 3 clients use the call-time `APIKeys()` pattern from 3a** (not the module-level singleton). Same rationale as Anthropic.
+
+**Gate verification (2026-05-12):**
+- `ruff check`, `ruff format --check`, `mypy --strict` on `src/aeo/simulate` — clean (13 source files)
+- `pytest tests/unit/simulate/` — 42 passed (32 from 3a + 10 new normalizer)
+- `pytest -q` (full suite) — 364 passed in 169s (+13 from 351: 10 normalizer + 3 new `test_no_stubs` cases for the 3 new provider files)
+
+**Next:** Phase 3c — concurrent runner, atomicity, budget pre-flight, auth-fail-fast, VCR e2e, LangGraph simulate node, driver, CLI, full gate (Tasks 13–22).
