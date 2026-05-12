@@ -1,6 +1,6 @@
 # QA Runbook — Quick Smoke
 
-Ten-minute, ~$1 end-to-end smoke test. Run after a fresh clone (or before a demo) to confirm Phases 0–4 are working: **Crawl → Audit → Simulate → Analyze**, with the Streamlit UI as the entry point.
+Ten-minute, ~$1 end-to-end smoke test. Run after a fresh clone (or before a demo) to confirm Phases 0-4 are working: **Crawl -> Audit -> Simulate -> Analyze**, with the Streamlit UI as the entry point.
 
 Not exhaustive. Catches major breakage, not edge cases. For deeper coverage see `make check` (395 automated tests).
 
@@ -21,7 +21,7 @@ Not exhaustive. Catches major breakage, not edge cases. For deeper coverage see 
 make bootstrap
 ```
 
-This runs `uv sync`, `playwright install chromium`, copies `.env.example` → `.env` if missing, applies Alembic migrations, and installs pre-commit hooks.
+This runs `uv sync`, `playwright install chromium`, copies `.env.example` -> `.env` if missing, applies Alembic migrations, and installs pre-commit hooks.
 
 Then edit `.env` and fill in `ANTHROPIC_API_KEY=sk-ant-...`.
 
@@ -43,59 +43,77 @@ make check
 
 Runs ruff lint + format check, mypy `--strict`, pytest (VCR replay, no live API calls), and gitleaks. Expect: all green. Failures here mean stop — the UI smoke won't be meaningful with a broken foundation.
 
-## 4. UI smoke — the ten-minute happy path
+## 4. UI smoke — the ten-minute happy path (Demo flow)
 
 ```bash
 make ui   # opens http://localhost:8501
 ```
 
-Sidebar shows four pages. You'll spend the smoke on **Run Pipeline** and **All Runs**.
+The sidebar shows five pages. The default landing surface is **Demo a Prospect URL** — that's the smoke test path.
 
-### Step 1 — Crawl
-Sidebar → **Run Pipeline** → **Crawl** card.
+Sidebar entries:
+
+| Page | Purpose |
+|---|---|
+| **Demo a Prospect URL** | Guided stepper. Default landing. Three commit points across four phases. |
+| **Run History** | Every persisted run; drill into the 5-tab detail view. |
+| **Advanced Trigger** | Per-phase trigger cards for re-runs and power-user flows. |
+| **Resume** | Pick up an interrupted run from its last checkpoint. |
+| **Models & Pricing** | Configured models + cost calculator. |
+
+### Step 1 — Crawl + Audit (free)
+
+Default landing -> **Demo a Prospect URL**.
 
 - URL: `https://example.com`
-- Leave defaults: vertical=`plumbing`, city=`Austin`, state=`TX`
-- Click **Run crawl**
+- Vertical: `plumbing` (only one configured today)
+- City: `Austin`, State: `TX`
+- Click **Run crawl + audit**.
 
-Below the cards, the live-progress section appears with four phase metrics. **Crawl** should flip to `running` then `completed` within ~30s. Projected cost is `$0.00`.
+The stepper's Crawl + Audit dots turn from `pending` to `running` to `done` within ~30-60s. Result state shows:
+- Score card (number + band: Critical/Poor/Adequate/Strong)
+- Top fixes (sorted by points lost)
+- Expanders for full checker results, crawl summary, and business facts
 
-### Step 2 — Audit
-**Run Pipeline** → **Audit (crawl + audit DAG)** card.
+Projected cost: `$0.00` (no LLM calls).
 
-- URL: `https://example.com`
-- Same defaults
-- Click **Run audit**
+### Step 2 — Simulate (paid)
 
-Crawl + Audit phases both flip to `completed`. Still `$0.00` — audit is rule-based, no LLM calls.
+In the same demo session, click **Continue to Simulate ▶**.
 
-### Step 3 — Simulate (the one that costs money)
-**Run Pipeline** → **Simulate** card.
+- Models multiselect defaults to every configured model — **deselect all but the cheapest** to keep this smoke under ~$0.50.
+- The "Projected cost" metric updates live.
+- Optional: click **Preview cost (dry-run, free)** to see per-model breakdown without spending.
+- Click `▶ Run simulate ($X.XX)`.
 
-- **Existing domain**: `example.com` (skips crawl since you just crawled it). Leave the URL field blank.
-- Vertical/city/state defaults are fine.
-- **Models**: the multi-select defaults to two models — **deselect one to keep cost minimal**. Leave only the cheapest (Haiku or `gpt-4o-mini`).
-- Click **Preview cost (dry run)** first. You'll get a `~20 queries × N models = $X.XXXX` estimate. Confirm it's small (< $1).
-- Click **Run simulate**.
+Stepper's Simulate dot goes `running` -> `done`. Expect ~1-3 minutes and ~$0.10-0.50. Result state shows:
+- Headline metrics (queries, total cost, grounded %, avg latency)
+- Per-model breakdown table
+- Sample response inspector (pick any row, see the full LLM response with citations)
 
-All four phases (Crawl-cached, Audit-cached, Simulate-active, Analyze-pending) update. Simulate runs the query bank against the model. Expect $0.10–0.50 and ~1–3 minutes.
+### Step 3 — Analyze (paid, cheap)
 
-### Step 4 — Analyze (re-judge)
-**Run Pipeline** → **Analyze (re-judge an existing run)** card.
+Click **Continue to Analyze ▶**.
 
-- Paste the run_id from Step 3 (visible in the success message and the URL `?run_id=...`).
-- **Judge sample rate**: drag down to `0.2` to keep cost minimal (default is 1.0).
-- Click **Re-judge (run analyze)**.
+- Judge sample rate slider — leave at 1.0 for the smoke, or drag to 0.2 to minimize cost.
+- Click `▶ Run analyze ($X.XX)`.
 
-The cost preview shows `~N judge call(s) → projected $X.XXXX`. Cost ~$0.05–0.15. Analyze phase flips to `completed`.
+Stepper's Analyze dot goes `running` -> `done`. Expect ~30-60s and ~$0.05-0.15. Result state shows:
+- Headline metrics (appeared %, avg rank, hallucinations, judge cost)
+- Citation type breakdown
+- Top competitors (if any)
+- Hallucinations table (if any)
 
-### Step 5 — Inspect results
-Sidebar → **All Runs**. Your run is at the top. Click it. Confirm all five tabs render content:
+Footer banner: "Demo complete. Spent $X.XX total." with **Open in Run History ->** and **Run a new demo** buttons.
+
+### Step 4 — Inspect in Run History
+
+Sidebar -> **Run History** (or click the "Open in Run History" button). Two runs from the demo session should appear at the top, badged "★ part of current demo session". Click the simulate run to drill in. Confirm all five tabs render content:
 
 | Tab | What you should see |
 |---|---|
 | **Crawl** | Page count, snapshot manifest, antibot signals |
-| **Audit** | Numerical score + band (e.g., "C / Below Average"), check-result rows with severity + remediation hints |
+| **Audit** | Numerical score + band, check-result rows with severity + remediation hints |
 | **Simulate** | Query count, grounding %, per-response inspector with citations |
 | **Analyze** | Appearance rate, competitor mentions (table), hallucination log (may be empty — that's fine) |
 | **Errors / Raw** | Errors should be empty; config snapshot present |
@@ -108,9 +126,10 @@ If all five tabs render without empty/error states, the product is functionally 
 |---|---|---|
 | `BrowserType.launch: Executable doesn't exist at ...chromium-NNNN...` | Playwright browser missing or wrong revision | `uv run playwright install chromium` |
 | `Missing ANTHROPIC_API_KEY` (or similar) when running Simulate | Key not in `.env`, or `make ui` was started before the key was added | Add to `.env`, restart `make ui` (env is read at process start) |
-| Progress section stuck on `pending` for all phases | Worker thread crashed silently before its first log line | Check the terminal where `make ui` is running for the traceback; also `tail -f data/logs/$(date +%F).jsonl` |
-| All Runs shows zero runs | `data/aeo.db` was wiped between trigger and view, or migrations weren't run | Sidebar shows `DB: \`data/aeo.db\``; run `make migrate` if the DB file is missing |
+| Demo stepper stuck on `running` for >5min | Worker thread crashed silently before its first log line | Check the terminal where `make ui` is running for the traceback; also `tail -f data/logs/$(date +%F).jsonl` |
+| Run History shows zero runs | `data/aeo.db` was wiped between trigger and view, or migrations weren't run | Sidebar shows `DB · \`data/aeo.db\``; run `make migrate` if the DB file is missing |
 | Cost preview shows $0 but a real Simulate produces non-zero | Expected: dry-run uses estimates from the local query bank; live run uses actual token counts. Small variance is normal. | No action |
+| Demo page shows "What's this?" terms but no popovers | `st.popover` requires Streamlit 1.40+ | Already pinned in `pyproject.toml`; falls back to `caption` if unavailable |
 
 ## 6. Cleanup
 
@@ -119,6 +138,22 @@ make ui-clean   # wipes data/ entirely: DB, snapshots, logs, checkpoints
 ```
 
 Useful between smoke passes when you want a virgin state. Safe — there's no production data here.
+
+## Appendix A — Advanced Trigger smoke (per-phase)
+
+The pre-demo flow lives on the **Advanced Trigger** page for re-running individual phases or testing the underlying drivers. Same data ends up in **Run History**, just minted via four separate `run_id`s instead of two.
+
+### Crawl
+**Advanced Trigger** -> **Crawl** card. URL `https://example.com`. Click **Run crawl**. Projected cost: `$0.00`.
+
+### Audit
+**Advanced Trigger** -> **Audit (crawl + audit DAG)** card. Same URL. Click **Run audit**. Crawl + audit phases flip to `completed`. Still `$0.00`.
+
+### Simulate
+**Advanced Trigger** -> **Simulate** card. **Existing domain**: `example.com` (skips crawl since you just crawled it). Leave the URL field blank. Models multiselect: leave only the cheapest. Click **Preview cost (dry run)** first; confirm small. Then **Run simulate**.
+
+### Analyze (re-judge)
+**Advanced Trigger** -> **Analyze (re-judge an existing run)** card. Paste the run_id from the prior Simulate. Drag judge sample rate to `0.2`. Click **Re-judge (run analyze)**.
 
 ## Out of scope (covered by future runbooks)
 

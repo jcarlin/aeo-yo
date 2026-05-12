@@ -11,29 +11,36 @@ from aeo.crawl.fetch import ProductionFetcher
 from aeo.orchestrate.checkpoints import checkpoint_path_for
 from aeo.orchestrate.driver import resume_run
 from aeo.persist.db import get_session
-from aeo.persist.models import AuditRow, RunRow
+from aeo.persist.models import AuditRow, CrawlRow, RunRow
+from aeo.web.streamlit import copy as _copy
+from aeo.web.streamlit.format import fmt_run_id
 from aeo.web.streamlit.worker import WorkerResult, run_in_worker_thread
 
 
 def render() -> None:
-    st.header("Resume")
-    st.caption(
-        "Lists runs that started but never produced an `AuditRow` and still "
-        "have a LangGraph checkpoint file on disk. Resume continues from "
-        "the last completed node."
-    )
+    st.header(_copy.RESUME_TITLE)
+    st.caption(_copy.RESUME_INTRO)
     rows = _list_resumable()
     if not rows:
-        st.info("Nothing to resume — all runs are either complete or have no checkpoint.")
+        st.info(_copy.RESUME_EMPTY)
         return
 
     for r in rows:
-        cols = st.columns([3, 1.5, 1.5, 1.5, 1])
-        cols[0].write(f"**{r['domain']}** · `{r['run_id']}`")
-        cols[1].write(r["started_at"].strftime("%Y-%m-%d %H:%M") if r["started_at"] else "—")
+        cols = st.columns([3, 1.5, 1.5, 1.5, 1.5])
+        cols[0].markdown(
+            f"**{r['domain']}**  \n"
+            f"<span style='color:gray;'>run `{fmt_run_id(r['run_id'])}`</span>",
+            unsafe_allow_html=True,
+        )
+        cols[1].write(
+            r["started_at"].strftime("%Y-%m-%d %H:%M") if r["started_at"] else "—"
+        )
         cols[2].write(r["vertical"] or "—")
-        cols[3].caption(str(r["checkpoint_path"].name))
-        if cols[4].button("Resume", key=f"resume_{r['run_id']}"):
+        cols[3].write(f"Last: **{r['last_phase']}**")
+        if cols[4].button(
+            _copy.RESUME_BUTTON_TEMPLATE.format(phase=r["last_phase"]),
+            key=f"resume_{r['run_id']}",
+        ):
             _start_resume(r["run_id"])
 
 
@@ -55,6 +62,10 @@ def _list_resumable() -> list[dict[str, Any]]:
             cp = checkpoint_path_for(run.id)
             if not cp.exists():
                 continue
+            crawl = (
+                session.query(CrawlRow).filter(CrawlRow.run_id == run.id).first()
+            )
+            last_phase = "Crawl" if crawl is not None else "Pending"
             out.append(
                 {
                     "run_id": run.id,
@@ -62,6 +73,7 @@ def _list_resumable() -> list[dict[str, Any]]:
                     "vertical": run.business.vertical,
                     "started_at": run.started_at,
                     "checkpoint_path": cp,
+                    "last_phase": last_phase,
                 }
             )
         return out
@@ -75,7 +87,10 @@ def _start_resume(run_id: str) -> None:
     run_in_worker_thread(coro_factory=_coro, results=results, key=run_id)
     st.query_params["run_id"] = run_id
     st.query_params["kind"] = "resume"
-    st.success(f"Resuming run `{run_id}` — switch to **Run Pipeline** to watch progress.")
+    st.success(
+        f"Resuming run `{fmt_run_id(run_id)}` — switch to **Advanced Trigger** "
+        "to watch progress."
+    )
 
 
 __all__ = ["render"]

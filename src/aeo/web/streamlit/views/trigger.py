@@ -1,9 +1,14 @@
-"""Run Pipeline page: three trigger cards (crawl / audit / simulate).
+"""Advanced Trigger page: per-phase trigger cards for power users.
 
 Each card spawns the relevant async driver in a background daemon thread
 and polls the structlog tail file for progress. The run_id is mirrored
-to `st.query_params` so a browser refresh re-attaches to the in-flight
+to ``st.query_params`` so a browser refresh re-attaches to the in-flight
 run.
+
+New users should prefer the **Demo a Prospect URL** page — it walks the
+full pipeline with cost-gated commit points and guidance copy at every
+step. This page is for re-triggering a single phase or working on an
+existing run.
 """
 
 from __future__ import annotations
@@ -20,18 +25,17 @@ from aeo.orchestrate.driver import run_analyze, run_audit, run_crawl, run_simula
 from aeo.persist.db import get_session
 from aeo.persist.models import SimulationRow
 from aeo.simulate.models_config import ModelSpec, load_models_config
+from aeo.web.streamlit import copy as _copy
 from aeo.web.streamlit.cost import estimate_analyze_cost, estimate_simulate_cost
+from aeo.web.streamlit.format import fmt_cost, fmt_cost_tiny
 from aeo.web.streamlit.progress import LogTailParser, Phase, ProgressEvent
 from aeo.web.streamlit.runtime import todays_log_path
 from aeo.web.streamlit.worker import WorkerResult, run_in_worker_thread
 
 
 def render() -> None:
-    st.header("Run Pipeline")
-    st.caption(
-        "Each card spawns a background thread. Refresh-safe via "
-        "`?run_id=...` in the URL."
-    )
+    st.header(_copy.TRIGGER_TITLE)
+    st.caption(_copy.TRIGGER_INTRO)
     _active_progress()
     _crawl_card()
     st.divider()
@@ -53,7 +57,11 @@ def _cheapest_model_id(specs: dict[str, ModelSpec]) -> str | None:
 
 
 def _crawl_card() -> None:
-    st.subheader("Crawl")
+    st.subheader(_copy.TRIGGER_CRAWL_SUBHEADER)
+    st.caption(
+        "Fetch one URL — both no-JS and full-render — and persist a page "
+        "inventory snapshot. No audit, no LLM calls."
+    )
     with st.form("crawl_form"):
         url = st.text_input("URL", placeholder="https://example.com", key="crawl_url")
         col_v, col_c, col_s = st.columns(3)
@@ -64,9 +72,9 @@ def _crawl_card() -> None:
 
     if submitted:
         if not url:
-            st.error("URL is required.")
+            st.error(_copy.render_error("url_required"))
             return
-        st.caption("Projected cost: $0.00 (crawl only; no LLM calls).")
+        st.caption(_copy.TRIGGER_CRAWL_COST)
 
         async def _coro() -> Any:
             return await run_crawl(
@@ -81,7 +89,11 @@ def _crawl_card() -> None:
 
 
 def _audit_card() -> None:
-    st.subheader("Audit (crawl + audit DAG)")
+    st.subheader(_copy.TRIGGER_AUDIT_SUBHEADER)
+    st.caption(
+        "Crawl + run the 10-checker rubric. Same as Step 1 of the Demo "
+        "page, exposed here for re-runs."
+    )
     with st.form("audit_form"):
         url = st.text_input("URL", placeholder="https://example.com", key="audit_url")
         col_v, col_c, col_s = st.columns(3)
@@ -92,9 +104,9 @@ def _audit_card() -> None:
 
     if submitted:
         if not url:
-            st.error("URL is required.")
+            st.error(_copy.render_error("url_required"))
             return
-        st.caption("Projected cost: $0.00 (audit pipeline does no LLM calls).")
+        st.caption(_copy.TRIGGER_AUDIT_COST)
 
         async def _coro() -> Any:
             return await run_audit(
@@ -109,11 +121,22 @@ def _audit_card() -> None:
 
 
 def _simulate_card() -> None:
-    st.subheader("Simulate")
+    st.subheader(_copy.TRIGGER_SIMULATE_SUBHEADER)
+    st.caption(
+        "Render the query bank against the selected models. Provide either "
+        "an existing domain (skips crawl+audit) or a fresh URL (runs the "
+        "full DAG)."
+    )
     try:
         models_cfg = load_models_config()
+    except FileNotFoundError:
+        st.error(_copy.render_error("models_config_missing"))
+        return
     except Exception as exc:  # noqa: BLE001 — surface config errors in the UI
-        st.error(f"Could not load models config: {exc}")
+        st.error(
+            f"**{_copy.ERRORS['models_config_invalid']['happened']}**  \n"
+            f"{exc}.  \n{_copy.ERRORS['models_config_invalid']['to_do']}"
+        )
         return
 
     model_ids = list(models_cfg.keys())
@@ -158,7 +181,7 @@ def _simulate_card() -> None:
         st.error("Provide exactly one of domain OR url — not both.")
         return
     if not selected_models:
-        st.error("Pick at least one model.")
+        st.error(_copy.render_error("no_models_selected"))
         return
 
     chosen_specs = {mid: models_cfg[mid] for mid in selected_models}
@@ -169,11 +192,14 @@ def _simulate_card() -> None:
         rough = estimate_simulate_cost(query_count=20, model_specs=chosen_specs)
         st.info(
             f"~20 queries x {len(chosen_specs)} models = "
-            f"${rough.total_usd:.4f} total. Run with `dry_run=True` for an "
-            f"exact pre-flight from the actual query bank."
+            f"**{fmt_cost(rough.total_usd)}** projected. The actual runner's "
+            "dry-run mode produces an exact pre-flight from the live query bank."
         )
         st.dataframe(
-            [{"model": mid, "projected_usd": float(cost)} for mid, cost in rough.per_model.items()],
+            [
+                {"Model": mid, "Projected cost": fmt_cost_tiny(cost)}
+                for mid, cost in rough.per_model.items()
+            ],
             width="stretch",
             hide_index=True,
         )
@@ -196,16 +222,27 @@ def _simulate_card() -> None:
 
 def _analyze_card() -> None:
     """Re-judge an existing run's simulations. Cheap (~$0.002/judge)."""
-    st.subheader("Analyze (re-judge an existing run)")
+    st.subheader(_copy.TRIGGER_ANALYZE_SUBHEADER)
+    st.caption(_copy.TRIGGER_HEURISTIC_NOTE)
     try:
         models_cfg = load_models_config()
+    except FileNotFoundError:
+        st.error(_copy.render_error("models_config_missing"))
+        return
     except Exception as exc:  # noqa: BLE001 — surface config errors
-        st.error(f"Could not load models config: {exc}")
+        st.error(
+            f"**{_copy.ERRORS['models_config_invalid']['happened']}**  \n"
+            f"{exc}.  \n{_copy.ERRORS['models_config_invalid']['to_do']}"
+        )
         return
     judge_model_id = settings.analyze.judge_model
     judge_spec = models_cfg.get(judge_model_id)
     if judge_spec is None:
-        st.error(f"settings.analyze.judge_model = {judge_model_id!r} not in config/models.yaml")
+        st.error(
+            f"**{_copy.ERRORS['judge_model_missing']['happened']}**  \n"
+            f"`{judge_model_id}` isn't configured.  \n"
+            f"{_copy.ERRORS['judge_model_missing']['to_do']}"
+        )
         return
 
     prefill = st.query_params.get("prefill_run") or st.query_params.get("run_id") or ""
@@ -237,15 +274,19 @@ def _analyze_card() -> None:
 
     sim_count = _count_simulations(run_id)
     if sim_count == 0:
-        st.warning(f"No simulations on disk for run `{run_id}`. Run simulate first.")
+        st.warning(
+            f"**{_copy.ERRORS['no_simulations_for_run']['happened']}**  \n"
+            f"Run `{run_id}` has no simulations.  \n"
+            f"{_copy.ERRORS['no_simulations_for_run']['to_do']}"
+        )
         return
 
     estimate = estimate_analyze_cost(
         simulation_count=sim_count, judge_spec=judge_spec, sample_rate=sample_rate
     )
     st.caption(
-        f"~{estimate.query_count} judge call(s) at {judge_model_id} "
-        f"→ projected ${estimate.total_usd:.4f}"
+        f"~{estimate.query_count} judge call(s) at `{judge_model_id}` → "
+        f"projected **{fmt_cost_tiny(estimate.total_usd)}**"
     )
 
     if not submitted:
