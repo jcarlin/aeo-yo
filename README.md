@@ -72,6 +72,92 @@ Wire pre-commit hooks (one-time, after clone):
 uv run pre-commit install
 ```
 
+## Usage
+
+The `aeo` CLI exposes one subcommand per pipeline phase. Phases 1–3 are wired; later phases (`analyze`, `remediate`, `report`, …) exit with code 2 and a "implemented in phase N" hint.
+
+### Environment
+
+```bash
+# At least one LLM key (simulate skips missing providers with a warn-log)
+export ANTHROPIC_API_KEY=sk-ant-...
+export OPENAI_API_KEY=sk-...        # optional
+export GOOGLE_API_KEY=...            # optional
+# PERPLEXITY_API_KEY is wired but not active yet (Open Decision #2)
+
+# Use cheap dev models (claude-haiku, gpt-5-mini, gemini-flash) for iteration
+export AEO_ENV=dev
+```
+
+Once-only DB setup if `data/aeo.db` doesn't exist: `uv run alembic upgrade head`.
+
+### `aeo crawl` — Phase 1
+
+```bash
+uv run aeo crawl --url https://example-plumber.example/ --vertical plumbing --city Denver
+```
+
+Crawls the site, classifies the platform (WordPress/Wix/Squarespace/Webflow/Duda/React-SPA/raw HTML), snapshots every page to `data/snapshots/<run_id>/crawl/`, persists a `CrawlRow`.
+
+### `aeo audit` — Phase 2
+
+```bash
+uv run aeo audit --url https://example-plumber.example/ --vertical plumbing --city Denver
+```
+
+Crawls + runs the 10 AEO checkers (100-point rubric: robots.txt, sitemap, JSON-LD, llms.txt, agents.md, agent-permissions, NAP consistency, semantic HTML, SSR, token budget). Prints a colored breakdown.
+
+### `aeo simulate` — Phase 3
+
+Fans a vertical-driven query bank out across configured LLM providers with web grounding, snapshots every response, persists per-call `SimulationRow` + run-level cost rollup.
+
+**Dry-run first** (zero cost, zero HTTP — always do this before a paid run):
+
+```bash
+uv run aeo simulate --url https://example-plumber.example/ --vertical plumbing --city Denver --dry-run --yes
+```
+
+**Live, full DAG** (crawl → audit → simulate):
+
+```bash
+uv run aeo simulate --url https://example-plumber.example/ --vertical plumbing --city Denver --yes
+```
+
+**Live, cached** (skip crawl/audit; reuses a business from a prior `aeo crawl`/`aeo audit` run on the same domain):
+
+```bash
+# Prereq: a prior aeo crawl or aeo audit run for this domain
+uv run aeo simulate --domain example-plumber.example --vertical plumbing --city Denver --yes
+```
+
+`--url` and `--domain` are mutually exclusive; exactly one is required.
+
+Useful flags:
+
+| Flag | Effect |
+|---|---|
+| `--models claude-opus-4-7,gpt-5` | Override the default model list (`config/settings.toml::simulate.default_models`) |
+| `--neighborhood "Capitol Hill"` | Interpolated into query templates (`{neighborhood}`) |
+| `--dry-run` | Print projected cost + queries, make zero API calls |
+| `--yes` | Skip the budget-prompt confirmation |
+| `--force` | Override budget caps (use with care; charges your keys) |
+| `--max-depth N` / `--max-pages N` | Limit crawl scope on the `--url` path |
+| `aeo simulate --help` | Full flag reference |
+
+Cost discipline:
+
+- Per-run + daily budget caps in `config/settings.toml::budgets` are enforced *before* any HTTP call. Aborts with `BudgetExceeded` unless `--force`.
+- All four provider clients (Anthropic, OpenAI, Perplexity, Gemini) skip with a warn-log if their key is absent; `NoUsableLLMClientsError` only fires when *no* requested model has a key.
+- `data/logs/spend.jsonl` is an append-only audit trail of every paid call.
+
+### `aeo resume` — recover an interrupted run
+
+```bash
+uv run aeo resume --run-id <run_id>
+```
+
+LangGraph's SQLite checkpointer restarts from the last successful node. Useful if a long crawl was killed mid-pipeline.
+
 ## Secret scanning
 
 [gitleaks](https://github.com/gitleaks/gitleaks) runs on every commit via pre-commit and scans staged changes against the default ruleset plus the project allowlists in [`.gitleaks.toml`](.gitleaks.toml). Manual scans:
@@ -85,6 +171,19 @@ If a real false positive trips the hook (e.g. a new model ID), add a minimal all
 
 ## Phase status
 
-The build progresses through phases tracked in `docs/PLAN.md`. Current phase: **Phase 0 — Foundation**.
+The build progresses through phases tracked in `docs/PLAN.md`.
 
-Phase 0 ships the project skeleton: deps, persistence, observability, all Pydantic type contracts, and the CLI shell. No business logic yet — that arrives in Phase 1 (crawl + audit).
+| Phase | Status | What it ships |
+|---|---|---|
+| 0 — Foundation | done | Deps, persistence, observability, Pydantic contracts, CLI shell |
+| 1 — Crawl + orchestrator | done | 7-platform registry, render-mode pair, LangGraph DAG with checkpoint resume |
+| 2 — Audit | done | 10 checkers, 100-point rubric, deterministic scoring |
+| 3 — Simulate | done | 4 LLM clients (Claude / GPT / Perplexity / Gemini), concurrent runner, budget pre-flight, snapshot-then-DB atomicity, CLI |
+| 4 — Analyze | next | LLM-as-judge over simulation responses, hallucination detection |
+| 5 — Competitive intel | future | Cross-run leaderboards |
+| 6 — Remediate | future | Generate deploy-ready assets (llms.txt, robots.txt, schema, …) |
+| 7 — Report | future | Sales-grade PDF reports |
+| 8 — Batch + ops | future | CSV batching, replay, costs CLI |
+| 9 — Vertical expansion | future | Bank suggest, additional vertical YAMLs |
+
+Per-phase implementation notes and the Progress Log live in `docs/PLAN.md`.
