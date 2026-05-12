@@ -21,6 +21,7 @@ class Phase(StrEnum):
     CRAWL = "crawl"
     AUDIT = "audit"
     SIMULATE = "simulate"
+    ANALYZE = "analyze"
 
 
 _Status = Literal["pending", "running", "done", "error"]
@@ -51,6 +52,11 @@ _EVENT_MAP: dict[str, tuple[Phase, _Status]] = {
     "simulate_complete": (Phase.SIMULATE, "done"),
     "simulate_cached_starting": (Phase.SIMULATE, "running"),
     "simulate_cached_complete": (Phase.SIMULATE, "done"),
+    # Analyze
+    "analyze_run_starting": (Phase.ANALYZE, "running"),
+    "analyze_judge_call_persisted": (Phase.ANALYZE, "running"),
+    "analyze_judge_call_failed": (Phase.ANALYZE, "error"),
+    "analyze_complete": (Phase.ANALYZE, "done"),
 }
 
 
@@ -71,6 +77,15 @@ def _detail_for(event: str, payload: dict[str, Any]) -> str:
         return f"got {model_id}"
     if event == "simulate_call_failed":
         return str(payload.get("error", "call failed"))
+    if event == "analyze_complete":
+        n_judged = payload.get("n_judged", 0)
+        n_heuristic = payload.get("n_heuristic_only", 0)
+        return f"{n_judged} judged, {n_heuristic} heuristic-only"
+    if event == "analyze_judge_call_persisted":
+        model_id = payload.get("model_id", "?")
+        return f"judged {model_id}"
+    if event == "analyze_judge_call_failed":
+        return str(payload.get("error", "judge failed"))
     return ""
 
 

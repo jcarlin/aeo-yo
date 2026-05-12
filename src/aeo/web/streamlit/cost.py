@@ -26,4 +26,23 @@ def estimate_simulate_cost(
     return estimate_simple(query_count=query_count, models=models)
 
 
-__all__ = ["estimate_simulate_cost"]
+def estimate_analyze_cost(
+    *,
+    simulation_count: int,
+    judge_spec: ModelSpec,
+    sample_rate: float = 1.0,
+) -> CostEstimate:
+    """Project the cost of judging `simulation_count * sample_rate` simulations.
+
+    One judge call per sampled simulation. Sample rate truncates to int —
+    matches the seeded-RNG semantics in `analyze.runner` (any rounding error
+    is at most one judge call's worth of cost, ~$0.002).
+    """
+    effective = int(simulation_count * sample_rate)
+    return estimate_simple(
+        query_count=effective,
+        models={"judge": (judge_spec.cost_input_per_mtok, judge_spec.cost_output_per_mtok)},
+    )
+
+
+__all__ = ["estimate_analyze_cost", "estimate_simulate_cost"]
