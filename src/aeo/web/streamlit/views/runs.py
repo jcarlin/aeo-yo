@@ -1,13 +1,14 @@
 """All Runs page: list every persisted run + drill-down detail.
 
 Read-only over the SQLite DB. No trigger logic lives here — that belongs
-to `views/trigger.py`. Drill-down splits the run into four sub-tabs:
-Crawl / Audit / Simulate / Errors.
+to `views/trigger.py`. Drill-down splits the run into five sub-tabs:
+Crawl / Audit / Simulate / Analyze / Errors.
 """
 
 from __future__ import annotations
 
 import json
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -16,10 +17,13 @@ from sqlalchemy.orm import joinedload
 
 from aeo.persist.db import get_session
 from aeo.persist.models import (
+    AnalysisRow,
     AuditRow,
     BusinessRow,
     CheckResultRow,
+    CompetitorMentionRow,
     CrawlRow,
+    HallucinationRow,
     RunRow,
     SimulationRow,
 )
@@ -94,6 +98,29 @@ def _render_run_detail(run_id: str) -> None:
             .order_by(SimulationRow.run_at.asc())
             .all()
         )
+        sim_ids = [s.id for s in sims]
+        analyses: list[AnalysisRow] = (
+            session.query(AnalysisRow)
+            .filter(AnalysisRow.simulation_id.in_(sim_ids))
+            .all()
+            if sim_ids
+            else []
+        )
+        analysis_ids = [a.id for a in analyses]
+        competitors: list[CompetitorMentionRow] = (
+            session.query(CompetitorMentionRow)
+            .filter(CompetitorMentionRow.analysis_id.in_(analysis_ids))
+            .all()
+            if analysis_ids
+            else []
+        )
+        hallucinations: list[HallucinationRow] = (
+            session.query(HallucinationRow)
+            .filter(HallucinationRow.analysis_id.in_(analysis_ids))
+            .all()
+            if analysis_ids
+            else []
+        )
 
         st.subheader(f"{biz.domain} — {biz.vertical or 'unknown'}")
         st.caption(
@@ -101,8 +128,8 @@ def _render_run_detail(run_id: str) -> None:
             f"cost ${run.cost_total_usd}"
         )
 
-        crawl_tab, audit_tab, simulate_tab, errors_tab = st.tabs(
-            ["Crawl", "Audit", "Simulate", "Errors / Raw"]
+        crawl_tab, audit_tab, simulate_tab, analyze_tab, errors_tab = st.tabs(
+            ["Crawl", "Audit", "Simulate", "Analyze", "Errors / Raw"]
         )
         with crawl_tab:
             _render_crawl_tab(crawl)
@@ -110,6 +137,8 @@ def _render_run_detail(run_id: str) -> None:
             _render_audit_tab(audit, checks)
         with simulate_tab:
             _render_simulate_tab(run_id, sims)
+        with analyze_tab:
+            _render_analyze_tab(run_id, sims, analyses, competitors, hallucinations)
         with errors_tab:
             _render_errors_tab(run)
 
@@ -234,6 +263,85 @@ def _render_simulate_tab(run_id: str, sims: list[SimulationRow]) -> None:
         if chosen.citations_json:
             st.markdown("**Citations**")
             st.dataframe(chosen.citations_json, width="stretch", hide_index=True)
+
+
+def _render_analyze_tab(
+    run_id: str,
+    sims: list[SimulationRow],
+    analyses: list[AnalysisRow],
+    competitors: list[CompetitorMentionRow],
+    hallucinations: list[HallucinationRow],
+) -> None:
+    if not analyses:
+        st.info("No analyses yet for this run.")
+        if sims and st.button("Trigger analyze for this run →", key="goto_analyze"):
+            st.query_params["page"] = "trigger"
+            st.query_params["prefill_run"] = run_id
+            st.rerun()
+        return
+
+    appeared = sum(1 for a in analyses if a.appeared)
+    judged = sum(1 for a in analyses if a.judge_model != "none")
+    col_a, col_b, col_c, col_d = st.columns(4)
+    col_a.metric("Appeared", f"{appeared}/{len(analyses)}")
+    col_b.metric("Appearance rate", f"{(appeared / len(analyses) * 100):.0f}%")
+    col_c.metric("LLM-judged", judged)
+    col_d.metric("Hallucinations", len(hallucinations))
+
+    citation_counts: Counter[str] = Counter(a.citation_type for a in analyses)
+    st.markdown("**Citation type breakdown**")
+    st.dataframe(
+        [{"citation_type": ct, "count": n} for ct, n in citation_counts.most_common()],
+        width="stretch",
+        hide_index=True,
+    )
+
+    if competitors:
+        comp_counts: Counter[str] = Counter(c.competitor_name for c in competitors)
+        st.markdown("**Top competitors**")
+        st.dataframe(
+            [
+                {"competitor": name, "mentions": count}
+                for name, count in comp_counts.most_common(20)
+            ],
+            width="stretch",
+            hide_index=True,
+        )
+
+    if hallucinations:
+        st.markdown("**Hallucinations** (LLM claim vs. ground truth)")
+        st.dataframe(
+            [
+                {
+                    "claim_type": h.claim_type,
+                    "llm_claim": h.llm_claim,
+                    "ground_truth": h.ground_truth,
+                    "severity": h.severity,
+                }
+                for h in hallucinations
+            ],
+            width="stretch",
+            hide_index=True,
+        )
+
+    with st.expander("Inspect a single analysis"):
+        idx = st.number_input(
+            "Row index",
+            min_value=0,
+            max_value=len(analyses) - 1,
+            value=0,
+            step=1,
+            key="analysis_inspect_idx",
+        )
+        chosen = analyses[int(idx)]
+        st.write(f"**appeared**: {chosen.appeared} · **rank**: {chosen.rank} · "
+                 f"**citation_type**: {chosen.citation_type}")
+        st.write(f"**judge**: {chosen.judge_model} · "
+                 f"**cost**: ${chosen.judge_cost_usd}")
+        if chosen.context_snippet:
+            st.caption(chosen.context_snippet)
+        with st.expander("Full analysis JSON"):
+            st.json(chosen.full_analysis_json or {})
 
 
 def _render_errors_tab(run: RunRow) -> None:

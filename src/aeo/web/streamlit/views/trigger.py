@@ -14,10 +14,13 @@ from typing import Any
 
 import streamlit as st
 
+from aeo.config import settings
 from aeo.crawl.fetch import ProductionFetcher
-from aeo.orchestrate.driver import run_audit, run_crawl, run_simulate
+from aeo.orchestrate.driver import run_analyze, run_audit, run_crawl, run_simulate
+from aeo.persist.db import get_session
+from aeo.persist.models import SimulationRow
 from aeo.simulate.models_config import load_models_config
-from aeo.web.streamlit.cost import estimate_simulate_cost
+from aeo.web.streamlit.cost import estimate_analyze_cost, estimate_simulate_cost
 from aeo.web.streamlit.progress import LogTailParser, Phase, ProgressEvent
 from aeo.web.streamlit.runtime import todays_log_path
 from aeo.web.streamlit.worker import WorkerResult, run_in_worker_thread
@@ -34,6 +37,8 @@ def render() -> None:
     _audit_card()
     st.divider()
     _simulate_card()
+    st.divider()
+    _analyze_card()
     st.divider()
     _active_progress()
 
@@ -175,9 +180,89 @@ def _simulate_card() -> None:
     _spawn("simulate", _coro)
 
 
-def _spawn(kind: str, coro_factory: Callable[[], Coroutine[Any, Any, Any]]) -> None:
-    """Hand a coro factory to a background thread and remember the run_id."""
-    run_id = uuid.uuid4().hex
+def _analyze_card() -> None:
+    """Re-judge an existing run's simulations. Cheap (~$0.002/judge)."""
+    st.subheader("Analyze (re-judge an existing run)")
+    try:
+        models_cfg = load_models_config()
+    except Exception as exc:  # noqa: BLE001 — surface config errors
+        st.error(f"Could not load models config: {exc}")
+        return
+    judge_model_id = settings.analyze.judge_model
+    judge_spec = models_cfg.get(judge_model_id)
+    if judge_spec is None:
+        st.error(
+            f"settings.analyze.judge_model = {judge_model_id!r} not in config/models.yaml"
+        )
+        return
+
+    prefill = st.query_params.get("prefill_run") or st.query_params.get("run_id") or ""
+    with st.form("analyze_form"):
+        run_id = st.text_input(
+            "run_id",
+            value=prefill,
+            placeholder="paste a run_id from the All Runs tab",
+            key="analyze_run_id",
+        )
+        sample_rate = st.slider(
+            "judge sample rate",
+            min_value=0.05,
+            max_value=1.0,
+            value=1.0,
+            step=0.05,
+            key="analyze_sample_rate",
+            help="Fraction of simulations to send to the LLM judge. Non-sampled "
+            "simulations get heuristic-only verdicts (no LLM cost).",
+        )
+        submitted = st.form_submit_button("Re-judge (run analyze)")
+
+    if not run_id:
+        st.caption(
+            "Pick a run with existing simulations to estimate cost — the "
+            "judge calls one model per sampled simulation."
+        )
+        return
+
+    sim_count = _count_simulations(run_id)
+    if sim_count == 0:
+        st.warning(f"No simulations on disk for run `{run_id}`. Run simulate first.")
+        return
+
+    estimate = estimate_analyze_cost(
+        simulation_count=sim_count, judge_spec=judge_spec, sample_rate=sample_rate
+    )
+    st.caption(
+        f"~{estimate.query_count} judge call(s) at {judge_model_id} "
+        f"→ projected ${estimate.total_usd:.4f}"
+    )
+
+    if not submitted:
+        return
+
+    async def _coro() -> Any:
+        return await run_analyze(run_id=run_id, judge_sample_rate=sample_rate)
+
+    _spawn("analyze", _coro, run_id_override=run_id)
+
+
+def _count_simulations(run_id: str) -> int:
+    """Cheap count of SimulationRow for a run (UI cost estimate prerequisite)."""
+    with get_session() as session:
+        return session.query(SimulationRow).filter_by(run_id=run_id).count()
+
+
+def _spawn(
+    kind: str,
+    coro_factory: Callable[[], Coroutine[Any, Any, Any]],
+    *,
+    run_id_override: str | None = None,
+) -> None:
+    """Hand a coro factory to a background thread and remember the run_id.
+
+    `run_id_override` is used when the kind operates on an *existing* run
+    (analyze) rather than minting a new one.
+    """
+    run_id = run_id_override or uuid.uuid4().hex
     st.query_params["run_id"] = run_id
     st.query_params["kind"] = kind
     results: dict[str, WorkerResult] = st.session_state.setdefault("run_results", {})
