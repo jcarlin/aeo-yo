@@ -19,7 +19,7 @@ from aeo.crawl.fetch import ProductionFetcher
 from aeo.orchestrate.driver import run_analyze, run_audit, run_crawl, run_simulate
 from aeo.persist.db import get_session
 from aeo.persist.models import SimulationRow
-from aeo.simulate.models_config import load_models_config
+from aeo.simulate.models_config import ModelSpec, load_models_config
 from aeo.web.streamlit.cost import estimate_analyze_cost, estimate_simulate_cost
 from aeo.web.streamlit.progress import LogTailParser, Phase, ProgressEvent
 from aeo.web.streamlit.runtime import todays_log_path
@@ -30,8 +30,9 @@ def render() -> None:
     st.header("Run Pipeline")
     st.caption(
         "Each card spawns a background thread. Refresh-safe via "
-        "`?run_id=...` in the URL. Watch the structured log for progress."
+        "`?run_id=...` in the URL."
     )
+    _active_progress()
     _crawl_card()
     st.divider()
     _audit_card()
@@ -39,8 +40,16 @@ def render() -> None:
     _simulate_card()
     st.divider()
     _analyze_card()
-    st.divider()
-    _active_progress()
+
+
+def _cheapest_model_id(specs: dict[str, ModelSpec]) -> str | None:
+    """Cheapest model by combined input+output cost per million tokens."""
+    if not specs:
+        return None
+    return min(
+        specs,
+        key=lambda mid: specs[mid].cost_input_per_mtok + specs[mid].cost_output_per_mtok,
+    )
 
 
 def _crawl_card() -> None:
@@ -108,6 +117,7 @@ def _simulate_card() -> None:
         return
 
     model_ids = list(models_cfg.keys())
+    cheapest = _cheapest_model_id(models_cfg)
     with st.form("simulate_form"):
         domain = st.text_input(
             "Existing domain (skip crawl)",
@@ -128,8 +138,12 @@ def _simulate_card() -> None:
         selected_models = st.multiselect(
             "Models",
             options=model_ids,
-            default=model_ids[: min(2, len(model_ids))] if model_ids else [],
+            default=[cheapest] if cheapest else [],
             key="sim_models",
+            help=(
+                "Defaults to the cheapest configured model. Each extra model "
+                "multiplies cost — preview before running."
+            ),
         )
         preview = st.form_submit_button("Preview cost (dry run)")
         run_now = st.form_submit_button("Run simulate")
@@ -265,7 +279,9 @@ def _spawn(
     st.query_params["kind"] = kind
     results: dict[str, WorkerResult] = st.session_state.setdefault("run_results", {})
     run_in_worker_thread(coro_factory=coro_factory, results=results, key=run_id)
-    st.success(f"Started {kind} run `{run_id}`. Live progress below.")
+    # Re-render so _active_progress (at the top) picks up the new run_id
+    # immediately instead of waiting for the fragment's next 1s tick.
+    st.rerun()
 
 
 def _active_progress() -> None:
