@@ -13,19 +13,17 @@ absence of data we couldn't extract).
 
 from __future__ import annotations
 
-import re
 from typing import Any
 
 from rapidfuzz import fuzz
 
 from aeo.types.audit import CheckResult, CheckStatus, Finding
 from aeo.types.crawl import CrawlResult
+from aeo.utils.normalize import normalize_address, normalize_phone
 
 CHECKER_ID = "nap_consistency"
 POINTS_POSSIBLE = 10.0
 _MATCH_THRESHOLD = 85.0
-_NON_DIGIT_RE = re.compile(r"\D+")
-_PUNCT_WS_RE = re.compile(r"[\s,.\-]+")
 
 
 def check(crawl: CrawlResult) -> CheckResult:
@@ -56,7 +54,7 @@ def check(crawl: CrawlResult) -> CheckResult:
     points = 0.0
 
     if phones:
-        phone_consistent = _values_consistent([_normalize_phone(p) for p in phones])
+        phone_consistent = _values_consistent([normalize_phone(p) for p in phones])
         if phone_consistent:
             points += 4.0
         else:
@@ -70,7 +68,7 @@ def check(crawl: CrawlResult) -> CheckResult:
             )
 
     if addresses:
-        address_consistent = _values_consistent([_normalize_address(a) for a in addresses])
+        address_consistent = _values_consistent([normalize_address(a) for a in addresses])
         if address_consistent:
             points += 4.0
         else:
@@ -147,19 +145,6 @@ def _render_address(addr: Any) -> str | None:
         joined = ", ".join(p for p in parts if isinstance(p, str) and p)
         return joined or None
     return None
-
-
-def _normalize_phone(value: str) -> str:
-    """Strip non-digits; drop a leading US country-code digit so different
-    formatting variants of the same number compare equal."""
-    digits = _NON_DIGIT_RE.sub("", value)
-    if len(digits) == 11 and digits.startswith("1"):
-        digits = digits[1:]
-    return digits
-
-
-def _normalize_address(value: str) -> str:
-    return _PUNCT_WS_RE.sub(" ", value).strip().lower()
 
 
 def _values_consistent(values: list[str]) -> bool:
