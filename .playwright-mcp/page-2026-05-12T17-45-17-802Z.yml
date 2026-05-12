@@ -1,0 +1,193 @@
+- generic [ref=e2]:
+  - generic [ref=e7]:
+    - button "keyboard_double_arrow_left" [ref=e353] [cursor=pointer]:
+      - generic [ref=e355]: keyboard_double_arrow_left
+    - generic [ref=e11]:
+      - heading "AEO" [level=1] [ref=e15]
+      - paragraph [ref=e20]: local UI · phases 0-4
+      - generic [ref=e22]:
+        - paragraph [ref=e26]: Navigate
+        - radiogroup "Navigate" [ref=e27] [cursor=pointer]:
+          - generic [ref=e28]:
+            - radio "All Runs"
+            - paragraph [ref=e33]: All Runs
+          - generic [ref=e34]:
+            - radio "Run Pipeline" [checked] [active]
+            - paragraph [ref=e39]: Run Pipeline
+          - generic [ref=e40]:
+            - radio "Resume"
+            - paragraph [ref=e45]: Resume
+          - generic [ref=e46]:
+            - radio "Models & Costs"
+            - paragraph [ref=e51]: Models & Costs
+      - separator [ref=e56]
+      - paragraph [ref=e61]:
+        - text: "DB:"
+        - code [ref=e62]: /Users/julian/dev/aeo-yo/data/aeo.db
+      - paragraph [ref=e67]:
+        - text: "Log:"
+        - code [ref=e68]: 2026-05-12.jsonl
+  - generic [ref=e3]:
+    - banner [ref=e71]:
+      - generic [ref=e74]:
+        - button "Deploy" [ref=e76] [cursor=pointer]:
+          - generic [ref=e78]: Deploy
+        - button "Main menu" [ref=e80] [cursor=pointer]:
+          - img [ref=e81]
+    - generic [ref=e84]:
+      - heading "Run Pipeline" [level=2] [ref=e356]:
+        - text: Run Pipeline
+        - generic [ref=e90]:
+          - link "Link to heading":
+            - /url: "#all-runs"
+            - img
+      - paragraph [ref=e95]:
+        - text: Each card spawns a background thread. Refresh-safe via
+        - code [ref=e357]: "?run_id=..."
+        - text: in the URL. Watch the structured log for progress.
+      - heading "Crawl" [level=3] [ref=e362]:
+        - text: Crawl
+        - generic [ref=e363]:
+          - link "Link to heading":
+            - /url: "#crawl"
+            - img
+      - generic [ref=e365]:
+        - generic [ref=e367]:
+          - paragraph [ref=e371]: URL
+          - textbox "URL" [ref=e374]:
+            - /placeholder: https://example.com
+        - generic [ref=e376]:
+          - generic [ref=e380]:
+            - paragraph [ref=e384]: Vertical
+            - textbox "Vertical" [ref=e387]:
+              - /placeholder: ""
+              - text: plumbing
+          - generic [ref=e391]:
+            - paragraph [ref=e395]: City
+            - textbox "City" [ref=e398]:
+              - /placeholder: ""
+              - text: Austin
+          - generic [ref=e402]:
+            - paragraph [ref=e406]: State
+            - textbox "State" [ref=e409]:
+              - /placeholder: ""
+              - text: TX
+        - button "Run crawl" [ref=e413] [cursor=pointer]:
+          - paragraph [ref=e417]: Run crawl
+      - separator [ref=e422]
+      - heading "Audit (crawl + audit DAG)" [level=3] [ref=e427]:
+        - text: Audit (crawl + audit DAG)
+        - generic [ref=e428]:
+          - link "Link to heading":
+            - /url: "#audit-crawl-audit-dag"
+            - img
+      - generic [ref=e431]:
+        - generic [ref=e433]:
+          - paragraph [ref=e437]: URL
+          - textbox "URL" [ref=e440]:
+            - /placeholder: https://example.com
+        - generic [ref=e442]:
+          - generic [ref=e446]:
+            - paragraph [ref=e450]: Vertical
+            - textbox "Vertical" [ref=e453]:
+              - /placeholder: ""
+              - text: plumbing
+          - generic [ref=e457]:
+            - paragraph [ref=e461]: City
+            - textbox "City" [ref=e464]:
+              - /placeholder: ""
+              - text: Austin
+          - generic [ref=e468]:
+            - paragraph [ref=e472]: State
+            - textbox "State" [ref=e475]:
+              - /placeholder: ""
+              - text: TX
+        - button "Run audit" [ref=e479] [cursor=pointer]:
+          - paragraph [ref=e483]: Run audit
+      - separator [ref=e488]
+      - heading "Simulate" [level=3] [ref=e493]:
+        - text: Simulate
+        - generic [ref=e494]:
+          - link "Link to heading":
+            - /url: "#simulate"
+            - img
+      - generic [ref=e497]:
+        - generic [ref=e499]:
+          - generic [ref=e500]:
+            - paragraph [ref=e503]: Existing domain (skip crawl)
+            - button "Help for Existing domain (skip crawl)" [ref=e507] [cursor=pointer]:
+              - img [ref=e508]
+          - textbox "Existing domain (skip crawl)" [ref=e513]:
+            - /placeholder: example.com
+        - generic [ref=e515]:
+          - generic [ref=e516]:
+            - paragraph [ref=e519]: URL (fresh full DAG)
+            - button "Help for URL (fresh full DAG)" [ref=e523] [cursor=pointer]:
+              - img [ref=e524]
+          - textbox "URL (fresh full DAG)" [ref=e529]:
+            - /placeholder: https://example.com
+        - generic [ref=e531]:
+          - generic [ref=e535]:
+            - paragraph [ref=e539]: Vertical
+            - textbox "Vertical" [ref=e542]:
+              - /placeholder: ""
+              - text: plumbing
+          - generic [ref=e546]:
+            - paragraph [ref=e550]: City
+            - textbox "City" [ref=e553]:
+              - /placeholder: ""
+              - text: Austin
+          - generic [ref=e557]:
+            - paragraph [ref=e561]: State
+            - textbox "State" [ref=e564]:
+              - /placeholder: ""
+              - text: TX
+        - generic [ref=e566]:
+          - paragraph [ref=e570]: Models
+          - generic [ref=e573]:
+            - generic [ref=e574]:
+              - button "claude-opus-4-7, close by backspace":
+                - generic "claude-opus-4-7" [ref=e575]
+                - img [ref=e577] [cursor=pointer]
+              - button "claude-sonnet-4-6, close by backspace":
+                - generic "claude-sonnet-4-6" [ref=e579]
+                - img [ref=e581] [cursor=pointer]
+              - combobox "Selected claude-opus-4-7, claude-sonnet-4-6. Models" [ref=e584]
+            - generic [ref=e585]:
+              - button "Clear all" [ref=e586] [cursor=pointer]
+              - img "open" [ref=e588] [cursor=pointer]
+        - button "Preview cost (dry run)" [ref=e593] [cursor=pointer]:
+          - paragraph [ref=e597]: Preview cost (dry run)
+        - button "Run simulate" [ref=e601] [cursor=pointer]:
+          - paragraph [ref=e605]: Run simulate
+      - separator [ref=e610]
+      - heading "Analyze (re-judge an existing run)" [level=3] [ref=e615]:
+        - text: Analyze (re-judge an existing run)
+        - generic [ref=e616]:
+          - link "Link to heading":
+            - /url: "#analyze-re-judge-an-existing-run"
+            - img
+      - generic [ref=e619]:
+        - generic [ref=e621]:
+          - paragraph [ref=e625]: run_id
+          - textbox "run_id" [ref=e628]:
+            - /placeholder: paste a run_id from the All Runs tab
+        - generic [ref=e631]:
+          - generic [ref=e632]:
+            - paragraph [ref=e635]: judge sample rate
+            - button "Help for judge sample rate" [ref=e639] [cursor=pointer]:
+              - img [ref=e640]
+          - generic [ref=e643]:
+            - slider "judge sample rate" [ref=e647]:
+              - generic:
+                - generic:
+                  - paragraph: "1.00"
+            - generic:
+              - generic:
+                - paragraph: "0.05"
+              - generic:
+                - paragraph: "1.00"
+        - button "Re-judge (run analyze)" [ref=e652] [cursor=pointer]:
+          - paragraph [ref=e656]: Re-judge (run analyze)
+      - paragraph [ref=e661]: Pick a run with existing simulations to estimate cost — the judge calls one model per sampled simulation.
+      - separator [ref=e666]

@@ -1,0 +1,158 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]: Ovation AI Strategies — MRR @ Month 12 — Analyst Note
+    - heading "What's actually feasible by end of Year One?" [level=1] [ref=e6]:
+      - text: What's
+      - emphasis [ref=e7]: actually feasible
+      - text: by end of Year One?
+    - paragraph [ref=e8]: A direct read on the three scenario tracks, projected to Month 12 — including a flag on internal data inconsistencies in the source model, and where the assumptions are sandbagged vs. optimistic.
+    - generic [ref=e9]:
+      - generic [ref=e10]:
+        - strong [ref=e11]: "Source model:"
+        - text: ovation-growth-projection.html
+      - generic [ref=e12]:
+        - strong [ref=e13]: "Question:"
+        - text: MRR at M12
+      - generic [ref=e14]:
+        - strong [ref=e15]: "Date:"
+        - text: 2026-05-12
+  - generic [ref=e16]:
+    - emphasis [ref=e17]: //
+    - text: MRR @ Month 12 — All Three Scenarios
+  - paragraph [ref=e18]: The Conservative scenario goes to M15 in the source table. Realistic stops at M10, Ideal at M8 (each hits 1K customers before M12). Realistic and Ideal extrapolated using the model's own growth math — new retainers minus churn at the modeled rate, valued at $875 blended retainer plus exclusivity uptake.
+  - table [ref=e19]:
+    - rowgroup [ref=e20]:
+      - row "Scenario Retainer MRR Exclusivity Total Recurring Active Clients ARR Run-Rate" [ref=e21]:
+        - columnheader "Scenario" [ref=e22]
+        - columnheader "Retainer MRR" [ref=e23]
+        - columnheader "Exclusivity" [ref=e24]
+        - columnheader "Total Recurring" [ref=e25]
+        - columnheader "Active Clients" [ref=e26]
+        - columnheader "ARR Run-Rate" [ref=e27]
+    - rowgroup [ref=e28]:
+      - row "Conservative (from table) $71,750 $4,900 ~$76.7K 82 ~$920K" [ref=e29]:
+        - cell "Conservative (from table)" [ref=e30]
+        - cell "$71,750" [ref=e31]
+        - cell "$4,900" [ref=e32]
+        - cell "~$76.7K" [ref=e33]
+        - cell "82" [ref=e34]
+        - cell "~$920K" [ref=e35]
+      - row "Realistic (extrapolated M10→M12) ~$231K ~$24K ~$255K ~265 ~$3.06M" [ref=e36]:
+        - cell "Realistic (extrapolated M10→M12)" [ref=e37]
+        - cell "~$231K" [ref=e38]
+        - cell "~$24K" [ref=e39]
+        - cell "~$255K" [ref=e40]
+        - cell "~265" [ref=e41]
+        - cell "~$3.06M" [ref=e42]
+      - row "Ideal (extrapolated M8→M12) ~$543K ~$86K ~$629K ~620 ~$7.55M" [ref=e43]:
+        - cell "Ideal (extrapolated M8→M12)" [ref=e44]
+        - cell "~$543K" [ref=e45]
+        - cell "~$86K" [ref=e46]
+        - cell "~$629K" [ref=e47]
+        - cell "~620" [ref=e48]
+        - cell "~$7.55M" [ref=e49]
+  - generic [ref=e50]:
+    - strong [ref=e51]: "Realistic extrapolation:"
+    - text: From M10 the model is adding ~36 new retainers/mo and losing ~6 to 3% churn → +30 net/mo × 2 months → ~265 clients × $875 blended retainer + 15% exclusivity uptake.
+    - strong [ref=e52]: "Ideal extrapolation:"
+    - text: 75 new − 7 churn at 2% = +68 net/mo × 4 months → ~620 clients × $875 + 22% exclusivity uptake.
+  - generic [ref=e53]:
+    - emphasis [ref=e54]: //
+    - text: Data Inconsistency in Source Model
+  - generic [ref=e55]:
+    - generic [ref=e56]: ⚠ Summary Cards Undercount the Tables
+    - text: The "MRR at month X" tiles at the top of each scenario panel don't reconcile to the row-level tables underneath. Pick one source of truth before this document goes to anyone external. The tables are internally consistent (retainer growth math checks out month-over-month); the summary cards look like an earlier draft.
+  - table [ref=e57]:
+    - rowgroup [ref=e58]:
+      - row "Scenario Summary Card Says Table Row Shows Delta" [ref=e59]:
+        - columnheader "Scenario" [ref=e60]
+        - columnheader "Summary Card Says" [ref=e61]
+        - columnheader "Table Row Shows" [ref=e62]
+        - columnheader "Delta" [ref=e63]
+    - rowgroup [ref=e64]:
+      - row "Conservative @ M12 $48K MRR $71.8K retainer + $4.9K excl = $76.7K +$28.7K under-stated" [ref=e65]:
+        - cell "Conservative @ M12" [ref=e66]
+        - cell "$48K MRR" [ref=e67]
+        - cell "$71.8K retainer + $4.9K excl = $76.7K" [ref=e68]
+        - cell "+$28.7K under-stated" [ref=e69]
+      - row "Realistic @ M10 $128K MRR $179.4K retainer + $18.7K excl = $198.1K +$70.1K under-stated" [ref=e70]:
+        - cell "Realistic @ M10" [ref=e71]
+        - cell "$128K MRR" [ref=e72]
+        - cell "$179.4K retainer + $18.7K excl = $198.1K" [ref=e73]
+        - cell "+$70.1K under-stated" [ref=e74]
+      - row "Ideal @ M8 $248K MRR $319.4K retainer + $48.2K excl = $367.6K +$119.6K under-stated" [ref=e75]:
+        - cell "Ideal @ M8" [ref=e76]
+        - cell "$248K MRR" [ref=e77]
+        - cell "$319.4K retainer + $48.2K excl = $367.6K" [ref=e78]
+        - cell "+$119.6K under-stated" [ref=e79]
+  - generic [ref=e80]:
+    - emphasis [ref=e81]: //
+    - text: What's Actually Feasible — Honest Read
+  - generic [ref=e82]:
+    - generic [ref=e83]: The Realistic ~$255K MRR @ M12 is the Number to Anchor On
+    - text: "Three reasons it's defensible:"
+    - paragraph [ref=e84]:
+      - strong [ref=e85]: 1. 18% close rate on demos
+      - text: is on the high end but reachable when reps qualify aggressively. Conservative's 12% is closer to cold-D2D industry baseline; Realistic assumes you've actually selected for the right ICP and the entry offer is a real foot-in-door, not a cold pitch.
+    - paragraph [ref=e86]:
+      - strong [ref=e87]: 2. 30% entry→retainer at 90d
+      - text: "is the load-bearing assumption. The source model's own callout names it: depends entirely on Perplexity citations appearing before the MPA call. If citations slip to day 30+, this drops to ~20% and you fall into Conservative territory fast."
+    - paragraph [ref=e88]:
+      - strong [ref=e89]: 3. 3% monthly churn = 36% annualized.
+      - text: For a productized service at $875/mo with monthly reports as the retention mechanism, that's achievable but not automatic. Moving from 3% → 5% costs ~$50K MRR by M12 just on lost clients.
+  - generic [ref=e90]:
+    - generic [ref=e91]:
+      - generic [ref=e92]: Where the Model is Conservative (You May Be Sandbagging)
+      - list [ref=e93]:
+        - listitem [ref=e94]:
+          - text: →
+          - strong [ref=e95]: Rep productivity held flat.
+          - text: 15 stops/day × 35% contact × 18% close = ~12 closes/mo/rep. Model assumes a rep at M12 produces the same as a rep at M3. Surviving reps post-15% quarterly cull are well above average — per-rep productivity should drift up 15–25%.
+        - listitem [ref=e96]:
+          - text: →
+          - strong [ref=e97]: Exclusivity uptake at 15%
+          - text: is low for a "no extra cost, locks out competitors" upgrade pitched on a warm retainer client. Industry land-and-expand programs see 25–35%. Pushing to 22% on Realistic conversion adds ~$12K MRR by M12.
+        - listitem [ref=e98]:
+          - text: →
+          - strong [ref=e99]: No referral channel modeled.
+          - text: Every customer acquired by D2D. By month 6+, with 200+ happy retainer clients, expect 5–10% of new retainer sign-ups via referral at ~$0 CAC. Pure margin.
+    - generic [ref=e100]:
+      - generic [ref=e101]: Where the Model is Optimistic
+      - list [ref=e102]:
+        - listitem [ref=e103]:
+          - text: →
+          - strong [ref=e104]: Phase 2/3 expansion timing.
+          - text: Realistic puts Phase 3 at M5, going 15→25 reps in one month. Hiring + 3-week ramp means those 10 new reps don't actually produce until M6. The $40K entry revenue jump in M5 assumes immediate productivity. Push out 1 month — milestone shifts M10 → M11.
+        - listitem [ref=e105]:
+          - text: →
+          - strong [ref=e106]: 9 cities by M5 is a lot of operational surface area
+          - text: for one founder + ops layer. Real risk is rep quality drift in cities you can't visit weekly. The $2K-MRR/territory expansion trigger doesn't account for management bandwidth as a separate constraint.
+        - listitem [ref=e107]:
+          - text: →
+          - strong [ref=e108]: Blended $875 retainer assumes mix.
+          - text: If micro-business retainers ($615) over-index in mid-market cities like Boise and Colorado Springs, blended drops to ~$780, knocking ~$20K off M12 MRR.
+  - generic [ref=e109]:
+    - generic [ref=e110]: // TL;DR — get excited about this
+    - generic [ref=e111]:
+      - text: Realistic =
+      - emphasis [ref=e112]: $250K MRR / $3M ARR run-rate
+      - text: by end of year one is genuinely achievable.
+    - generic [ref=e113]:
+      - paragraph [ref=e114]:
+        - text: "Two operational levers determine whether you land Realistic or Ideal:"
+        - strong [ref=e115]: (1) Perplexity citations appearing inside the 30-day window
+        - text: ", and"
+        - strong [ref=e116]: (2) monthly churn under 3%
+        - text: . Both are product execution problems with known solutions — not strategic bets.
+      - paragraph [ref=e117]:
+        - text: The Ideal scenario (
+        - strong [ref=e118]: $629K MRR, ~$7.5M ARR run-rate
+        - text: ") is what happens when those two levers compound: faster citations → 45% retainer conversion → fewer reps per dollar → better unit economics → ability to pay reps more → lower attrition → higher per-rep productivity. The flywheel exists. The question is whether citation-in-21-days can become a near-deterministic outcome of your audit + remediate workflow."
+      - paragraph [ref=e119]:
+        - strong [ref=e120]: That's the connection to the AEO platform in this repo.
+        - text: Audit / simulate / remediate is the citation-acceleration engine that turns Realistic into Ideal. The growth model is downstream of whether the platform actually moves citations within 30 days.
+  - contentinfo [ref=e121]:
+    - generic [ref=e122]:
+      - emphasis [ref=e123]: Ovation
+      - text: AI Strategies — Analyst Note
+    - generic [ref=e124]: Confidential — Year One MRR Analysis — 2026
