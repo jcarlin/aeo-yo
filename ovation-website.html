@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ovation AI Strategies — Get Found by AI. Get the Call.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&display=swap');
+
+:root {
+  --navy: #0d1f3c;
+  --navy2: #122448;
+  --navy3: #162d58;
+  --steel: #1e3a6e;
+  --blue: #2255a4;
+  --blue2: #2d6bc4;
+  --sky: #4a8fd4;
+  --sky2: #6aaee8;
+  --silver: #8a9bb8;
+  --silver2: #b0c0d8;
+  --fog: #d0daea;
+  --white: #f0f5fc;
+  --pure: #ffffff;
+  --gold: #c8a84b;
+  --gold2: #e0c870;
+
+  --grad1: linear-gradient(135deg, #0d1f3c 0%, #162d58 50%, #0d1f3c 100%);
+  --grad2: linear-gradient(135deg, #122448 0%, #1e3a6e 100%);
+  --grad-blue: linear-gradient(135deg, #2255a4 0%, #4a8fd4 100%);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ══ NOISE TEXTURE OVERLAY ══ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: .4;
+}
+
+/* ══ NAV ══ */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(13,31,60,.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(74,143,212,.15);
+  padding: 0 40px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+/* CSS LOGO RECREATION */
+.logo-mark {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.logo-star {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -52%);
+  width: 0;
+  height: 0;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.logo-star::before {
+  content: '★';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 26px;
+  background: linear-gradient(160deg, #4a8fd4 0%, #1e3a6e 60%, #0d1f3c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 6px rgba(74,143,212,.6));
+}
+
+.logo-arc {
+  position: absolute;
+  inset: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  border-top-color: var(--silver);
+  border-right-color: var(--silver);
+  border-left-color: var(--silver);
+  transform: rotate(10deg);
+  opacity: .6;
+}
+
+.logo-arc::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(138,155,184,.3);
+  border-radius: 50%;
+  border-bottom-color: transparent;
+}
+
+.logo-bars {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+}
+
+.logo-bar {
+  height: 2px;
+  background: var(--silver);
+  opacity: .7;
+}
+
+.logo-bar:first-child { width: 22px; }
+.logo-bar:last-child { width: 16px; }
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.logo-ovation {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.logo-sub {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 500;
+  font-size: .7rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  font-size: .85rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--silver2);
+  text-decoration: none;
+  transition: color .2s;
+}
+
+.nav-links a:hover { color: var(--white); }
+
+.nav-cta {
+  background: var(--grad-blue);
+  color: white !important;
+  padding: 8px 20px !important;
+  letter-spacing: .08em !important;
+  transition: opacity .2s !important;
+}
+
+.nav-cta:hover { opacity: .85; }
+
+/* ══ SECTION FRAMEWORK ══ */
+section {
+  position: relative;
+  z-index: 1;
+}
+
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* ══ HERO ══ */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 68px;
+  background: var(--grad1);
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 440px;
+  gap: 80px;
+  align-items: center;
+  padding: 80px 0;
+}
+
+.hero-eyebrow {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--sky);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: var(--sky);
+}
+
+h1.hero-h {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: clamp(2.8rem, 5.5vw, 5rem);
+  font-weight: 700;
+  line-height: .95;
+  letter-spacing: -.01em;
+  color: var(--pure);
+  margin-bottom: 24px;
+}
+
+h1.hero-h em {
+  font-style: normal;
+  color: var(--sky2);
+  display: block;
+}
+
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--silver2);
+  line-height: 1.75;
+  margin-bottom: 36px;
+  max-width: 520px;
+  font-family: 'Crimson Pro', serif;
+  font-style: italic;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(74,143,212,.15);
+  border: 1px solid rgba(74,143,212,.15);
+  margin-bottom: 36px;
+}
+
+.hs {
+  padding: 16px 12px;
+  background: rgba(13,31,60,.6);
+  text-align: center;
+}
+
+.hs-val {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--sky2);
+  line-height: 1;
+  display: block;
+}
+
+.hs-label {
+  font-size: 11px;
+  color: var(--silver);
+  letter-spacing: .06em;
+  display: block;
+  margin-top: 4px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--grad-blue);
+  color: white;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: .9rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  text-decoration: none;
+  transition: opacity .2s, transform .2s;
+  box-shadow: 0 8px 32px rgba(34,85,164,.4);
+}
+
+.btn-primary:hover { opacity: .9; transform: translateY(-1px); }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--sky2);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  font-size: .9rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  border: 1px solid rgba(74,143,212,.4);
+  text-decoration: none;
+  transition: border-color .2s, color .2s;
+}
+
+.btn-secondary:hover { border-color: var(--sky2); color: var(--pure); }
+
+/* HERO FORM CARD */
+.hero-form-card {
+  background: rgba(18,36,72,.8);
+  border: 1px solid rgba(74,143,212,.2);
+  padding: 36px 32px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 24px 80px rgba(0,0,0,.4);
+}
+
+.hfc-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--pure);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.hfc-sub {
+  font-size: 13px;
+  color: var(--silver);
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--silver);
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  background: rgba(13,31,60,.7);
+  border: 1px solid rgba(74,143,212,.2);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: .9rem;
+  padding: 11px 14px;
+  outline: none;
+  transition: border-color .2s;
+  appearance: none;
+}
+
+.form-group input::placeholder { color: rgba(176,192,216,.4); }
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--sky);
+}
+
+.form-group select option { background: var(--navy2); }
+
+.form-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.form-submit {
+  width: 100%;
+  background: var(--grad-blue);
+  color: white;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: 14px;
+  border: none;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: opacity .2s;
+}
+
+.form-submit:hover { opacity: .88; }
+
+.form-note {
+  font-size: 11px;
+  color: var(--silver);
+  text-align: center;
+  margin-top: 10px;
+  letter-spacing: .04em;
+}
+
+/* ══ SECTION HEADERS ══ */
+.sec-eyebrow {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--sky);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sec-eyebrow::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--sky);
+}
+
+h2.sec-h {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700;
+  line-height: .95;
+  letter-spacing: -.01em;
+  color: var(--pure);
+  margin-bottom: 18px;
+}
+
+h2.sec-h em { font-style: normal; color: var(--sky2); }
+
+.sec-body {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.15rem;
+  color: var(--silver2);
+  line-height: 1.75;
+  max-width: 680px;
+}
+
+/* ══ WHY ACT NOW ══ */
+#why {
+  padding: 120px 0;
+  background: var(--navy2);
+  border-top: 1px solid rgba(74,143,212,.1);
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+  margin-top: 56px;
+}
+
+.stat-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: rgba(74,143,212,.1);
+}
+
+.stat-card {
+  background: var(--navy);
+  padding: 28px 22px;
+  border-top: 3px solid var(--blue);
+}
+
+.sc-val {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--sky2);
+  line-height: 1;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.sc-label {
+  font-size: 14px;
+  color: var(--silver2);
+  line-height: 1.55;
+}
+
+.sc-label strong { color: var(--pure); display: block; font-weight: 600; margin-bottom: 4px; }
+
+.why-points {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.why-point {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.wp-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--grad-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.wp-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  color: var(--pure);
+  margin-bottom: 4px;
+}
+
+.wp-text {
+  font-size: 15px;
+  color: var(--silver2);
+  line-height: 1.65;
+}
+
+/* ══ SERVICES ══ */
+#services {
+  padding: 120px 0;
+  background: var(--grad1);
+  border-top: 1px solid rgba(74,143,212,.1);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: rgba(74,143,212,.1);
+  margin-top: 56px;
+}
+
+.service-card {
+  background: var(--navy2);
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--grad-blue);
+}
+
+.sc-num {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--sky);
+}
+
+.sc-name {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: var(--pure);
+  line-height: 1.1;
+}
+
+.sc-tag {
+  display: inline-block;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--sky2);
+  border: 1px solid rgba(74,143,212,.3);
+  padding: 3px 10px;
+  width: fit-content;
+}
+
+.sc-desc {
+  font-size: 15px;
+  color: var(--silver2);
+  line-height: 1.7;
+}
+
+.sc-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  flex: 1;
+}
+
+.sc-features li {
+  font-size: 14px;
+  color: var(--silver);
+  display: flex;
+  gap: 10px;
+  line-height: 1.5;
+}
+
+.sc-features li::before {
+  content: '→';
+  color: var(--sky);
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+/* ══ INDUSTRIES ══ */
+#industries {
+  padding: 120px 0;
+  background: var(--navy2);
+  border-top: 1px solid rgba(74,143,212,.1);
+}
+
+.ind-tabs {
+  display: flex;
+  gap: 2px;
+  flex-wrap: wrap;
+  margin-top: 48px;
+  margin-bottom: 2px;
+  background: rgba(74,143,212,.08);
+}
+
+.ind-tab {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  font-size: .78rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--silver);
+  padding: 12px 20px;
+  cursor: pointer;
+  border: none;
+  background: var(--navy);
+  transition: all .2s;
+  border-bottom: 2px solid transparent;
+}
+
+.ind-tab:hover { color: var(--sky2); }
+.ind-tab.active { color: var(--pure); border-bottom-color: var(--sky); background: var(--navy3); }
+
+.ind-panels { }
+
+.ind-panel {
+  display: none;
+  background: var(--navy);
+  border: 1px solid rgba(74,143,212,.12);
+  padding: 52px 48px;
+}
+
+.ind-panel.active { display: grid; grid-template-columns: 1fr 420px; gap: 60px; align-items: start; }
+
+.ip-icon { font-size: 2.8rem; margin-bottom: 16px; }
+
+.ip-h {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: var(--pure);
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.ip-h em { font-style: normal; color: var(--sky2); }
+
+.ip-body {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.1rem;
+  color: var(--silver2);
+  line-height: 1.75;
+  margin-bottom: 28px;
+}
+
+.ip-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: rgba(74,143,212,.1);
+  margin-bottom: 28px;
+}
+
+.ip-stat {
+  background: var(--navy2);
+  padding: 16px 14px;
+}
+
+.ip-stat-val {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--sky2);
+  line-height: 1;
+  display: block;
+}
+
+.ip-stat-label {
+  font-size: 12px;
+  color: var(--silver);
+  line-height: 1.4;
+  margin-top: 4px;
+}
+
+.ip-points {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ip-point {
+  font-size: 15px;
+  color: var(--silver2);
+  display: flex;
+  gap: 10px;
+  line-height: 1.6;
+}
+
+.ip-point::before { content: '✓'; color: var(--sky); font-weight: 700; flex-shrink: 0; }
+
+/* Industry form panel */
+.ip-form {
+  background: rgba(18,36,72,.6);
+  border: 1px solid rgba(74,143,212,.2);
+  padding: 32px 28px;
+}
+
+.ipf-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--pure);
+  margin-bottom: 4px;
+}
+
+.ipf-sub {
+  font-size: 13px;
+  color: var(--silver);
+  margin-bottom: 22px;
+  line-height: 1.5;
+}
+
+/* ══ FAQ ══ */
+#faq {
+  padding: 120px 0;
+  background: var(--grad1);
+  border-top: 1px solid rgba(74,143,212,.1);
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 80px;
+  margin-top: 56px;
+  align-items: start;
+}
+
+.faq-aside {
+  position: sticky;
+  top: 100px;
+}
+
+.faq-cred {
+  background: var(--navy2);
+  border: 1px solid rgba(74,143,212,.15);
+  padding: 28px 24px;
+  margin-bottom: 16px;
+}
+
+.fc-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--sky);
+  margin-bottom: 16px;
+}
+
+.fc-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fc-item {
+  display: flex;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--silver2);
+  line-height: 1.5;
+}
+
+.fc-item::before {
+  content: '★';
+  color: var(--gold);
+  flex-shrink: 0;
+  font-size: 12px;
+  padding-top: 2px;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.faq-item {
+  background: var(--navy2);
+  border: 1px solid rgba(74,143,212,.1);
+  overflow: hidden;
+}
+
+.faq-q {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 22px 24px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.faq-q-text {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: .02em;
+  color: var(--pure);
+  line-height: 1.35;
+}
+
+.faq-icon {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.4rem;
+  color: var(--sky);
+  flex-shrink: 0;
+  transition: transform .25s;
+  line-height: 1;
+}
+
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .3s ease;
+}
+
+.faq-item.open .faq-a { max-height: 300px; }
+
+.faq-a-inner {
+  padding: 0 24px 22px;
+  font-size: 15px;
+  color: var(--silver2);
+  line-height: 1.72;
+  border-top: 1px solid rgba(74,143,212,.08);
+  padding-top: 16px;
+}
+
+/* ══ BOTTOM CTA / FORM ══ */
+#cta {
+  padding: 120px 0;
+  background: var(--navy2);
+  border-top: 1px solid rgba(74,143,212,.15);
+}
+
+.cta-inner {
+  display: grid;
+  grid-template-columns: 1fr 480px;
+  gap: 80px;
+  align-items: center;
+}
+
+.cta-guarantee {
+  display: flex;
+  gap: 14px;
+  align-items: start;
+  margin-top: 28px;
+}
+
+.cg-icon {
+  font-size: 1.6rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.cg-text {
+  font-size: 14px;
+  color: var(--silver);
+  line-height: 1.6;
+}
+
+.cg-text strong { color: var(--sky2); display: block; font-family: 'Rajdhani', sans-serif; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px; }
+
+/* ══ FOOTER ══ */
+footer {
+  background: var(--navy);
+  border-top: 1px solid rgba(74,143,212,.1);
+  padding: 48px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.foot-copy {
+  font-size: 13px;
+  color: var(--silver);
+  letter-spacing: .04em;
+}
+
+.foot-links {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+
+.foot-links a {
+  font-size: 13px;
+  color: var(--silver);
+  text-decoration: none;
+  letter-spacing: .04em;
+  transition: color .2s;
+}
+
+.foot-links a:hover { color: var(--sky2); }
+
+/* ══ DIVIDER ══ */
+.rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(74,143,212,.3), transparent);
+  margin: 56px 0;
+}
+
+/* ══ ANIMATIONS ══ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-left > * {
+  opacity: 0;
+  animation: fadeUp .7s ease forwards;
+}
+
+.hero-eyebrow { animation-delay: .1s; }
+h1.hero-h { animation-delay: .2s; }
+.hero-sub { animation-delay: .3s; }
+.hero-stats { animation-delay: .4s; }
+.hero-actions { animation-delay: .5s; }
+
+.hero-form-card {
+  opacity: 0;
+  animation: fadeUp .7s ease .3s forwards;
+}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width: 960px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .container { padding: 0 20px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero-form-card { max-width: 100%; }
+  .why-grid { grid-template-columns: 1fr; gap: 48px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .ind-panel.active { grid-template-columns: 1fr; }
+  .faq-grid { grid-template-columns: 1fr; }
+  .faq-aside { position: static; }
+  .cta-inner { grid-template-columns: 1fr; }
+  .ip-stats { grid-template-columns: 1fr 1fr; }
+  .form-cols { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <div class="logo-mark">
+      <div class="logo-arc"></div>
+      <div class="logo-star"></div>
+      <div class="logo-bars">
+        <div class="logo-bar"></div>
+        <div class="logo-bar"></div>
+      </div>
+    </div>
+    <div class="logo-text">
+      <span class="logo-ovation">Ovation</span>
+      <span class="logo-sub">AI Strategies</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#why">Why Now</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#industries">Industries</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#cta" class="nav-cta">Free Audit</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="hero-eyebrow">AI Visibility for Local Businesses</div>
+        <h1 class="hero-h">When Someone Asks AI<br>For Your Business —<br><em>Do You Appear?</em></h1>
+        <p class="hero-sub">ChatGPT, Perplexity, and Google AI are giving your potential customers one name. If it isn't yours, it's your competitor's. We change that.</p>
+        <div class="hero-stats">
+          <div class="hs"><span class="hs-val">92%</span><span class="hs-label">of local businesses are invisible to AI systems right now</span></div>
+          <div class="hs"><span class="hs-val">9×</span><span class="hs-label">higher conversion rate from AI-referred customers</span></div>
+          <div class="hs"><span class="hs-val">30–90</span><span class="hs-label">days to your first AI citations after we begin</span></div>
+        </div>
+        <div class="hero-actions">
+          <a href="#cta" class="btn-primary">Get Your Free AI Audit →</a>
+          <a href="#why" class="btn-secondary">See The Data</a>
+        </div>
+      </div>
+
+      <div class="hero-form-card">
+        <div class="hfc-title">Complimentary Market Position Assessment</div>
+        <p class="hfc-sub">We'll run a live AI audit showing exactly where your business stands — and where your competitors are being recommended instead. Free. No obligation.</p>
+        <form onsubmit="return false;">
+          <div class="form-cols">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="John">
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Smith">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Business Name</label>
+            <input type="text" placeholder="Smith Law Firm">
+          </div>
+          <div class="form-group">
+            <label>Your Role</label>
+            <select>
+              <option value="" disabled selected>Select your role</option>
+              <option>Owner / Founder</option>
+              <option>Managing Partner</option>
+              <option>General Manager</option>
+              <option>Marketing Manager</option>
+              <option>Office Manager</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Business Email</label>
+            <input type="email" placeholder="john@smithlawfirm.com">
+          </div>
+          <div class="form-cols">
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="tel" placeholder="(512) 555-0100">
+            </div>
+            <div class="form-group">
+              <label>City</label>
+              <input type="text" placeholder="Austin, TX">
+            </div>
+          </div>
+          <button type="submit" class="form-submit">Schedule My Free Audit →</button>
+          <p class="form-note">No credit card. No commitment. A real human will contact you within one business day.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHY ACT NOW ══ -->
+<section id="why">
+  <div class="container">
+    <div class="sec-eyebrow">The Shift Is Already Happening</div>
+    <h2 class="sec-h">AI Search Is Not the Future.<br><em>It Is Right Now.</em></h2>
+    <p class="sec-body">Every day your potential customers are asking AI systems for recommendations. They're getting names. Most of the time, yours isn't one of them. Here's what the data shows about where local business discovery is heading — and how fast.</p>
+
+    <div class="why-grid">
+      <div class="stat-cards">
+        <div class="stat-card">
+          <span class="sc-val">1.2%</span>
+          <div class="sc-label"><strong>AI Recommendation Rate</strong>Only 1.2% of local businesses are being recommended by ChatGPT — versus 35.9% appearing in Google's local results. AI visibility is 30× harder than local SEO.</div>
+        </div>
+        <div class="stat-card">
+          <span class="sc-val">9–23×</span>
+          <div class="sc-label"><strong>Conversion Advantage</strong>Customers who find a business through an AI recommendation convert at 9 to 23 times the rate of organic search visitors. They arrive ready to buy.</div>
+        </div>
+        <div class="stat-card">
+          <span class="sc-val">8%</span>
+          <div class="sc-label"><strong>Businesses Ready for AI</strong>Only 8% of local businesses have websites correctly structured for AI visibility. The other 92% are effectively invisible — including most of your competitors.</div>
+        </div>
+        <div class="stat-card">
+          <span class="sc-val">30%+</span>
+          <div class="sc-label"><strong>Buyers Using AI Now</strong>In high-value purchase categories, more than 30% of buyers are consulting AI systems before making a decision. That number grows every month.</div>
+        </div>
+      </div>
+
+      <div class="why-points">
+        <div class="why-point">
+          <div class="wp-icon">🎯</div>
+          <div>
+            <div class="wp-title">AI Gives One Answer</div>
+            <p class="wp-text">When someone asks ChatGPT who to call, it doesn't give them a list of ten options. It recommends one or two. If your business isn't structured for AI to understand and trust, you will never be that recommendation — regardless of how good your service actually is.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="wp-icon">⚡</div>
+          <div>
+            <div class="wp-title">The Window Is Closing</div>
+            <p class="wp-text">Right now, most of your competitors are also invisible to AI. The businesses that establish AI citation authority in the next 12 months will be extremely difficult to displace. First mover advantage in AI visibility is real and it compounds.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="wp-icon">📈</div>
+          <div>
+            <div class="wp-title">Results Are Measurable</div>
+            <p class="wp-text">AI citation authority is not a vague promise. We measure your citation rate across six AI platforms before we start and every week after. You can see exactly where you're being recommended, where you aren't, and how that changes over time.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="wp-icon">🔒</div>
+          <div>
+            <div class="wp-title">Exclusivity Is Available Now</div>
+            <p class="wp-text">We offer zip code exclusivity — meaning we will not work with any direct competitor in your specialty and geography for as long as you remain a client. We can only make this offer to one business per market. The first to sign owns it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVICES ══ -->
+<section id="services">
+  <div class="container">
+    <div class="sec-eyebrow">Our Three Services</div>
+    <h2 class="sec-h">Everything Your Business Needs<br><em>To Win in AI Search</em></h2>
+    <p class="sec-body">Three distinct services. Each one delivers standalone value. Together they make your business the answer AI gives when a customer in your market asks for what you do.</p>
+
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="sc-num">Service 01</div>
+        <div class="sc-name">AI Presence Foundation</div>
+        <div class="sc-tag">One-Time Deployment</div>
+        <p class="sc-desc">The technical groundwork that makes your business readable and trustworthy to every AI system. Without this layer, nothing else works. AI cannot recommend what it cannot understand.</p>
+        <ul class="sc-features">
+          <li>Full AI citation audit across 6 platforms — your starting benchmark</li>
+          <li>Structured data deployment making your site machine-readable</li>
+          <li>Google Business Profile optimization — the primary local AI signal</li>
+          <li>Business identity unified across 60+ online directories</li>
+          <li>AI crawler access file deployed to your domain</li>
+          <li>Delivered and validated within 48 hours</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="sc-num">Service 02</div>
+        <div class="sc-name">Agentic Storefront</div>
+        <div class="sc-tag">Forward-Looking Layer</div>
+        <p class="sc-desc">AI systems are evolving from answering questions to taking actions — booking appointments, making reservations, purchasing services. This service positions your business to be found, trusted, and transacted with by AI agents acting on your customers' behalf.</p>
+        <ul class="sc-features">
+          <li>Entity signals that allow AI agents to verify and trust your business</li>
+          <li>Structured discovery pathways for automated AI interactions</li>
+          <li>Booking and contact information formatted for agent accessibility</li>
+          <li>Continuous compatibility updates as AI agent standards evolve</li>
+          <li>Designed for the next generation of AI-driven commerce</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="sc-num">Service 03</div>
+        <div class="sc-name">Citation Authority Program</div>
+        <div class="sc-tag">Monthly — Compounding Results</div>
+        <p class="sc-desc">The ongoing engine that builds your authority in AI systems month over month. Citation rates compound. The businesses that invest in this consistently will be nearly impossible to displace once established.</p>
+        <ul class="sc-features">
+          <li>Weekly citation monitoring across ChatGPT, Perplexity, Google AI, Gemini, Copilot, and Claude</li>
+          <li>Expert content published monthly targeting your highest-value AI queries</li>
+          <li>Off-site authority building across trusted platforms</li>
+          <li>Competitor movement tracking — you're always one step ahead</li>
+          <li>Monthly report delivered automatically on the 1st showing real progress</li>
+          <li>Zip code exclusivity available — lock out your competitors</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div style="text-align:center;margin-top:48px;">
+      <a href="#cta" class="btn-primary">Find Out Where You Stand — Free →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ INDUSTRIES ══ -->
+<section id="industries">
+  <div class="container">
+    <div class="sec-eyebrow">Your Industry</div>
+    <h2 class="sec-h">AI Visibility Matters Differently<br><em>In Every Industry</em></h2>
+    <p class="sec-body">The same shift is happening across every local business category — but the stakes, the queries, and the competitive dynamics are different. Here's what it means for your specific business.</p>
+
+    <div class="ind-tabs">
+      <button class="ind-tab active" onclick="showIndustry('law')">Personal Injury Law</button>
+      <button class="ind-tab" onclick="showIndustry('dental')">Dental</button>
+      <button class="ind-tab" onclick="showIndustry('healthcare')">Healthcare</button>
+      <button class="ind-tab" onclick="showIndustry('home')">Home Services</button>
+      <button class="ind-tab" onclick="showIndustry('auto')">Car Dealerships</button>
+      <button class="ind-tab" onclick="showIndustry('tourism')">Tourism</button>
+    </div>
+
+    <!-- LAW -->
+    <div class="ind-panel active" id="ind-law">
+      <div>
+        <div class="ip-icon">⚖️</div>
+        <h3 class="ip-h">Personal Injury Law<br><em>One AI Recommendation. One Case.</em></h3>
+        <p class="ip-body">When someone is in an accident, they reach for their phone. Increasingly, they ask ChatGPT or Perplexity who to call — not Google. The firm that appears in that moment gets the call. The firms that don't are invisible at the highest-intent moment in the entire client journey.</p>
+        <div class="ip-stats">
+          <div class="ip-stat"><span class="ip-stat-val">11.9×</span><div class="ip-stat-label">Growth in legal queries on AI platforms in the past 12 months</div></div>
+          <div class="ip-stat"><span class="ip-stat-val">$50K+</span><div class="ip-stat-label">Average case value for a client who comes through an AI recommendation</div></div>
+          <div class="ip-stat"><span class="ip-stat-val">82%</span><div class="ip-stat-label">Of AI legal recommendations go to firms with complete structured data</div></div>
+          <div class="ip-stat"><span class="ip-stat-val">1 firm</span><div class="ip-stat-label">Per specialty per zip code can hold exclusivity — first to sign owns the market</div></div>
+        </div>
+        <div class="ip-points">
+          <div class="ip-point">Your firm appears when someone asks "best personal injury attorney near me" on ChatGPT</div>
+          <div class="ip-point">Your attorneys are recognized as credentialed experts by AI systems — not just another name</div>
+          <div class="ip-point">Your competitors cannot be recommended in your zip code if you hold exclusivity</div>
+          <div class="ip-point">You receive a monthly report showing exactly which AI platforms are recommending your firm</div>
+        </div>
+      </div>
+      <div class="ip-form">
+        <div class="ipf-title">Free Market Position Assessment</div>
+        <p class="ipf-sub">See exactly where your firm appears — and where your competitors are being recommended instead.</p>
+        <form onsubmit="return false;">
+          <div class="form-group"><label>Your Name</label><input type="text" placeholder="James Smith"></div>
+          <div class="form-group"><label>Firm Name</label><input type="text" placeholder="Smith & Associates Law"></div>
+          <div class="form-group"><label>Your Role</label><select><option value="" disabled selected>Select role</option><option>Managing Partner</option><option>Owner</option><option>Office Manager</option><option>Other</option></select></div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="james@smithlaw.com"></div>
+          <div class="form-group"><label>Phone</label><input type="tel" placeholder="(512) 555-0100"></div>
+          <div class="form-group"><label>City</label><input type="text" placeholder="Austin, TX"></div>
+          <button type="submit" class="form-submit">Get My Free Audit →</button>
+          <p class="form-note">No cost. No commitment. Results within 1 business day.</p>
+        </form>
+      </div>
+    </div>
+
+    <!-- DENTAL -->
+    <div class="ind-panel" id="ind-dental">
+      <div>
+        <div class="ip-icon">🦷</div>
+        <h3 class="ip-h">Dental Practices<br><em>Patients Ask AI First. Now.</em></h3>
+        <p class="ip-body">New patient acquisition is the lifeblood of every dental practice — and the way new patients find dentists is changing faster than most practice owners realize. AI systems are becoming the first stop for patients searching for a dentist in a new city, or finally getting around to booking that appointment they've been putting off.</p>
+        <div class="ip-stats">
+          <div class="ip-stat"><span class="ip-stat-val">68%</span><div class="ip-stat-label">Of patients who find a dentist through AI book an appointment within 48 hours</div></div>
+          <div class="ip-stat"><span class="ip-stat-val">$2,400+</span><div class="ip-stat-label">Average lifetime value of a new patient acquired through an AI recommendation</div></div>
+          <div class="ip-stat"><span class="ip-stat-val">94%</span><div class="ip-stat-label">Of dental practices have zero AI citations — the competitive gap is wide open</div></div>
+          <div class="ip-stat"><span class="ip-stat-val">9×</span><div class="ip-stat-label">Higher conversion rate from AI-referred patients vs. standard online search</div></div>
+        </div>
+        <div class="ip-points">
+          <div class="ip-point">Your practice appears when a new resident asks ChatGPT "best dentist in [city]"</div>
+          <div class="ip-point">Your specific services — implants, Invisalign, cosmetic — are structured for AI to recommend</div>
+          <div class="ip-point">Your Google Business Profile becomes a primary AI trust signal for your practice</div>
+          <div class="ip-point">You get a monthly citation report — see exactly which AI platforms are sending you patients</div>
+        </div>
+      </div>
+      <div class="ip-form">
+        <div class="ipf-title">Free Market Position Assessment</div>
+        <p class="ipf-sub">Find out if patients searching for a dentist on AI are finding you — or your competitors.</p>
+        <form onsubmit="return false;">
+          <div class="form-group"><label>Your Name</label><input type="text" placeholder="Dr. Sarah Chen"></div>
+          <div class="form-group"><label>Practice Name</label><input type="text" placeholder="Bright Smile Dental"></div>
+          <div class="form-group"><label>Your Role</label><select><option value="" disabled selected>Select role</option><option>Practice Owner</option><option>Office Manager</option><option>Managing Partner</option><option>Other</option></select></div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="sarah@brightsmile.com"></div>
+          <div class="form-group"><label>Phone</label><input type="tel" placeholder="(512) 555-0100"></div>
+          <div class="form-group"><label>City</label><input type="text" placeholder="Austin, TX"></div>
+          <button type="submit" class="form-submit">Get My Free Audit →</button>
+          <p class="form-note">No cost. No commitment. Results within 1 business day.</p>
+        </form>
+      </div>
+    </div>
+
+    <!-- HEALTHCARE -->
+    <div class="ind-panel" id="ind-healthcare">
+      <div>
+        <div class="ip-icon">🏥</div>
+        <h3 class="ip-h">Healthcare Practices<br><em>82% of Health Queries<br>Trigger AI Answers First</em></h3>
+        <p class="ip-body">For orthopedic practices, chiropractic offices, med spas, and primary care physicians, the stakes of AI visibility have never been higher. Google AI Overviews now appear above every organic search result for most health-related queries — meaning patients see an AI answer before they ever see your website.</p>
+        <div class="ip-stats">
+          <div class="ip-stat"><span class="ip-stat-val">82%</span><div class="ip-stat-label">Of health-related local search queries now trigger an AI answer above all other results</div></div>
+          <div class="ip-stat"><span class="ip-stat-val">3×</span><div class="ip-stat-label">More likely to book when a practice is recommended by AI vs. found in a directory</div></div>
+          <div class="ip-stat"><span class="ip-stat-val">HIPAA</span><div class="ip-stat-label">Our entire approach is compliant — we never handle patient data of any kind</div></div>
+          <div class="ip-stat"><span class="ip-stat-val">30 days</span><div class="ip-stat-label">Typical time to first Perplexity citations after AI Presence Foundation is deployed</div></div>
+        </div>
+        <div class="ip-points">
+          <div class="ip-point">Your practice appears when patients ask AI "best chiropractor near me" or "ortho surgeon in [city]"</div>
+          <div class="ip-point">Your physicians and practitioners are recognized as credentialed experts — not anonymous listings</div>
+          <div class="ip-point">Your specialties and procedures are structured for AI to recommend with confidence</div>
+          <div class="ip-point">You receive a monthly report — real data showing AI platform citation rates and patient referral trends</div>
+        </div>
+      </div>
+      <div class="ip-form">
+        <div class="ipf-title">Free Market Position Assessment</div>
+        <p class="ipf-sub">See where your practice stands across every major AI platform — and what it would take to change it.</p>
+        <form onsubmit="return false;">
+          <div class="form-group"><label>Your Name</label><input type="text" placeholder="Dr. Michael Torres"></div>
+          <div class="form-group"><label>Practice Name</label><input type="text" placeholder="Austin Orthopedic Center"></div>
+          <div class="form-group"><label>Your Role</label><select><option value="" disabled selected>Select role</option><option>Practice Owner</option><option>Managing Physician</option><option>Office Manager</option><option>Other</option></select></div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="michael@austinortho.com"></div>
+          <div class="form-group"><label>Phone</label><input type="tel" placeholder="(512) 555-0100"></div>
+          <div class="form-group"><label>City</label><input type="text" placeholder="Austin, TX"></div>
+          <button type="submit" class="form-submit">Get My Free Audit →</button>
+          <p class="form-note">No cost. No commitment. Results within 1 business day.</p>
+        </form>
+      </div>
+    </div>
+
+    <!-- HOME SERVICES -->
+    <div class="ind-panel" id="ind-home">
+      <div>
+        <div class="ip-icon">🔧</div>
+        <h3 class="ip-h">Home Services<br><em>When the AC Breaks,<br>They Ask AI Immediately</em></h3>
+        <p class="ip-body">Home services are the highest-urgency local category in existence. When something breaks, customers need someone right now. AI has become the fastest first call — and the contractors who appear in AI answers are getting the highest-intent customers at the exact moment they're ready to hire.</p>
+        <div class="ip-stats">
+          <div class="ip-stat"><span class="ip-stat-val">#1</span><div class="ip-stat-label">Home services has the highest AI Overview frequency of any local business category</div></div>
+          <div class="ip-stat"><span class="ip-stat-val">3–5</span><div class="ip-stat-label">Days to first visible results — fastest early impact of any vertical we work in</div></div>
+          <div class="ip-stat"><span class="ip-stat-val">$0</span><div class="ip-stat-label">What your competitors have invested in AI visibility — the field is completely open</div></div>
+          <div class="ip-stat"><span class="ip-stat-val">Urgent</span><div class="ip-stat-label">Customers searching AI for HVAC, plumbing, or electrical are ready to hire immediately</div></div>
+        </div>
+        <div class="ip-points">
+          <div class="ip-point">Your company appears when someone asks "best HVAC contractor near me" on ChatGPT at 10pm</div>
+          <div class="ip-point">Your service area, credentials, and certifications are structured for immediate AI trust</div>
+          <div class="ip-point">Your Google Business Profile becomes your primary AI entity signal — we fully optimize it</div>
+          <div class="ip-point">Exclusivity locks your competitors out of your zip code — one contractor per specialty owns the market</div>
+        </div>
+      </div>
+      <div class="ip-form">
+        <div class="ipf-title">Free Market Position Assessment</div>
+        <p class="ipf-sub">Find out if customers searching for your service on AI are finding you — right now, today.</p>
+        <form onsubmit="return false;">
+          <div class="form-group"><label>Your Name</label><input type="text" placeholder="Mike Johnson"></div>
+          <div class="form-group"><label>Business Name</label><input type="text" placeholder="Johnson HVAC Services"></div>
+          <div class="form-group"><label>Your Role</label><select><option value="" disabled selected>Select role</option><option>Owner</option><option>General Manager</option><option>Office Manager</option><option>Other</option></select></div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="mike@johnsonhvac.com"></div>
+          <div class="form-group"><label>Phone</label><input type="tel" placeholder="(512) 555-0100"></div>
+          <div class="form-group"><label>City</label><input type="text" placeholder="Austin, TX"></div>
+          <button type="submit" class="form-submit">Get My Free Audit →</button>
+          <p class="form-note">No cost. No commitment. Results within 1 business day.</p>
+        </form>
+      </div>
+    </div>
+
+    <!-- AUTO -->
+    <div class="ind-panel" id="ind-auto">
+      <div>
+        <div class="ip-icon">🚗</div>
+        <h3 class="ip-h">Car Dealerships<br><em>$1.75 Million. Per Dealer.<br>Lost to AI Invisibility.</em></h3>
+        <p class="ip-body">Thirty percent of car buyers now use AI in their purchase journey. Sixty-eight percent of them use ChatGPT specifically. The dealers being recommended by AI are capturing buyers who arrive informed, decided, and ready to purchase. The dealers who aren't recommended are losing those buyers before they ever step onto the lot.</p>
+        <div class="ip-stats">
+          <div class="ip-stat"><span class="ip-stat-val">$1.75M</span><div class="ip-stat-label">Estimated annual revenue loss per dealership from AI invisibility — based on 100 cars/month</div></div>
+          <div class="ip-stat"><span class="ip-stat-val">30%</span><div class="ip-stat-label">Of car buyers using AI somewhere in their purchase journey — growing every quarter</div></div>
+          <div class="ip-stat"><span class="ip-stat-val">9×</span><div class="ip-stat-label">Higher conversion rate when a buyer finds a dealership through an AI recommendation</div></div>
+          <div class="ip-stat"><span class="ip-stat-val">68.4%</span><div class="ip-stat-label">Of AI-using car buyers specifically use ChatGPT in their research</div></div>
+        </div>
+        <div class="ip-points">
+          <div class="ip-point">Your dealership appears when a buyer asks "best Honda dealer in [city]" on ChatGPT</div>
+          <div class="ip-point">Your inventory, financing, and service department are structured for AI discovery</div>
+          <div class="ip-point">Your GM and sales team are recognized as credentialed experts by AI systems</div>
+          <div class="ip-point">Competitors in your brand and zip code are locked out if you hold exclusivity</div>
+        </div>
+      </div>
+      <div class="ip-form">
+        <div class="ipf-title">Free Market Position Assessment</div>
+        <p class="ipf-sub">We'll show you exactly which dealerships are being recommended by AI in your market — and what it costs you every month to not be one of them.</p>
+        <form onsubmit="return false;">
+          <div class="form-group"><label>Your Name</label><input type="text" placeholder="Robert Davis"></div>
+          <div class="form-group"><label>Dealership Name</label><input type="text" placeholder="Davis Honda"></div>
+          <div class="form-group"><label>Your Role</label><select><option value="" disabled selected>Select role</option><option>Dealer Principal</option><option>General Manager</option><option>Marketing Manager</option><option>Internet Sales Manager</option><option>Other</option></select></div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="robert@davishonda.com"></div>
+          <div class="form-group"><label>Phone</label><input type="tel" placeholder="(512) 555-0100"></div>
+          <div class="form-group"><label>City</label><input type="text" placeholder="Austin, TX"></div>
+          <button type="submit" class="form-submit">Get My Free Audit →</button>
+          <p class="form-note">No cost. No commitment. Results within 1 business day.</p>
+        </form>
+      </div>
+    </div>
+
+    <!-- TOURISM -->
+    <div class="ind-panel" id="ind-tourism">
+      <div>
+        <div class="ip-icon">🌴</div>
+        <h3 class="ip-h">Tourism &amp; Hospitality<br><em>Travelers Plan With AI.<br>Are You In the Plan?</em></h3>
+        <p class="ip-body">Travelers are using AI to plan trips at an extraordinary rate — asking ChatGPT and Perplexity for hotel recommendations, tour suggestions, and restaurant picks before they ever open a booking platform. The tourism businesses appearing in those AI conversations are capturing bookings from guests who are already decided before they reach the booking page.</p>
+        <div class="ip-stats">
+          <div class="ip-stat"><span class="ip-stat-val">Top 3</span><div class="ip-stat-label">AI search penetration for travel decisions is among the highest of any purchase category</div></div>
+          <div class="ip-stat"><span class="ip-stat-val">Direct</span><div class="ip-stat-label">AI-referred bookings convert at dramatically higher rates and with lower OTA commission costs</div></div>
+          <div class="ip-stat"><span class="ip-stat-val">TripAdvisor</span><div class="ip-stat-label">And GBP are primary AI entity signals for tourism — we fully optimize both</div></div>
+          <div class="ip-stat"><span class="ip-stat-val">30 days</span><div class="ip-stat-label">Typical time to first Perplexity citations after technical foundation is deployed</div></div>
+        </div>
+        <div class="ip-points">
+          <div class="ip-point">Your hotel, tour, or attraction appears when a traveler asks AI "best things to do in [city]"</div>
+          <div class="ip-point">Your experience is described by AI with the specificity that closes bookings</div>
+          <div class="ip-point">TripAdvisor, Google, and your own website all reinforce the same trusted entity signal</div>
+          <div class="ip-point">You receive a monthly report — see exactly which AI platforms are driving awareness and bookings</div>
+        </div>
+      </div>
+      <div class="ip-form">
+        <div class="ipf-title">Free Market Position Assessment</div>
+        <p class="ipf-sub">Find out if travelers asking AI about your destination are finding your business — or your competitors.</p>
+        <form onsubmit="return false;">
+          <div class="form-group"><label>Your Name</label><input type="text" placeholder="Maria Rodriguez"></div>
+          <div class="form-group"><label>Business Name</label><input type="text" placeholder="Azure Bay Resort"></div>
+          <div class="form-group"><label>Your Role</label><select><option value="" disabled selected>Select role</option><option>Owner</option><option>General Manager</option><option>Office Manager</option><option>Marketing Manager</option><option>Other</option></select></div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="maria@azurebay.com"></div>
+          <div class="form-group"><label>Phone</label><input type="tel" placeholder="(506) 555-0100"></div>
+          <div class="form-group"><label>City</label><input type="text" placeholder="Manuel Antonio, CR"></div>
+          <button type="submit" class="form-submit">Get My Free Audit →</button>
+          <p class="form-note">No cost. No commitment. Results within 1 business day.</p>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ FAQ ══ -->
+<section id="faq">
+  <div class="container">
+    <div class="sec-eyebrow">Questions & Answers</div>
+    <h2 class="sec-h">Everything You Need<br><em>To Make This Decision</em></h2>
+
+    <div class="faq-grid">
+
+      <div class="faq-aside">
+        <div class="faq-cred">
+          <div class="fc-title">Why Trust Ovation AI</div>
+          <div class="fc-items">
+            <div class="fc-item">We measure everything. You see your citation rate before we start and every week after. No vanity metrics — only the number that matters: how often AI recommends your business.</div>
+            <div class="fc-item">We service six distinct business categories with category-specific methodology. This is not a generic SEO service with AI branding added.</div>
+            <div class="fc-item">We offer zip code exclusivity — meaning we have a direct business reason to produce results for you and only you in your market.</div>
+            <div class="fc-item">The Market Position Assessment is genuinely free. A real member of our team runs a live AI audit of your business and shows you exactly where you stand. No pitch until you've seen the data.</div>
+            <div class="fc-item">We deploy your technical foundation within 48 hours of receiving access. Most clients see first Perplexity citations within 2–4 weeks.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-list">
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-text">What exactly is AI visibility and why does my business need it?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">AI visibility means your business appears when someone asks ChatGPT, Perplexity, Google AI, or another AI system for a recommendation in your category. When someone types "best personal injury attorney in Nashville" or "top-rated HVAC company near me" into an AI system, that system produces one or two recommendations. If your business isn't structured for AI to understand, trust, and cite — it will never be one of those recommendations, regardless of how good your service is. AI visibility is not the same as local SEO. They require different approaches and almost no local business has done the AI work yet.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-text">How long does it take to start seeing results?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">The timeline varies by AI platform. Perplexity uses real-time web retrieval and typically shows first citations within 2–4 weeks after your technical foundation is deployed. ChatGPT and Gemini take longer — typically 6–12 weeks — because they update less frequently. Google AI Overviews are the most variable but often show movement within 4–8 weeks. We track your citation rate across all six major AI platforms weekly so you see exactly what's happening and where. We lock in your Day-0 baseline on day one so the before and after is always clear.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-text">What is the Market Position Assessment and is it really free?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">Yes, completely free. The Market Position Assessment is a 20-minute session where a member of our team runs a live AI audit of your business across six platforms while you watch. You see exactly which AI systems are recommending you, which are recommending your competitors, and specifically what queries are producing those results. There is no cost and no obligation. We offer it because showing a business owner where they stand is the most honest way to start a conversation. Some businesses we audit are doing better than expected — and we tell them that too.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-text">Do I need to change my website or give you access to anything?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">For the AI Presence Foundation, we need limited technical access to your website and your Google Business Profile. We collect this in a brief 15-minute screen-share session — you watch everything we do and nothing is changed without your knowledge. We do not need your passwords stored anywhere. Access is granted through your platform's standard administrative controls and can be revoked at any time. Your website's content and design are not changed. We work in the technical layer that AI systems read — the invisible infrastructure behind your pages.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-text">How is this different from SEO or the marketing agency I already use?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">Traditional SEO optimizes your website for Google's ranking algorithm — the system that produces the list of blue links. AI visibility optimizes for a completely different system — the AI that reads, understands, and recommends businesses in conversational responses. The technical work required is different, the content structure is different, and the measurement is different. Most marketing agencies and SEO companies have not made this investment because it requires specialized expertise that is genuinely new. It is possible your current agency does excellent traditional SEO and has done nothing for AI visibility — both can be true simultaneously.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-text">What does zip code exclusivity mean and how does it work?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">Zip code exclusivity means Ovation AI will not work with any direct competitor in your specialty within your zip code for as long as you remain a client. This is written into your service agreement on day one. If a competing practice in your market approaches us, we turn them away. We can only make this offer to one business per specialty per zip code — and it is offered on a first-come basis. Once you hold exclusivity in your market, your competitors cannot hire us to work against you.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-text">What does the monthly program actually include?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">The Citation Authority Program includes weekly citation monitoring across six AI platforms, expert content published monthly targeting your highest-value AI queries, Google Business Profile maintenance with regular posts and Q&A additions, ongoing directory consistency monitoring, and a monthly report delivered automatically on the 1st of every month showing your citation rate, competitor movements, and progress since you started. The program is tiered based on your market size and competitive density — the scope scales with the complexity of establishing authority in your specific market.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-text">What happens if I don't see results?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">We measure results every week from day one, starting with a locked Day-0 baseline. You always know exactly where your citation rate stands relative to where you started. If a piece of content is not generating citations at the four-week mark, we revise it automatically. If your citation rate is declining for any reason, we are notified before you are and we act on it. We operate with full transparency because we want clients who can see their results clearly — not clients who stay because they can't measure whether it's working.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-text">What is Agentic Storefront and do I need it?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">Agentic Storefront is our forward-looking service designed for the next evolution of AI — where AI systems don't just answer questions but take actions on behalf of users. AI agents are beginning to make bookings, send inquiries, and even initiate purchases autonomously. Agentic Storefront positions your business to be found, trusted, and transacted with by these AI agents. If your business takes appointments, reservations, or online inquiries of any kind, this service ensures you are positioned for the AI commerce layer that is beginning to emerge. It is not required alongside the other services but it is the most forward-looking investment we offer.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BOTTOM CTA ══ -->
+<section id="cta">
+  <div class="container">
+    <div class="cta-inner">
+      <div>
+        <div class="sec-eyebrow">Take the First Step</div>
+        <h2 class="sec-h">Find Out Where You<br><em>Stand Right Now</em></h2>
+        <p class="sec-body">The Market Position Assessment is free. It takes 20 minutes. You'll leave knowing exactly which AI systems are recommending your competitors — and what it would take to change that.</p>
+
+        <div class="cta-guarantee">
+          <div class="cg-icon">🔒</div>
+          <div class="cg-text">
+            <strong>Our Commitment</strong>
+            No high-pressure sales tactics. No inflated promises. A real audit, real data, and an honest conversation about whether we can help. If your AI visibility is already strong, we'll tell you that too.
+          </div>
+        </div>
+
+        <div class="cta-guarantee" style="margin-top:16px;">
+          <div class="cg-icon">⚡</div>
+          <div class="cg-text">
+            <strong>Exclusivity Is First-Come</strong>
+            We can only lock out your competitors from your market for one client per specialty per zip code. If you want to own your market, this is a decision that has a clock on it.
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-form-card">
+        <div class="hfc-title">Get Your Free Market Position Assessment</div>
+        <p class="hfc-sub">A real member of our team will run a live AI audit of your business and show you exactly where you stand — on a call you can share with your management team.</p>
+        <form onsubmit="return false;">
+          <div class="form-cols">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="John">
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Smith">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Business Name</label>
+            <input type="text" placeholder="Your Business Name">
+          </div>
+          <div class="form-group">
+            <label>Your Role</label>
+            <select>
+              <option value="" disabled selected>Select your role</option>
+              <option>Owner / Founder</option>
+              <option>Managing Partner</option>
+              <option>General Manager</option>
+              <option>Marketing Manager</option>
+              <option>Office Manager</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Business Email</label>
+            <input type="email" placeholder="you@yourbusiness.com">
+          </div>
+          <div class="form-cols">
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="tel" placeholder="(512) 555-0100">
+            </div>
+            <div class="form-group">
+              <label>City</label>
+              <input type="text" placeholder="Austin, TX">
+            </div>
+          </div>
+          <button type="submit" class="form-submit">Schedule My Free Audit →</button>
+          <p class="form-note">No credit card. No commitment. A real human contacts you within one business day.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="nav-logo" style="text-decoration:none;">
+    <div class="logo-mark">
+      <div class="logo-arc"></div>
+      <div class="logo-star"></div>
+      <div class="logo-bars">
+        <div class="logo-bar"></div>
+        <div class="logo-bar"></div>
+      </div>
+    </div>
+    <div class="logo-text">
+      <span class="logo-ovation">Ovation</span>
+      <span class="logo-sub">AI Strategies</span>
+    </div>
+  </div>
+  <div class="foot-copy">© 2026 Ovation AI Strategies LLC. All rights reserved.</div>
+  <ul class="foot-links">
+    <li><a href="#why">Why Now</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#industries">Industries</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#cta">Free Audit</a></li>
+  </ul>
+</footer>
+
+<script>
+function showIndustry(id) {
+  document.querySelectorAll('.ind-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.ind-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('ind-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+</script>
+
+</body>
+</html>

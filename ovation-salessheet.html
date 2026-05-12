@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ovation AI Strategies — AI Visibility for Local Businesses</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap');
+
+:root {
+  --navy: #0d1f3c;
+  --navy2: #122448;
+  --navy3: #162d58;
+  --steel: #1e3a6e;
+  --blue: #2255a4;
+  --blue2: #2d6bc4;
+  --sky: #4a8fd4;
+  --sky2: #6aaee8;
+  --silver: #8a9bb8;
+  --silver2: #b0c0d8;
+  --fog: #d0daea;
+  --white: #f0f5fc;
+  --pure: #ffffff;
+  --gold: #c8a84b;
+
+  --sky-dim: rgba(74,143,212,0.1);
+  --sky-mid: rgba(74,143,212,0.18);
+  --gold-dim: rgba(200,168,75,0.1);
+  --green: #1a6645;
+  --green-dim: rgba(26,102,69,0.08);
+
+  --grad-head: linear-gradient(135deg, #0d1f3c 0%, #162d58 60%, #0d1f3c 100%);
+  --grad-blue: linear-gradient(135deg, #2255a4 0%, #4a8fd4 100%);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--white);
+  color: var(--navy);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ── MASTHEAD ── */
+.masthead {
+  background: var(--grad-head);
+  color: white;
+  padding: 52px 56px 44px;
+  position: relative;
+  overflow: hidden;
+}
+
+.masthead::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--grad-blue);
+}
+
+.masthead::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  background: rgba(74,143,212,0.06);
+}
+
+/* ── LOGO ── */
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.logo-mark {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.logo-arc {
+  position: absolute;
+  inset: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  border-top-color: var(--silver);
+  border-right-color: var(--silver);
+  border-left-color: var(--silver);
+  transform: rotate(10deg);
+  opacity: .65;
+}
+
+.logo-arc::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(138,155,184,.28);
+  border-radius: 50%;
+  border-bottom-color: transparent;
+}
+
+.logo-star {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -54%);
+  font-size: 24px;
+  line-height: 1;
+}
+
+.logo-star::before {
+  content: '★';
+  background: linear-gradient(160deg, #6aaee8 0%, #2255a4 55%, #0d1f3c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 6px rgba(74,143,212,.5));
+}
+
+.logo-bars {
+  position: absolute;
+  bottom: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+}
+
+.logo-bar { height: 2px; background: var(--silver); opacity: .65; }
+.logo-bar:first-child { width: 22px; }
+.logo-bar:last-child { width: 16px; }
+
+.logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+
+.logo-ovation {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--pure);
+}
+
+.logo-sub {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 500;
+  font-size: .7rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+.masthead h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1.08;
+  color: white;
+  margin-bottom: 20px;
+  max-width: 680px;
+}
+
+.masthead h1 em {
+  color: var(--sky2);
+  font-style: normal;
+}
+
+.masthead-sub {
+  font-size: 15px;
+  color: rgba(255,255,255,0.55);
+  max-width: 560px;
+  line-height: 1.7;
+  margin-bottom: 36px;
+}
+
+.masthead-pills {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.5);
+}
+
+.pill.blue {
+  border-color: var(--sky);
+  color: var(--sky2);
+  background: rgba(74,143,212,0.12);
+}
+
+/* ── SECTIONS ── */
+.section {
+  padding: 48px 56px;
+  border-bottom: 1px solid var(--fog);
+}
+
+.section:last-child { border-bottom: none; }
+
+.section-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-eyebrow::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--fog);
+}
+
+.section h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--navy);
+  margin-bottom: 16px;
+}
+
+/* ── THE HARD TRUTH ── */
+.truth-block {
+  background: var(--navy);
+  color: white;
+  padding: 36px 40px;
+  margin: 24px 0;
+  position: relative;
+}
+
+.truth-block::before {
+  content: '"';
+  position: absolute;
+  top: 16px; left: 28px;
+  font-family: 'Playfair Display', serif;
+  font-size: 80px;
+  color: var(--sky);
+  line-height: 1;
+  opacity: 0.3;
+}
+
+.truth-text {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+  line-height: 1.6;
+  font-style: italic;
+  color: rgba(255,255,255,0.9);
+  padding-left: 16px;
+  margin-bottom: 20px;
+}
+
+.truth-text strong {
+  color: white;
+  font-style: normal;
+}
+
+.truth-stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,0.08);
+  margin-top: 20px;
+}
+
+.truth-stat {
+  background: rgba(255,255,255,0.04);
+  padding: 18px 20px;
+  text-align: center;
+}
+
+.ts-num {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--sky2);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.ts-label {
+  font-size: 11px;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.5;
+}
+
+/* ── THE GAP VISUAL ── */
+.gap-visual {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0;
+  margin: 28px 0;
+  border: 1px solid var(--fog);
+}
+
+.gap-side { padding: 28px 24px; }
+
+.gap-side.theirs {
+  background: var(--sky-dim);
+  border-right: 1px solid var(--fog);
+}
+
+.gap-side.yours { background: var(--white); }
+
+.gap-middle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  background: var(--pure);
+  border-right: 1px solid var(--fog);
+}
+
+.gap-vs {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--silver);
+}
+
+.gap-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.gap-side.theirs .gap-label { color: var(--blue); }
+.gap-side.yours .gap-label { color: var(--silver); }
+
+.gap-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+
+.gap-side.theirs .gap-headline { color: var(--blue); }
+.gap-side.yours .gap-headline { color: var(--silver); }
+
+.gap-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.gap-items li {
+  display: flex;
+  gap: 8px;
+  line-height: 1.5;
+}
+
+.gap-side.theirs .gap-items li::before { content: '✓'; color: var(--blue); flex-shrink: 0; }
+.gap-side.yours .gap-items li::before { content: '✗'; color: var(--silver); flex-shrink: 0; }
+.gap-side.theirs .gap-items li { color: var(--navy); }
+.gap-side.yours .gap-items li { color: var(--silver); }
+
+/* ── TIMELINE ── */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 24px 0;
+  position: relative;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 19px; top: 20px; bottom: 20px;
+  width: 2px;
+  background: var(--fog);
+}
+
+.tl-item {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 20px;
+  padding: 0 0 28px 0;
+  position: relative;
+}
+
+.tl-item:last-child { padding-bottom: 0; }
+
+.tl-dot {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+  border: 2px solid;
+}
+
+.tl-item.m1 .tl-dot { background: var(--sky-dim); border-color: var(--sky); color: var(--sky); }
+.tl-item.m2 .tl-dot { background: var(--gold-dim); border-color: var(--gold); color: var(--gold); }
+.tl-item.m3 .tl-dot { background: var(--green-dim); border-color: var(--green); color: var(--green); }
+.tl-item.m6 .tl-dot { background: var(--navy); border-color: var(--navy); color: white; }
+
+.tl-content { padding-top: 8px; }
+
+.tl-period {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.tl-item.m1 .tl-period { color: var(--sky); }
+.tl-item.m2 .tl-period { color: var(--gold); }
+.tl-item.m3 .tl-period { color: var(--green); }
+.tl-item.m6 .tl-period { color: var(--navy); }
+
+.tl-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.tl-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tl-items li {
+  font-size: 12px;
+  color: var(--silver);
+  display: flex;
+  gap: 8px;
+  line-height: 1.5;
+}
+
+.tl-items li::before {
+  content: '→';
+  flex-shrink: 0;
+  font-size: 11px;
+}
+
+.tl-item.m1 .tl-items li::before { color: var(--sky); }
+.tl-item.m2 .tl-items li::before { color: var(--gold); }
+.tl-item.m3 .tl-items li::before { color: var(--green); }
+.tl-item.m6 .tl-items li::before { color: var(--navy); }
+
+.tl-items li strong { color: var(--navy2); }
+
+.tl-promise {
+  margin-top: 10px;
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  padding: 4px 12px;
+  border-radius: 2px;
+}
+
+.tl-item.m1 .tl-promise { background: var(--sky-dim); color: var(--blue); }
+.tl-item.m2 .tl-promise { background: var(--gold-dim); color: var(--gold); }
+.tl-item.m3 .tl-promise { background: var(--green-dim); color: var(--green); }
+.tl-item.m6 .tl-promise { background: var(--navy); color: white; }
+
+/* ── TIERS ── */
+.tier-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--fog);
+  border: 1px solid var(--fog);
+  margin: 24px 0;
+}
+
+.tier {
+  background: var(--white);
+  padding: 28px 22px;
+  position: relative;
+}
+
+.tier.featured { background: var(--navy); }
+
+.tier-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tier-tag .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.tier:not(.featured) .tier-tag { color: var(--silver); }
+.tier:not(.featured) .tier-tag .dot { background: var(--silver); }
+.tier.featured .tier-tag { color: var(--sky2); }
+.tier.featured .tier-tag .dot { background: var(--sky2); }
+
+.tier-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.tier:not(.featured) .tier-name { color: var(--navy); }
+.tier.featured .tier-name { color: white; }
+
+.tier-price {
+  font-family: 'DM Mono', monospace;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.tier:not(.featured) .tier-price { color: var(--navy); }
+.tier.featured .tier-price { color: white; }
+
+.tier-price span { font-size: 12px; font-weight: 400; }
+.tier:not(.featured) .tier-price span { color: var(--silver); }
+.tier.featured .tier-price span { color: rgba(255,255,255,0.45); }
+
+.tier-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.tier-items li {
+  font-size: 12px;
+  display: flex;
+  gap: 8px;
+  line-height: 1.5;
+}
+
+.tier-items li::before {
+  content: '✓';
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+.tier:not(.featured) .tier-items li { color: var(--silver); }
+.tier:not(.featured) .tier-items li::before { color: var(--green); }
+.tier.featured .tier-items li { color: rgba(255,255,255,0.65); }
+.tier.featured .tier-items li::before { color: var(--sky2); }
+
+.tier-items li strong { font-weight: 600; }
+.tier:not(.featured) .tier-items li strong { color: var(--navy2); }
+.tier.featured .tier-items li strong { color: white; }
+
+.tier-exclusive {
+  background: var(--blue);
+  color: white;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 8px 12px;
+  line-height: 1.5;
+}
+
+/* ── EXCLUSIVITY BLOCK ── */
+.exclusivity {
+  background: var(--navy);
+  color: white;
+  padding: 36px 40px;
+  margin: 28px 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.excl-icon { font-size: 3rem; line-height: 1; }
+
+.excl-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 8px;
+}
+
+.excl-body {
+  font-size: 13px;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.7;
+}
+
+.excl-body strong { color: white; }
+
+/* ── COST OF NOTHING ── */
+.cost-nothing {
+  background: var(--sky-dim);
+  border: 1px solid rgba(74,143,212,0.2);
+  border-left: 4px solid var(--blue);
+  padding: 28px 32px;
+  margin: 24px 0;
+}
+
+.cn-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--blue);
+  margin-bottom: 16px;
+}
+
+.cn-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.cn-item {
+  display: flex;
+  gap: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--navy2);
+}
+
+.cn-item::before {
+  content: '→';
+  color: var(--blue);
+  flex-shrink: 0;
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+/* ── CGA BLOCK ── */
+.cga {
+  background: var(--navy);
+  color: white;
+  padding: 44px 56px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cga::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: rgba(74,143,212,0.07);
+}
+
+.cga-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sky2);
+  margin-bottom: 16px;
+}
+
+.cga-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+  font-weight: 900;
+  color: white;
+  margin-bottom: 16px;
+  max-width: 540px;
+  line-height: 1.2;
+}
+
+.cga-sub {
+  font-size: 14px;
+  color: rgba(255,255,255,0.5);
+  max-width: 480px;
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+
+.cga-includes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+
+.cga-item {
+  display: flex;
+  gap: 10px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.5;
+}
+
+.cga-item::before {
+  content: '✓';
+  color: var(--sky2);
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+.cga-item strong { color: white; }
+
+.cga-cta {
+  display: inline-block;
+  background: var(--grad-blue);
+  color: white;
+  padding: 16px 36px;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  margin-bottom: 16px;
+}
+
+.cga-note {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.1em;
+}
+
+/* ── FOOTER ── */
+.sheet-footer {
+  padding: 28px 56px;
+  background: var(--navy2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sf-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sf-brand-text {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: .85rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--silver2);
+}
+
+.sf-tagline {
+  font-size: 11px;
+  color: var(--silver);
+  font-style: italic;
+}
+
+/* ── UTILITIES ── */
+.intro-p {
+  font-size: 15px;
+  color: var(--silver);
+  line-height: 1.8;
+  max-width: 680px;
+  margin-bottom: 8px;
+}
+
+.intro-p strong { color: var(--navy2); }
+
+.divider {
+  height: 1px;
+  background: var(--fog);
+  margin: 24px 0;
+}
+
+.callout-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--navy);
+  line-height: 1.6;
+  border-left: 3px solid var(--blue);
+  padding-left: 20px;
+  margin: 24px 0;
+}
+
+.callout-text strong { font-style: normal; }
+
+.footnote {
+  font-size: 11px;
+  color: var(--silver);
+  font-style: italic;
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+@media(max-width:680px){
+  .masthead, .section, .cga, .sheet-footer { padding-left:28px; padding-right:28px; }
+  .tier-grid { grid-template-columns:1fr; }
+  .gap-visual { grid-template-columns:1fr; }
+  .gap-middle { padding:12px; border:none; border-top:1px solid var(--fog); border-bottom:1px solid var(--fog); }
+  .truth-stat-row { grid-template-columns:1fr; }
+  .cn-grid { grid-template-columns:1fr; }
+  .cga-includes { grid-template-columns:1fr; }
+  .exclusivity { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="brand-lockup">
+    <div class="logo-mark">
+      <div class="logo-arc"></div>
+      <div class="logo-star"></div>
+      <div class="logo-bars">
+        <div class="logo-bar"></div>
+        <div class="logo-bar"></div>
+      </div>
+    </div>
+    <div class="logo-text">
+      <span class="logo-ovation">Ovation</span>
+      <span class="logo-sub">AI Strategies</span>
+    </div>
+  </div>
+
+  <h1>Your Competitor Is Being<br>Recommended by <em>AI.</em><br>You're Not.</h1>
+  <p class="masthead-sub">When a potential customer asks ChatGPT, Google AI, or Perplexity who to call in your city — someone gets named. Right now, that someone probably isn't you.</p>
+  <div class="masthead-pills">
+    <span class="pill blue">Local Businesses</span>
+    <span class="pill blue">AI Search Visibility</span>
+    <span class="pill">Measurable Results</span>
+    <span class="pill">Zip Code Exclusivity</span>
+  </div>
+</header>
+
+<!-- SECTION 1: THE REALITY -->
+<section class="section">
+  <div class="section-eyebrow">The Reality</div>
+  <h2>AI Has Become the New Referral.</h2>
+
+  <p class="intro-p">Search has changed permanently. <strong>Your future customers are no longer scrolling through a list of blue links</strong> — they're asking ChatGPT, Google AI, Perplexity, and Gemini direct questions and getting direct answers. The business that gets named in that answer gets the call. The ones that don't get skipped entirely.</p>
+
+  <div class="truth-block">
+    <div class="truth-text">
+      "When someone in your city asks AI who to call for <strong>what you do</strong> — a name comes up. If it's not yours, that's a customer who just called your competitor."
+    </div>
+    <div class="truth-stat-row">
+      <div class="truth-stat">
+        <div class="ts-num">92%</div>
+        <div class="ts-label">of local businesses are completely invisible to AI systems right now</div>
+      </div>
+      <div class="truth-stat">
+        <div class="ts-num">61%</div>
+        <div class="ts-label">drop in website clicks when an AI answer appears — the AI answered for you</div>
+      </div>
+      <div class="truth-stat">
+        <div class="ts-num">9×</div>
+        <div class="ts-label">higher conversion rate for customers who find you through AI vs. traditional search</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="intro-p">The customers AI sends you are different. They've already been told you're the answer. They arrive pre-convinced. They convert at nine times the rate of someone who found you through a Google link. <strong>Being cited in AI isn't a marketing tactic — it's the new front door to your business.</strong></p>
+</section>
+
+<!-- SECTION 2: THE GAP -->
+<section class="section">
+  <div class="section-eyebrow">The Gap</div>
+  <h2>What's Happening Right Now in Your Market.</h2>
+
+  <p class="intro-p">While you're reading this, someone in your city is asking ChatGPT who to call for what you offer. Here's what that conversation looks like for most businesses we audit:</p>
+
+  <div class="gap-visual">
+    <div class="gap-side theirs">
+      <div class="gap-label">Your Competitor</div>
+      <div class="gap-headline">Named by AI.<br>Getting the call.</div>
+      <ul class="gap-items">
+        <li>Appears in ChatGPT responses for local queries</li>
+        <li>Cited in Google AI Overviews above organic results</li>
+        <li>Named by Perplexity, Gemini, and Copilot</li>
+        <li>Building AI authority compounding every week</li>
+        <li>Capturing customers who never click a website</li>
+      </ul>
+    </div>
+    <div class="gap-middle">
+      <div class="gap-vs">vs.</div>
+    </div>
+    <div class="gap-side yours">
+      <div class="gap-label">Most Businesses We Audit</div>
+      <div class="gap-headline">Not mentioned.<br>Not considered.</div>
+      <ul class="gap-items">
+        <li>Zero AI citations on any platform</li>
+        <li>No structured data — AI can't extract your information</li>
+        <li>Google Business Profile incomplete or unoptimized</li>
+        <li>Competitor gains compounding against you monthly</li>
+        <li>Traditional SEO investment not translating to AI</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout-text">
+    The longer you wait, the harder it gets. AI systems develop citation habits — once a competitor becomes the trusted source in your category, that preference compounds. <strong>Early movers in each market have a structural advantage that latecomers cannot easily overcome.</strong>
+  </div>
+</section>
+
+<!-- SECTION 3: COST OF INACTION -->
+<section class="section">
+  <div class="section-eyebrow">The Cost of Waiting</div>
+  <h2>Every Month You Don't Act, This Gets Worse.</h2>
+
+  <div class="cost-nothing">
+    <div class="cn-title">What doing nothing costs you over the next 6 months:</div>
+    <div class="cn-grid">
+      <div class="cn-item">AI citation coverage for your competitor grows from 30% to 70%+ of relevant queries — while yours stays at zero</div>
+      <div class="cn-item">Every new piece of content your competitor publishes deepens their AI authority. It compounds. Yours doesn't.</div>
+      <div class="cn-item">AI search volume is projected to represent <strong>50% of all search activity by end of 2027</strong>. Each month closer to that is a month of lost ground.</div>
+      <div class="cn-item">The customers who would have called you are calling someone else — and they don't know you exist. You never even got the chance to compete.</div>
+      <div class="cn-item">Your competitor's reviews and community presence are being cited by AI. Your absence reinforces their authority.</div>
+      <div class="cn-item">Re-entering the market after a competitor is entrenched costs <strong>3–4× more time and investment</strong> than establishing authority first.</div>
+    </div>
+  </div>
+
+  <p class="footnote">* Based on current AI search growth trajectories and citation compounding patterns observed across 20+ local business markets in 2025–2026.</p>
+</section>
+
+<!-- SECTION 4: TIMELINE -->
+<section class="section">
+  <div class="section-eyebrow">What We Deliver & When</div>
+  <h2>No Vague Promises. Specific Milestones.</h2>
+
+  <p class="intro-p">We tell you exactly what to expect and when — because we understand the mechanics, not just the marketing. Every milestone below is a real commitment, not an aspiration.</p>
+
+  <div class="timeline">
+
+    <div class="tl-item m1">
+      <div class="tl-dot">30d</div>
+      <div class="tl-content">
+        <div class="tl-period">By End of Month 1</div>
+        <div class="tl-title">Foundation Live. First Citations Appearing.</div>
+        <ul class="tl-items">
+          <li><strong>Week 1:</strong> Full technical foundation deployed — AI-readable structured data on every page, Google Business Profile overhauled, 60+ directory listings corrected and consistent</li>
+          <li><strong>Week 2–3:</strong> First 2 GEO-optimized content pieces published — answer-first structure, FAQ schema, your expert bylined as the authority</li>
+          <li><strong>Week 3–4:</strong> First Perplexity citations appearing on local queries. Baseline citation report delivered showing your starting position vs. competitors.</li>
+        </ul>
+        <span class="tl-promise">Deliverable you can see and show your team</span>
+      </div>
+    </div>
+
+    <div class="tl-item m2">
+      <div class="tl-dot">60d</div>
+      <div class="tl-content">
+        <div class="tl-period">By End of Month 2</div>
+        <div class="tl-title">ChatGPT Citations Begin. Momentum Is Visible.</div>
+        <ul class="tl-items">
+          <li>ChatGPT begins citing your business for specific local queries — "best [your service] in [your city]"</li>
+          <li>Google AI Overview appearances starting on question-format queries — the harder, more impactful platform takes longer but movement is visible</li>
+          <li>Community presence active (Tier 2+) — professionally drafted responses from your expert appearing in relevant forums where AI crawlers look</li>
+          <li>Month 2 report shows citation rate measurably above baseline with competitor comparison</li>
+        </ul>
+        <span class="tl-promise">ChatGPT is naming you. Show anyone on your phone.</span>
+      </div>
+    </div>
+
+    <div class="tl-item m3">
+      <div class="tl-dot">90d</div>
+      <div class="tl-content">
+        <div class="tl-period">By End of Month 3</div>
+        <div class="tl-title">Consistent Multi-Platform Presence. Results Undeniable.</div>
+        <ul class="tl-items">
+          <li>Consistent citations across Perplexity, ChatGPT, and Gemini on primary local queries</li>
+          <li>Google AI Overview appearances growing on core service area queries — your name appearing above organic results for more searches every week</li>
+          <li>Citation rate typically <strong>3–5× your month-one baseline</strong> — measurable, reportable, undeniable</li>
+          <li>Before/after comparison delivered. The gap between you and your competitor is now closing — or reversed.</li>
+        </ul>
+        <span class="tl-promise">3–5× citation growth. Real before/after data.</span>
+      </div>
+    </div>
+
+    <div class="tl-item m6">
+      <div class="tl-dot">6mo</div>
+      <div class="tl-content">
+        <div class="tl-period">By Month 6</div>
+        <div class="tl-title">Category Authority. You're the Default Answer.</div>
+        <ul class="tl-items">
+          <li>Dominant AI citation presence across all 6 major platforms for your primary service and city</li>
+          <li>Topic authority complete — AI systems recognize your business as the comprehensive authority in your category and market</li>
+          <li>Customers are mentioning they "found you through AI" — the attribution is real and traceable</li>
+          <li>Competitor citation share declining on queries where you've built authority — displacement is measurable</li>
+        </ul>
+        <span class="tl-promise">Category dominance. Your competitors are reacting to you.</span>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="footnote">* Timelines assume consistent content delivery, client access to GBP and website, and Tier 2 or above engagement. Highly competitive markets may require an additional 4–8 weeks on the Google AI Overview milestone. We will tell you this upfront based on your market audit.</p>
+</section>
+
+<!-- SECTION 5: TIERS -->
+<section class="section">
+  <div class="section-eyebrow">Investment</div>
+  <h2>Three Levels of Authority.</h2>
+
+  <p class="intro-p">Every tier includes tangible monthly deliverables — published content, deployed structured data, measurable citations. There is no "monitoring only" option because watching a problem without fixing it isn't a service.</p>
+
+  <div class="tier-grid">
+
+    <div class="tier">
+      <div class="tier-tag"><span class="dot"></span>Foundation</div>
+      <div class="tier-name">AI Presence Foundation</div>
+      <div class="tier-price">$560–750<span>/month</span></div>
+      <ul class="tier-items">
+        <li><strong>Full technical foundation</strong> — structured data, GBP, 60+ directories</li>
+        <li><strong>2 GEO-optimized articles/month</strong> — researched, drafted, published</li>
+        <li>Weekly citation monitoring across 6 AI platforms</li>
+        <li>Monthly report with competitor comparison</li>
+        <li>Review velocity campaign</li>
+        <li>Instant Google indexing on all new content</li>
+      </ul>
+    </div>
+
+    <div class="tier featured">
+      <div class="tier-tag"><span class="dot"></span>Most Popular</div>
+      <div class="tier-name">Citation Authority</div>
+      <div class="tier-price">$750–1,200<span>/month</span></div>
+      <ul class="tier-items">
+        <li>Everything in Foundation, plus:</li>
+        <li><strong>4 content pieces/month</strong> + topic cluster build</li>
+        <li><strong>Community presence layer</strong> — Reddit &amp; Quora monitoring, professionally drafted responses from your expert, posted by you</li>
+        <li>YouTube Q&amp;A script generation (2/month)</li>
+        <li>Competitor displacement tracking with monthly gap analysis</li>
+        <li>Entity consistency management across all platforms</li>
+      </ul>
+      <div class="tier-exclusive">★ Recommended for competitive markets and faster results</div>
+    </div>
+
+    <div class="tier">
+      <div class="tier-tag"><span class="dot"></span>Dominance</div>
+      <div class="tier-name">Market Dominance</div>
+      <div class="tier-price">$1,200–2,625<span>/month</span></div>
+      <ul class="tier-items">
+        <li>Everything in Authority, plus:</li>
+        <li><strong>6–8 content pieces/month</strong> including original research</li>
+        <li><strong>Local press outreach</strong> — your expert positioned as a source in local media</li>
+        <li><strong>Full credential and authority profile</strong> optimization across all AI trust signals</li>
+        <li>Quarterly strategy session directly with your leadership team</li>
+        <li>Priority competitor targeting and displacement strategy</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECTION 6: EXCLUSIVITY -->
+<section class="section" style="background:var(--navy3);">
+  <div class="section-eyebrow" style="color:var(--sky2);">The Exclusivity Guarantee</div>
+  <h2 style="color:var(--pure);">We Only Work With One Business Per Category Per Market.</h2>
+
+  <div class="exclusivity">
+    <div class="excl-icon">🔒</div>
+    <div>
+      <div class="excl-headline">Own your zip code. Lock out your competitors. Completely.</div>
+      <div class="excl-body">When you hold exclusivity, <strong>we will not work with any competing business in your category within your zip code</strong> — for as long as you remain a client. Your competitor cannot hire us. The AI authority we build for you is exclusively yours. This isn't a soft policy. It's a contractual commitment written into your service agreement from day one.</div>
+    </div>
+  </div>
+
+  <p class="intro-p" style="color:var(--silver2);margin-top:16px;">Exclusivity is available at 1.5× your standard market-tier price. It can only be held by one business per category per zip code — first to sign owns the market. If protecting your competitive position is the priority, this is the most important decision in this document.</p>
+</section>
+
+<!-- CGA BLOCK -->
+<div class="cga">
+  <div class="cga-eyebrow">Free — No Obligation — No Sales Pressure</div>
+  <div class="cga-headline">Your Free Market Position Assessment</div>
+  <p class="cga-sub">Before you spend a dollar, we show you exactly where you stand. In 20 minutes, we run your business against your top local competitors across every major AI platform — and show you the results live, on screen, in real time.</p>
+
+  <div class="cga-includes">
+    <div class="cga-item"><strong>Live AI audit</strong> — we ask ChatGPT, Perplexity &amp; Google about your business right now, while you watch</div>
+    <div class="cga-item"><strong>Competitor comparison</strong> — see exactly which local businesses are being cited and why</div>
+    <div class="cga-item"><strong>Platform breakdown</strong> — where your gap is largest and which platform to fix first</div>
+    <div class="cga-item"><strong>Your custom timeline</strong> — realistic milestones based on your specific market and competition level</div>
+    <div class="cga-item"><strong>Technical quick wins</strong> — things you can do this week to immediately improve AI readability</div>
+    <div class="cga-item"><strong>No obligation</strong> — if your AI visibility is already strong, we'll tell you and you'll leave with real intelligence about your market</div>
+  </div>
+
+  <a class="cga-cta" href="#">Request Your Free Market Position Assessment →</a>
+  <div class="cga-note">Takes 20 minutes. Delivered via Zoom or in person. Results are yours to keep regardless of next steps.</div>
+</div>
+
+<!-- FOOTER -->
+<footer class="sheet-footer">
+  <div class="sf-brand">
+    <div class="logo-mark" style="width:32px;height:32px;">
+      <div class="logo-arc"></div>
+      <div class="logo-star" style="font-size:16px;"></div>
+      <div class="logo-bars" style="bottom:4px;">
+        <div class="logo-bar" style="width:15px;"></div>
+        <div class="logo-bar" style="width:11px;"></div>
+      </div>
+    </div>
+    <span class="sf-brand-text">Ovation AI Strategies</span>
+  </div>
+  <div class="sf-tagline" style="color:var(--silver);">If your business isn't cited by AI, your competitor is.</div>
+</footer>
+
+</body>
+</html>

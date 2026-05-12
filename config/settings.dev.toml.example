@@ -1,0 +1,16 @@
+# Copy to config/settings.dev.toml (gitignored). Loaded when AEO_ENV=dev.
+# Overrides production settings.toml. Only specify keys you want to change.
+
+[budgets]
+# Tiny caps for local iteration — prevents accidental cost runaway.
+per_run_hard_cap_usd = 1.0
+per_batch_hard_cap_usd = 5.0
+daily_hard_cap_usd = 5.0
+
+[analyze]
+# Sample 10% of simulations through the judge to keep dev cycles cheap.
+judge_sample_rate = 0.1
+
+[crawl]
+# Faster iteration; production should leave default at 1000ms.
+politeness_delay_ms = 500

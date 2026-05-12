@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Virtual env
+.venv/
+venv/
+env/
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.cover
+
+# Type checking
+.mypy_cache/
+.ruff_cache/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets / environment
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Dev-mode config overrides (gitignored by design)
+config/settings.dev.toml
+config/models.dev.local.yaml
+
+# Runtime artifacts
+data/
+output/
+playwright-browsers/
+
+# VCR-recorded cassettes that contain secrets should never be committed.
+# Cassettes under tests/fixtures/cassettes/ ARE committed — they are scrubbed.
+# This rule catches any accidentally-recorded cassettes outside that path.
+*.cassette.yaml
+*.cassette.yml

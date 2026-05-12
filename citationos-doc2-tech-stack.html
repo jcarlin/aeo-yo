@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CitationOS — Tech Stack v2</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;500;600;700;800&family=Inconsolata:wght@300;400;500;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap');
+
+:root {
+  --bg:#08090e;--s0:#0c0e16;--s1:#10121e;--s2:#141826;--s3:#181d2e;
+  --b0:#1e2438;--b1:#252c44;--b2:#2c3450;--b3:#343c5c;
+  --muted:#3a4460;--dim:#485a7c;--text:#7a90b8;--bright:#a8bcd8;--white:#d4e0f0;
+
+  --e:#ff6b35;--ed:rgba(255,107,53,.1);--eb:rgba(255,107,53,.28);
+  --v:#8c5cff;--vd:rgba(140,92,255,.1);--vb:rgba(140,92,255,.28);
+  --m:#00d488;--md:rgba(0,212,136,.08);--mb:rgba(0,212,136,.25);
+  --y:#f0c030;--yd:rgba(240,192,48,.08);--yb:rgba(240,192,48,.25);
+  --c:#20c8f0;--cd:rgba(32,200,240,.08);--cb:rgba(32,200,240,.25);
+  --r:#ff3c5a;--rd:rgba(255,60,90,.08);--rb:rgba(255,60,90,.25);
+  --o:#ff9c20;--od:rgba(255,156,32,.08);--ob:rgba(255,156,32,.25);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Oxanium',sans-serif;font-size:17px;line-height:1.65;overflow-x:hidden;}
+
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(32,200,240,.016) 1px,transparent 1px),linear-gradient(90deg,rgba(32,200,240,.016) 1px,transparent 1px);background-size:36px 36px;pointer-events:none;z-index:0;}
+
+.page{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:0 36px 100px;}
+
+/* MASTHEAD */
+.mast{padding:64px 0 52px;border-bottom:1px solid var(--b0);margin-bottom:56px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;}
+.mast-eye{font-family:'Inconsolata',monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--m);display:flex;align-items:center;gap:10px;margin-bottom:18px;}
+.eye-dot{width:7px;height:7px;border-radius:50%;background:var(--m);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 6px var(--m);opacity:1;}50%{box-shadow:none;opacity:.3;}}
+.mast h1{font-family:'Oxanium',sans-serif;font-size:clamp(2.4rem,5.5vw,5rem);font-weight:800;line-height:.9;color:var(--white);letter-spacing:-.02em;margin-bottom:16px;}
+.mast h1 em{color:var(--m);font-style:normal;}
+.mast-sub{font-family:'Crimson Pro',serif;font-style:italic;font-size:1.1rem;color:var(--dim);max-width:600px;line-height:1.7;}
+.mast-meta{display:flex;flex-direction:column;gap:7px;align-items:flex-end;}
+.mm{font-family:'Inconsolata',monospace;font-size:10px;color:var(--muted);letter-spacing:.08em;text-align:right;}
+.mm strong{color:var(--bright);display:block;font-size:12px;}
+
+/* TOOL LEGEND */
+.legend{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--b0);border:1px solid var(--b0);margin-bottom:60px;}
+.tl{padding:16px 14px;display:flex;align-items:start;gap:10px;}
+.tl-e{background:var(--ed);border-top:3px solid var(--e);}
+.tl-v{background:var(--vd);border-top:3px solid var(--v);}
+.tl-m{background:var(--md);border-top:3px solid var(--m);}
+.tl-y{background:var(--yd);border-top:3px solid var(--y);}
+.tl-c{background:var(--cd);border-top:3px solid var(--c);}
+.tl-r{background:var(--rd);border-top:3px solid var(--r);}
+.tl-o{background:var(--od);border-top:3px solid var(--o);}
+.tl-h{background:rgba(240,192,48,.06);border-top:3px solid var(--y);}
+.tl-dim{background:var(--s1);border-top:3px solid var(--b2);}
+.tl-icon{font-size:1.2rem;flex-shrink:0;}
+.tl-name{font-weight:700;font-size:.8rem;color:var(--bright);margin-bottom:2px;letter-spacing:-.01em;}
+.tl-role{font-family:'Inconsolata',monospace;font-size:9px;color:var(--dim);letter-spacing:.05em;line-height:1.5;}
+
+/* SECTION LABEL */
+.sl{font-family:'Inconsolata',monospace;font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:14px;margin-bottom:18px;margin-top:56px;}
+.sl::after{content:'';flex:1;height:1px;background:var(--b0);}
+.sl em{color:var(--m);font-style:normal;}
+
+/* STEP BLOCKS */
+.step-block{border:1px solid var(--b0);margin-bottom:2px;overflow:hidden;}
+.step-block.new-step{border-color:var(--y);box-shadow:0 0 20px rgba(240,192,48,.06);}
+
+.step-head{display:grid;grid-template-columns:180px 1fr;gap:0;background:var(--s1);border-bottom:1px solid var(--b0);}
+.sh-id{padding:18px 20px;border-right:1px solid var(--b0);display:flex;flex-direction:column;gap:6px;justify-content:center;}
+.sh-step{font-family:'Inconsolata',monospace;font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);}
+.sh-num{font-size:2rem;font-weight:800;line-height:1;letter-spacing:-.02em;}
+.sh-auto{font-family:'Inconsolata',monospace;font-size:8px;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border:1px solid;width:fit-content;margin-top:4px;}
+.auto-full{border-color:var(--mb);color:var(--m);background:var(--md);}
+.auto-semi{border-color:var(--yb);color:var(--y);background:var(--yd);}
+.auto-human{border-color:var(--yb);color:var(--y);background:var(--yd);}
+.auto-new{border-color:var(--ob);color:var(--o);background:var(--od);}
+
+.sh-info{padding:18px 22px;display:flex;flex-direction:column;gap:5px;justify-content:center;}
+.sh-title{font-size:1.1rem;font-weight:700;color:var(--white);letter-spacing:-.01em;}
+.sh-title .new-badge{display:inline-block;font-family:'Inconsolata',monospace;font-size:8px;letter-spacing:.15em;text-transform:uppercase;padding:2px 7px;border:1px solid var(--ob);color:var(--o);background:var(--od);margin-left:8px;vertical-align:middle;}
+.sh-sub{font-family:'Crimson Pro',serif;font-style:italic;font-size:.95rem;color:var(--dim);}
+
+.step-body{display:grid;grid-template-columns:1fr 360px;gap:0;background:var(--s0);}
+.sb-left{padding:22px 26px;border-right:1px solid var(--b0);}
+.sb-what{font-size:15px;color:var(--dim);line-height:1.75;margin-bottom:18px;}
+.sb-what strong{color:var(--text);}
+
+/* TOOL CHIPS */
+.chips{display:flex;flex-direction:column;gap:8px;}
+.chip{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:11px 13px;border:1px solid;background:var(--s1);}
+.chip-e{border-color:var(--eb);}
+.chip-v{border-color:var(--vb);}
+.chip-m{border-color:var(--mb);}
+.chip-y{border-color:var(--yb);}
+.chip-c{border-color:var(--cb);}
+.chip-r{border-color:var(--rb);}
+.chip-o{border-color:var(--ob);}
+.chip-h{border-color:rgba(240,192,48,.3);}
+.chip-dim{border-color:var(--b1);}
+.chip-name{font-family:'Inconsolata',monospace;font-size:8px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding-top:2px;}
+.chip-e .chip-name{color:var(--e);}
+.chip-v .chip-name{color:var(--v);}
+.chip-m .chip-name{color:var(--m);}
+.chip-y .chip-name{color:var(--y);}
+.chip-c .chip-name{color:var(--c);}
+.chip-r .chip-name{color:var(--r);}
+.chip-o .chip-name{color:var(--o);}
+.chip-h .chip-name{color:#f0c864;}
+.chip-dim .chip-name{color:var(--dim);}
+.chip-role{font-size:11px;color:var(--dim);line-height:1.6;}
+.chip-role strong{color:var(--text);}
+.chip-cost{font-family:'Inconsolata',monospace;font-size:9px;color:var(--muted);text-align:right;white-space:nowrap;padding-top:2px;}
+
+/* CONNECTIONS */
+.sb-right{padding:22px 20px;background:var(--s1);}
+.conn-title{font-family:'Inconsolata',monospace;font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+.conn{display:flex;align-items:start;gap:9px;margin-bottom:10px;font-size:12px;line-height:1.6;}
+.conn-arr{font-family:'Inconsolata',monospace;font-size:11px;color:var(--b3);flex-shrink:0;margin-top:2px;}
+.conn-text{color:var(--dim);}
+.conn-text strong{color:var(--text);}
+
+/* OUTPUT */
+.step-out{background:var(--s0);border-top:1px solid var(--b0);padding:12px 20px;display:flex;gap:14px;align-items:center;}
+.out-label{font-family:'Inconsolata',monospace;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);flex-shrink:0;}
+.out-arr{color:var(--m);font-size:16px;}
+.out-val{font-size:13px;color:var(--text);}
+.out-val strong{color:var(--bright);}
+
+/* COST TABLE */
+.cost-tbl{width:100%;border-collapse:collapse;border:1px solid var(--b0);margin-top:24px;}
+.cost-tbl th{font-family:'Inconsolata',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-align:left;padding:11px 14px;border-bottom:2px solid var(--b1);background:var(--s1);}
+.cost-tbl td{padding:11px 14px;border-bottom:1px solid var(--b0);font-size:14px;background:var(--s0);vertical-align:top;}
+.cost-tbl tr.alt td{background:var(--s1);}
+.cost-tbl tr.total td{background:var(--s2);font-weight:700;color:var(--white);}
+.cost-tbl tr.total td:last-child{color:var(--m);font-size:16px;}
+.cost-tbl tr:last-child td{border-bottom:none;}
+.ctag{font-family:'Inconsolata',monospace;font-size:8px;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border:1px solid;display:inline-block;margin-bottom:2px;}
+.ctag-e{border-color:var(--eb);color:var(--e);}
+.ctag-v{border-color:var(--vb);color:var(--v);}
+.ctag-m{border-color:var(--mb);color:var(--m);}
+.ctag-y{border-color:var(--yb);color:var(--y);}
+.ctag-c{border-color:var(--cb);color:var(--c);}
+.ctag-o{border-color:var(--ob);color:var(--o);}
+.ctag-dim{border-color:var(--b1);color:var(--dim);}
+
+/* FOOTER */
+.foot{border-top:1px solid var(--b0);margin-top:72px;padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.foot-brand{font-size:1.2rem;font-weight:800;color:var(--white);letter-spacing:-.02em;}
+.foot-brand em{color:var(--m);font-style:normal;}
+.foot-info{font-family:'Inconsolata',monospace;font-size:9px;color:var(--muted);letter-spacing:.1em;}
+
+@media(max-width:1100px){.legend{grid-template-columns:repeat(3,1fr);}.step-body{grid-template-columns:1fr;}.sb-right{border-top:1px solid var(--b0);}.step-head{grid-template-columns:140px 1fr;}.mast{grid-template-columns:1fr;}}
+@media(max-width:700px){.page{padding:0 20px 60px;}.legend{grid-template-columns:1fr 1fr;}.step-head{grid-template-columns:1fr;}.sh-id{border-right:none;border-bottom:1px solid var(--b0);}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- MASTHEAD -->
+<header class="mast">
+  <div>
+    <div class="mast-eye"><span class="eye-dot"></span>Document 02 of 02 — Tech Stack v2 — April 2026</div>
+    <h1>CITATION<em>OS</em><br><span style="font-size:.35em;color:var(--dim);font-weight:300;letter-spacing:.1em;">TECH STACK & CONNECTIONS</span></h1>
+    <p class="mast-sub">Every tool, every agent, every connection — mapped to every step. Now includes the 15-minute screen-share access handoff, entry offer track, technical deployment pipeline, delivery report upsell, and repositioned MPA.</p>
+  </div>
+  <div class="mast-meta">
+    <div class="mm"><strong>Intelligence Layer</strong>Claude API + Managed Agents</div>
+    <div class="mm"><strong>Automation Layer</strong>n8n Pro — all workflows</div>
+    <div class="mm"><strong>Measurement Layer</strong>LLM Pulse — independent</div>
+    <div class="mm"><strong>Control Panel</strong>Airtable — 6 tables, 4 views</div>
+    <div class="mm"><strong>Field Sales</strong>Badger Maps + Google Places API</div>
+    <div class="mm"><strong>Fixed Stack Cost</strong>~$430–460/mo (10 clients)</div>
+    <div class="mm"><strong>Per Rep Cost</strong>$76/mo (Badger + Workspace)</div>
+  </div>
+</header>
+
+<!-- TOOL LEGEND -->
+<div class="sl"><em>//</em> Tool Color Legend</div>
+<div class="legend">
+  <div class="tl tl-v"><div class="tl-icon">🧠</div><div><div class="tl-name">Claude API</div><div class="tl-role">Intelligence. All agents: Scout, Draft, Research, Monitor, Report, Schema, PDF, Revision. $30–80/mo</div></div></div>
+  <div class="tl tl-e"><div class="tl-icon">⚙️</div><div><div class="tl-name">n8n Pro</div><div class="tl-role">All deterministic workflows. Webhooks, schedules, publishing, email, Telegram. $60/mo</div></div></div>
+  <div class="tl tl-m"><div class="tl-icon">📊</div><div><div class="tl-name">LLM Pulse</div><div class="tl-role">Independent citation tracking. 6 platforms. All clients one account. €49/mo</div></div></div>
+  <div class="tl tl-c"><div class="tl-icon">📋</div><div><div class="tl-name">Airtable</div><div class="tl-role">Control panel. 6 tables, 4 views. Back office. Approvals. $20/mo</div></div></div>
+  <div class="tl tl-y"><div class="tl-icon">🗺️</div><div><div class="tl-name">Badger Maps</div><div class="tl-role">Route optimization for field reps. Daily routes, territory mgmt. $69/rep/mo</div></div></div>
+  <div class="tl tl-o"><div class="tl-icon">👥</div><div><div class="tl-name">Apollo.io</div><div class="tl-role">Contact enrichment on Places data. Office manager verified contacts. $59/mo</div></div></div>
+  <div class="tl tl-r"><div class="tl-icon">✉️</div><div><div class="tl-name">Instantly.ai</div><div class="tl-role">Post-visit follow-up email. Warmed domains. Open tracking. $97/mo</div></div></div>
+  <div class="tl tl-dim"><div class="tl-icon">💳</div><div><div class="tl-name">Stripe + DocuSign</div><div class="tl-role">Payment processing + agreements. Webhook triggers all workflows. 2.9% + $15/mo</div></div></div>
+  <div class="tl tl-dim"><div class="tl-icon">🌐</div><div><div class="tl-name">Google Stack</div><div class="tl-role">Places API (discovery), Workspace (email), GSC + GA4 (analytics). Free/$7/user</div></div></div>
+  <div class="tl tl-h"><div class="tl-icon">👤</div><div><div class="tl-name">Human Required</div><div class="tl-role">Steps where a person must act — rep, founder, attorney, or office manager</div></div></div>
+</div>
+
+<!-- ═══ SECTION 1: FIELD SALES ═══ -->
+<div class="sl"><em>//</em> Section 01 — Field Sales — Nightly Mining to Door Close</div>
+
+<!-- STEP 1 -->
+<div class="step-block">
+  <div class="step-head">
+    <div class="sh-id">
+      <div class="sh-step">Step 01</div>
+      <div class="sh-num" style="color:var(--v);">1</div>
+      <div class="sh-auto auto-full">Fully Automated — Nightly</div>
+    </div>
+    <div class="sh-info">
+      <div class="sh-title">Nightly Business Discovery + Citation Pre-Audit</div>
+      <div class="sh-sub">Finding every qualified prospect in every rep's territory before they wake up</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <div class="sb-left">
+      <div class="sb-what">Google Places API pulls every business in the rep's specialty and zip codes. Apollo enriches each with office manager name and verified email. Claude Scout Agent runs a 15-query citation audit on each — querying ChatGPT, Google AI Overviews, and Perplexity. Only businesses with <strong>citation rate = 0 AND at least one competitor appearing</strong> enter the route queue. Market tier tagged by population. Competitive density score calculated.</div>
+      <div class="chips">
+        <div class="chip chip-dim">
+          <div class="chip-name">Google Places API</div>
+          <div class="chip-role"><strong>Business Discovery:</strong> Pulls every dentist, law firm, HVAC company, chiropractor, car dealer in each zip code. Returns name, address, phone, website. Free up to 100K requests/month. Covers all 5 target markets.</div>
+          <div class="chip-cost">Free</div>
+        </div>
+        <div class="chip chip-o">
+          <div class="chip-name">Apollo.io</div>
+          <div class="chip-role"><strong>Contact Enrichment:</strong> Matches business addresses to verified office manager or GM contacts. Adds direct phone + work email on top of Places data.</div>
+          <div class="chip-cost">$59/mo</div>
+        </div>
+        <div class="chip chip-v">
+          <div class="chip-name">Claude Managed Agent — Scout Agent</div>
+          <div class="chip-role"><strong>Citation Audit:</strong> Queries ChatGPT + Google AI Overviews + Perplexity via Puppeteer MCP. Calculates citation rate (0–1), competitor names, market tier, competitive density score per prospect.</div>
+          <div class="chip-cost">~$0.10/audit</div>
+        </div>
+        <div class="chip chip-e">
+          <div class="chip-name">n8n Pro — Nightly Schedule</div>
+          <div class="chip-role"><strong>Orchestration:</strong> 2am cron trigger → pulls Apollo export → passes to Scout Agent → filters qualified prospects (rate=0, competitor present) → writes to Airtable → triggers Badger Maps route generation.</div>
+          <div class="chip-cost">Included $60/mo</div>
+        </div>
+        <div class="chip chip-c">
+          <div class="chip-name">Airtable — Prospects Table</div>
+          <div class="chip-role"><strong>Storage:</strong> Every qualified prospect stored with citation rate, competitor names, market tier, competitive density score, office manager contact, rep assignment, visit status.</div>
+          <div class="chip-cost">$20/mo</div>
+        </div>
+      </div>
+    </div>
+    <div class="sb-right">
+      <div class="conn-title">// Data Flow</div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text"><strong>Google Places API</strong> returns all businesses per zip/specialty as JSON</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text"><strong>Apollo</strong> enriches each with office manager contact data</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text"><strong>Claude Scout Agent</strong> runs Puppeteer browser queries across 3 AI platforms</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">Structured JSON returned: citation rate, competitors, tier, density score</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text"><strong>n8n</strong> filters: rate=0 AND competitor present = qualifying condition</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">Qualified prospects written to <strong>Airtable Prospects table</strong></div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text"><strong>Badger Maps API</strong> receives tomorrow's stops — generates optimized route per rep</div></div>
+    </div>
+  </div>
+  <div class="step-out"><div class="out-label">Output</div><div class="out-arr">→</div><div class="out-val"><strong>Optimized daily route per rep</strong> with pre-audited prospects, competitor names, and door openers — ready before the rep wakes up</div></div>
+</div>
+
+<!-- STEP 2 -->
+<div class="step-block">
+  <div class="step-head">
+    <div class="sh-id">
+      <div class="sh-step">Step 02</div>
+      <div class="sh-num" style="color:var(--y);">2</div>
+      <div class="sh-auto auto-full">Fully Automated — Pre-7am</div>
+    </div>
+    <div class="sh-info">
+      <div class="sh-title">Morning Brief Delivered to Rep's Phone via Telegram</div>
+      <div class="sh-sub">Personalized intelligence for every stop before the first door visit</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <div class="sb-left">
+      <div class="sb-what">n8n generates a personalized morning brief per rep and delivers via Telegram before 7am. The brief contains the full optimized route with navigation links, and for each stop: office manager name, the specific competitor named by ChatGPT, the exact query showing the gap, and a Claude-written door opener written for that specific business. <strong>Rep reads it over coffee. Knows what to say at every door before leaving the house.</strong></div>
+      <div class="chips">
+        <div class="chip chip-v">
+          <div class="chip-name">Claude API — Brief Generation</div>
+          <div class="chip-role"><strong>Personalization:</strong> Writes door opener for each stop using audit data from Airtable. "When I searched ChatGPT for 'best [specialty] in [city],' [Competitor] appeared first. [Practice Name] didn't appear on any of the 15 queries I ran this morning."</div>
+          <div class="chip-cost">~$0.05/brief</div>
+        </div>
+        <div class="chip chip-e">
+          <div class="chip-name">n8n — Brief Assembly + Telegram Delivery</div>
+          <div class="chip-role"><strong>Orchestration:</strong> Pulls today's route from Badger Maps API + prospect data from Airtable. Sends to Claude for brief generation. Formats and delivers via Telegram bot to each rep's individual chat before 7am.</div>
+          <div class="chip-cost">Included</div>
+        </div>
+        <div class="chip chip-y">
+          <div class="chip-name">Badger Maps</div>
+          <div class="chip-role"><strong>Route Optimization:</strong> Turn-by-turn navigation pushed to rep's Badger Maps mobile app. Route optimized to minimize drive time. 20% less driving than manual planning — 2 additional stops per day average.</div>
+          <div class="chip-cost">$69/rep/mo</div>
+        </div>
+        <div class="chip chip-dim">
+          <div class="chip-name">Telegram (Free)</div>
+          <div class="chip-role"><strong>Delivery Channel:</strong> Morning brief sent to rep's Telegram. Also used for: 48hr no-booking alerts, new client Telegram alerts to founder, daily rep communications, anomaly alerts from monitoring agents.</div>
+          <div class="chip-cost">Free</div>
+        </div>
+      </div>
+    </div>
+    <div class="sb-right">
+      <div class="conn-title">// Morning Brief Flow</div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">n8n pulls today's route from <strong>Badger Maps API</strong> — ordered stops per rep</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">Pulls prospect records from <strong>Airtable</strong> — competitor name, query, contact</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text"><strong>Claude API</strong> writes personalized door opener per prospect</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">n8n assembles full brief — sends to rep's <strong>Telegram</strong> chat</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">Rep opens <strong>Badger Maps app</strong> for turn-by-turn to first stop</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">Visit outcomes logged in <strong>Airtable mobile app</strong> — triggers downstream flows</div></div>
+    </div>
+  </div>
+  <div class="step-out"><div class="out-label">Output</div><div class="out-arr">→</div><div class="out-val"><strong>Rep knows competitor name, query, and door opener for every stop</strong> before leaving the house</div></div>
+</div>
+
+<!-- STEP 3 -->
+<div class="step-block">
+  <div class="step-head">
+    <div class="sh-id">
+      <div class="sh-step">Step 03</div>
+      <div class="sh-num" style="color:#f0c864;">3</div>
+      <div class="sh-auto auto-human">Human — 1099 Rep</div>
+    </div>
+    <div class="sh-info">
+      <div class="sh-title">Door Visit — 90-Second Demo + Tiered Close Attempt</div>
+      <div class="sh-sub">$497 → $397 → $297 → Free MPA</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <div class="sb-left">
+      <div class="sb-what">Rep walks in. Asks for office manager by name. One sentence. Real ChatGPT on their phone — not CitationOS's tool. Types the query from the morning brief. Competitor appears. Prospect doesn't. <strong>3–5 seconds of silence.</strong> Then opens at $497. Steps to $397 on specific objection. Steps to $297 only if genuinely walking away. If no close: offers free MPA and leaves clean. Pamphlet with QR code handed regardless. Visit logged in Airtable mobile immediately.</div>
+      <div class="chips">
+        <div class="chip chip-h">
+          <div class="chip-name">Human — 1099 Rep</div>
+          <div class="chip-role"><strong>The Demo:</strong> In-person energy cannot be replicated digitally. The silence after ChatGPT shows a competitor's name is the most powerful sales moment in the flow. This is irreducibly human and intentionally so.</div>
+          <div class="chip-cost">Commission only</div>
+        </div>
+        <div class="chip chip-dim">
+          <div class="chip-name">ChatGPT App (Free)</div>
+          <div class="chip-role"><strong>Demo Tool:</strong> Real ChatGPT — not CitationOS's tool. The prospect watches authentic AI give an answer that names their competitor. The authenticity is commercially critical. Rep types the exact query from their morning brief.</div>
+          <div class="chip-cost">Free</div>
+        </div>
+        <div class="chip chip-c">
+          <div class="chip-name">Airtable Mobile App</div>
+          <div class="chip-role"><strong>Visit Logging:</strong> Rep updates Prospect status immediately: Sold Entry Offer, Interested No Booking, Booked MPA, Not Available, Declined. This status change triggers all downstream automation within 60 seconds.</div>
+          <div class="chip-cost">Included</div>
+        </div>
+        <div class="chip chip-dim">
+          <div class="chip-name">Stripe Payment Link (Entry Offer)</div>
+          <div class="chip-role"><strong>Door Close:</strong> If prospect says yes, rep sends Stripe payment link via text. Card swiped on the spot. Payment confirmation triggers the entry offer onboarding workflow — access request email fires within 60 seconds.</div>
+          <div class="chip-cost">2.9% + 30¢</div>
+        </div>
+      </div>
+    </div>
+    <div class="sb-right">
+      <div class="conn-title">// Four Outcomes After Visit</div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">Log <strong>"Sold Entry Offer"</strong> → Stripe fires → access request email in 60 seconds</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">Log <strong>"Interested — No Booking"</strong> → PDF generated + email sent within 15 minutes</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">Log <strong>"Booked MPA"</strong> → Calendly confirmation sent → founder notified via Telegram</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">Log <strong>"Not Available"</strong> → re-queued for tomorrow's route automatically</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">Log <strong>"Declined"</strong> → removed from active queue, marked in Airtable</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">All outcomes update <strong>Airtable Closers table</strong> — rep performance metrics updated</div></div>
+    </div>
+  </div>
+  <div class="step-out"><div class="out-label">Output</div><div class="out-arr">→</div><div class="out-val">Airtable status logged → <strong>one of four automated flows triggered within 60 seconds</strong></div></div>
+</div>
+
+<!-- STEP 4 — NEW -->
+<div class="step-block new-step">
+  <div class="step-head">
+    <div class="sh-id">
+      <div class="sh-step">Step 04</div>
+      <div class="sh-num" style="color:var(--o);">4</div>
+      <div class="sh-auto auto-new">NEW — 60 Seconds After Payment</div>
+    </div>
+    <div class="sh-info">
+      <div class="sh-title">Entry Offer Payment → Access Request Email <span class="new-badge">NEW</span></div>
+      <div class="sh-sub">Stripe webhook fires immediately — access collection begins before rep finishes the block</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <div class="sb-left">
+      <div class="sb-what">Stripe payment confirmation fires n8n entry offer onboarding workflow. Within 60 seconds: a professional access request email is sent to the office manager. <strong>Option 1 (attempted first):</strong> Typeform or Google Form collects WordPress/GHL admin URL, GBP manager invite email, and GSC access — the office manager completes in under 5 minutes from their desk. <strong>Option 2 (backup):</strong> If form not completed within 24 hours, n8n fires Telegram alert to you to schedule the 15-minute screen-share. Entry offer client record created in a new Airtable "Entry Offer Clients" view — separate from full retainer clients.</div>
+      <div class="chips">
+        <div class="chip chip-dim">
+          <div class="chip-name">Stripe — Payment Webhook</div>
+          <div class="chip-role"><strong>Trigger:</strong> Entry offer payment confirmation fires n8n webhook. Separate webhook logic distinguishes entry offer ($297–$497) from full retainer payments so each triggers the correct onboarding flow.</div>
+          <div class="chip-cost">2.9% + 30¢</div>
+        </div>
+        <div class="chip chip-e">
+          <div class="chip-name">n8n — Entry Offer Onboarding Workflow</div>
+          <div class="chip-role"><strong>Orchestration:</strong> Stripe payment → creates Airtable entry offer record → sends access request email → watches for form completion → triggers 24hr Telegram alert if no response → marks access status in Airtable.</div>
+          <div class="chip-cost">Included</div>
+        </div>
+        <div class="chip chip-c">
+          <div class="chip-name">Airtable — Entry Offer Track</div>
+          <div class="chip-role"><strong>Separate View:</strong> Entry offer clients tracked separately from full retainer clients. Fields: payment date, amount paid, access status (Pending/Received), technical foundation status (Not Started/Deployed/Validated), MPA scheduled (Y/N), converted to retainer (Y/N).</div>
+          <div class="chip-cost">Included</div>
+        </div>
+        <div class="chip chip-dim">
+          <div class="chip-name">Telegram</div>
+          <div class="chip-role"><strong>Alert:</strong> You receive: "New entry offer client. [Practice Name], [City], $[Amount]." If access not collected in 24hrs: "Action needed — [Practice Name] hasn't completed access form. Schedule screen-share."</div>
+          <div class="chip-cost">Free</div>
+        </div>
+      </div>
+    </div>
+    <div class="sb-right">
+      <div class="conn-title">// Access Collection Flow</div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text"><strong>Stripe webhook</strong> fires n8n within seconds of payment</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">n8n creates <strong>Airtable entry offer record</strong> — access status = Pending</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">Professional access request email sent via <strong>Google Workspace / Gmail</strong></div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">Email includes <strong>Option 1:</strong> Form link for self-service credential collection</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">n8n watches for form completion → access status → Received</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">If 24hrs with no completion → <strong>Telegram alert</strong> to you → schedule screen-share</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">Access received → <strong>technical deployment workflow triggers immediately</strong></div></div>
+    </div>
+  </div>
+  <div class="step-out"><div class="out-label">Output</div><div class="out-arr">→</div><div class="out-val"><strong>Access collection begins within 60 seconds of payment</strong> — most office managers complete same day</div></div>
+</div>
+
+<!-- STEP 5 — NEW -->
+<div class="step-block new-step">
+  <div class="step-head">
+    <div class="sh-id">
+      <div class="sh-step">Step 05</div>
+      <div class="sh-num" style="color:var(--o);">5</div>
+      <div class="sh-auto auto-new">NEW — If Option 1 Fails</div>
+    </div>
+    <div class="sh-info">
+      <div class="sh-title">15-Minute Screen-Share Access Handoff <span class="new-badge">NEW</span></div>
+      <div class="sh-sub">Operational meeting only — zero pitch. You watch them hand over the keys.</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <div class="sb-left">
+      <div class="sb-what">If the office manager hasn't completed the access form within 24 hours, you call and schedule a 15-minute screen-share. The framing is purely operational: <em>"I just need to watch you grant access so I can start the technical work — takes 15 minutes, no presentation."</em> During the screen-share you watch them: log into WordPress admin and create an application password for you, send the GBP manager invite to your email, add you to Google Search Console. <strong>This is not a sales call. No pitch. No retainer mention. You leave when access is confirmed.</strong></div>
+      <div class="chips">
+        <div class="chip chip-h">
+          <div class="chip-name">Human — YOU</div>
+          <div class="chip-role"><strong>The Meeting:</strong> Watch them log in and grant access. Confirm each access point works before ending the call. Thank them and tell them the technical work will be complete within 48 hours. Professional and efficient.</div>
+          <div class="chip-cost">15 min of your time</div>
+        </div>
+        <div class="chip chip-dim">
+          <div class="chip-name">Zoom or Google Meet (Free)</div>
+          <div class="chip-role"><strong>Screen-Share:</strong> Free video call with screen-share. Office manager shares their screen to show login. You confirm access in real time. Calendly "15-Min Access Setup" event type created with 10-min buffer between sessions.</div>
+          <div class="chip-cost">Free</div>
+        </div>
+        <div class="chip chip-c">
+          <div class="chip-name">Airtable — Access Status Updated</div>
+          <div class="chip-role"><strong>Status Update:</strong> After screen-share, you update Airtable entry offer record: WP Access ✓, GBP Access ✓, GSC Access ✓, Access Status = Received. This status change triggers the technical deployment workflow automatically.</div>
+          <div class="chip-cost">Included</div>
+        </div>
+      </div>
+    </div>
+    <div class="sb-right">
+      <div class="conn-title">// Screen-Share → Deployment Trigger</div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text"><strong>Telegram alert</strong> prompts you to schedule screen-share after 24hr no-response</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">You send <strong>Calendly "15-Min Access Setup"</strong> link via email or text</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">Screen-share on Zoom — you watch them grant WP, GBP, GSC access in real time</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">You update <strong>Airtable</strong> access checkboxes immediately after meeting</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">Access Status = Received → <strong>technical deployment workflow fires automatically</strong></div></div>
+    </div>
+  </div>
+  <div class="step-out"><div class="out-label">Output</div><div class="out-arr">→</div><div class="out-val">WP + GBP + GSC access confirmed → <strong>technical deployment begins immediately</strong></div></div>
+</div>
+
+<!-- STEP 6 — NEW -->
+<div class="step-block new-step">
+  <div class="step-head">
+    <div class="sh-id">
+      <div class="sh-step">Step 06</div>
+      <div class="sh-num" style="color:var(--o);">6</div>
+      <div class="sh-auto auto-new">NEW — Within 48 Hours of Access</div>
+    </div>
+    <div class="sh-info">
+      <div class="sh-title">Technical Foundation Deployment <span class="new-badge">NEW</span></div>
+      <div class="sh-sub">Schema, GBP, llms.txt, NAP sweep — the entry offer deliverables, all deployed</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <div class="sb-left">
+      <div class="sb-what">Claude Technical Agent generates the complete schema suite from client data in Airtable. n8n deploys to WordPress or GoHighLevel. GBP optimization content generated and provided as implementation guide. llms.txt uploaded to root directory. NAP sweep run across 60+ directories with correction list generated. Day-0 baseline citation audit timestamped. <strong>Airtable Technical Foundation Status tracks every step: Not Started → Access Received → Deployed → Validated.</strong> MPA cannot be triggered until status reaches Validated.</div>
+      <div class="chips">
+        <div class="chip chip-v">
+          <div class="chip-name">Claude Managed Agent — Technical + Schema Agent</div>
+          <div class="chip-role"><strong>Generation:</strong> LegalService/MedicalBusiness, Person schema (credentials, bar/license number, sameAs links), FAQPage templates, Article schema, LocalBusiness with exact NAP, llms.txt. All validated via Google Rich Results Test API before deployment.</div>
+          <div class="chip-cost">~$0.50/client</div>
+        </div>
+        <div class="chip chip-e">
+          <div class="chip-name">n8n — WordPress REST API / GoHighLevel API</div>
+          <div class="chip-role"><strong>Deployment:</strong> Schema injected as custom HTML blocks. WordPress clients: fully automated. GoHighLevel clients: schema packaged and delivered as implementation guide — same n8n workflow, different endpoint. Deployment confirmed, logged to Airtable.</div>
+          <div class="chip-cost">Included</div>
+        </div>
+        <div class="chip chip-v">
+          <div class="chip-name">Claude Agent — Baseline Citation Audit</div>
+          <div class="chip-role"><strong>Day-0 Baseline:</strong> Full 30-query citation audit across all 6 platforms immediately after technical deployment. Results timestamped as the "before" — this is what makes the MPA before/after comparison undeniable. Stored in Airtable Citation Log.</div>
+          <div class="chip-cost">~$0.30/audit</div>
+        </div>
+        <div class="chip chip-c">
+          <div class="chip-name">Airtable — Technical Foundation Status</div>
+          <div class="chip-role"><strong>Tracking:</strong> Schema Deployed ✓, GBP Access ✓, llms.txt Uploaded ✓, NAP Sweep Complete ✓, Day-0 Baseline Locked ✓. Status formula: all boxes checked = Validated → triggers MPA scheduling workflow.</div>
+          <div class="chip-cost">Included</div>
+        </div>
+      </div>
+    </div>
+    <div class="sb-right">
+      <div class="conn-title">// Deployment → MPA Trigger Flow</div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text"><strong>Claude Agent</strong> reads client data from Airtable, generates all schema JSON-LD</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">Each schema sent to <strong>Google Rich Results Test API</strong> for validation</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">n8n pushes validated schema to <strong>WordPress REST API</strong> or <strong>GHL API</strong></div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">GBP optimization content delivered to office manager as implementation guide</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">NAP sweep run across 60+ directories → correction list to <strong>Airtable</strong></div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text"><strong>Claude</strong> runs Day-0 baseline audit → results timestamped in <strong>Citation Log</strong></div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">All checkboxes complete → <strong>Airtable status = Validated</strong> → delivery report + MPA workflows fire</div></div>
+    </div>
+  </div>
+  <div class="step-out"><div class="out-label">Output</div><div class="out-arr">→</div><div class="out-val">Site machine-readable by AI. Schema live. GBP optimized. Day-0 baseline locked. <strong>Entry offer fully delivered.</strong></div></div>
+</div>
+
+<!-- STEP 7 — NEW -->
+<div class="step-block new-step">
+  <div class="step-head">
+    <div class="sh-id">
+      <div class="sh-step">Step 07</div>
+      <div class="sh-num" style="color:var(--o);">7</div>
+      <div class="sh-auto auto-new">NEW — 24–48hrs Post-Deployment</div>
+    </div>
+    <div class="sh-info">
+      <div class="sh-title">Technical Delivery Report + Direct Retainer Payment Link <span class="new-badge">NEW</span></div>
+      <div class="sh-sub">10–15% self-service conversion expected — pure margin, no closer required</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <div class="sb-left">
+      <div class="sb-what">Claude Report Agent generates a structured delivery report using the deployment data from Airtable. The report shows: exactly what was deployed and why, before/after technical readiness score, which AI platforms can now read their site that couldn't before, and early citation timeline expectations. The final section presents the monthly retainer with a direct Stripe payment link. <strong>Clients who click and convert here do so without any closer involvement — their commission structure is 25% to the rep who generated the original entry offer sale.</strong></div>
+      <div class="chips">
+        <div class="chip chip-v">
+          <div class="chip-name">Claude API — Delivery Report Generator</div>
+          <div class="chip-role"><strong>Report Content:</strong> Pulls deployment data from Airtable — what was deployed, Day-0 baseline citation rate, technical readiness score. Generates personalized narrative delivery report. Includes Perplexity citation timeline (2–4 weeks) as the near-term milestone to look forward to.</div>
+          <div class="chip-cost">~$0.30/report</div>
+        </div>
+        <div class="chip chip-e">
+          <div class="chip-name">n8n — Report Delivery + Payment Link</div>
+          <div class="chip-role"><strong>Delivery:</strong> n8n triggers when Technical Foundation Status = Validated. Generates report via Claude. Embeds the correct Stripe payment link for this client's market tier (pre-calculated from density score and population in Airtable). Sends via Gmail.</div>
+          <div class="chip-cost">Included</div>
+        </div>
+        <div class="chip chip-dim">
+          <div class="chip-name">Stripe — Self-Service Retainer Link</div>
+          <div class="chip-role"><strong>Conversion:</strong> Pre-configured subscription payment link for this client's tier price embedded directly in the report. One click converts them to a full retainer client. Payment fires the full onboarding workflow.</div>
+          <div class="chip-cost">2.9% + 30¢</div>
+        </div>
+        <div class="chip chip-c">
+          <div class="chip-name">Airtable — Conversion Tracking</div>
+          <div class="chip-role"><strong>Tracking:</strong> Delivery report sent timestamp logged. If payment received within 7 days of report, flagged as "Self-Service Conversion" in Airtable — no MPA needed. Rep credited with 25% commission automatically via n8n Operations record.</div>
+          <div class="chip-cost">Included</div>
+        </div>
+      </div>
+    </div>
+    <div class="sb-right">
+      <div class="conn-title">// Self-Service Conversion Flow</div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">Airtable Validated status → n8n fires delivery report workflow</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text"><strong>Claude</strong> generates personalized report from Airtable deployment data</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">n8n embeds correct <strong>Stripe payment link</strong> for client's market tier price</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">Report emailed from <strong>Google Workspace</strong> Gmail account</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">If client clicks payment link → <strong>Stripe</strong> fires full retainer onboarding</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">n8n creates <strong>Airtable</strong> Operations record — commission = 25% to rep</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">If no payment in 7 days → <strong>MPA scheduling email</strong> fires automatically</div></div>
+    </div>
+  </div>
+  <div class="step-out"><div class="out-label">Output</div><div class="out-arr">→</div><div class="out-val"><strong>10–15% of entry offer clients convert here</strong> without any MPA or additional sales touch</div></div>
+</div>
+
+<!-- STEP 8 — REPOSITIONED -->
+<div class="step-block">
+  <div class="step-head">
+    <div class="sh-id">
+      <div class="sh-step">Step 08</div>
+      <div class="sh-num" style="color:var(--m);">8</div>
+      <div class="sh-auto auto-full">Auto Trigger — 7–10 Days Post-Deployment</div>
+    </div>
+    <div class="sh-info">
+      <div class="sh-title">MPA Scheduling Email — Auto-Triggered by Validation Status</div>
+      <div class="sh-sub">Client books because they're curious about results — not because a rep pressured them</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <div class="sb-left">
+      <div class="sb-what">For Stage 1 clients who didn't self-convert via the delivery report: n8n watches for 7 days post-deployment with no retainer payment. Fires an email: <em>"Your technical foundation is live — let's review what we've done and show you where things stand now. I think you'll be impressed."</em> Calendly link for 20-min Market Position Assessment. <strong>For door walk-aways who didn't buy:</strong> Rep or founder follows up after the door visit and offers the free MPA session — same meeting, different entry point. Walk-aways do NOT receive the door price ($297/$397/$497) on this call.</div>
+      <div class="chips">
+        <div class="chip chip-e">
+          <div class="chip-name">n8n — MPA Trigger Workflow</div>
+          <div class="chip-role"><strong>Trigger Logic:</strong> Watches Airtable for entry offer clients where Technical Foundation Status = Validated AND retainer payment NOT received AND 7+ days since deployment. Fires MPA scheduling email. Also handles walk-away MPA outreach from rep's follow-up log.</div>
+          <div class="chip-cost">Included</div>
+        </div>
+        <div class="chip chip-dim">
+          <div class="chip-name">Calendly — Market Position Assessment</div>
+          <div class="chip-role"><strong>Booking:</strong> 20-minute event type. 10-minute buffer between calls. Automated confirmation email asks for any updates to their practice or recent changes. Client self-books — creates natural anticipation about what results will show.</div>
+          <div class="chip-cost">$12/mo</div>
+        </div>
+        <div class="chip chip-c">
+          <div class="chip-name">Airtable — MPA Scheduled Flag</div>
+          <div class="chip-role"><strong>Tracking:</strong> When Calendly booking confirmed, n8n updates Airtable entry offer record: MPA Scheduled = Yes, MPA Date logged. Prevents duplicate outreach. Founder notified via Telegram with booking details.</div>
+          <div class="chip-cost">Included</div>
+        </div>
+      </div>
+    </div>
+    <div class="sb-right">
+      <div class="conn-title">// MPA Scheduling Flow</div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">n8n checks: <strong>Validated + No Retainer + 7 Days</strong> → fires MPA email</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">Email contains <strong>Calendly</strong> link for 20-min MPA session</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">Client books → <strong>Airtable</strong> MPA Scheduled = Yes</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text"><strong>Telegram</strong> alert to you with client name and booking time</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">Walk-away MPA: rep logs "Offered MPA" in Airtable → founder follows up manually</div></div>
+    </div>
+  </div>
+  <div class="step-out"><div class="out-label">Output</div><div class="out-arr">→</div><div class="out-val">MPA meeting booked. <strong>Client is a customer reviewing results. Walk-away is a prospect receiving free intelligence.</strong> Different contexts, same meeting structure.</div></div>
+</div>
+
+<!-- STEP 9 -->
+<div class="step-block">
+  <div class="step-head">
+    <div class="sh-id">
+      <div class="sh-step">Step 09</div>
+      <div class="sh-num" style="color:#f0c864;">9</div>
+      <div class="sh-auto auto-human">Human — YOU — Close</div>
+    </div>
+    <div class="sh-info">
+      <div class="sh-title">Market Position Assessment — The Retainer Close</div>
+      <div class="sh-sub">Different agendas for Stage 1 clients vs. walk-aways — same meeting structure</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <div class="sb-left">
+      <div class="sb-what"><strong>For Stage 1 clients:</strong> Show what was deployed (schema, GBP), run live audit showing technical foundation active, display LLM Pulse showing Day-0 baseline and any early Perplexity citations (possible in weeks 2–4), present the monthly content program as the next chapter. Quote the market-tier retainer price — not a discount, the standard market price. <strong>For walk-aways:</strong> Same structure but from zero — the live demo IS the before. No technical foundation to show. The urgency argument is the competitor who is still appearing and the client who is still invisible.</div>
+      <div class="chips">
+        <div class="chip chip-h">
+          <div class="chip-name">Human — YOU (Founder)</div>
+          <div class="chip-role"><strong>The Close:</strong> Professional trust at $750–$2,625/month requires a human expert. Your expertise, your demo, your price justification. Market tier and competitive density score already calculated in Airtable — the price is data-driven, not arbitrary.</div>
+          <div class="chip-cost">Your time — 20 min</div>
+        </div>
+        <div class="chip chip-v">
+          <div class="chip-name">Claude Code + Puppeteer MCP — Live Audit</div>
+          <div class="chip-role"><strong>Live Demo:</strong> 30-query audit across all 6 platforms run during the call. Results shown on screen share. For Stage 1 clients: dramatic before/after comparison with Day-0 baseline. For walk-aways: the raw gap — as powerful as the door demo but more comprehensive.</div>
+          <div class="chip-cost">Included</div>
+        </div>
+        <div class="chip chip-m">
+          <div class="chip-name">LLM Pulse Dashboard</div>
+          <div class="chip-role"><strong>Visual Proof:</strong> Share of voice chart showing prospect vs. competitors. For Stage 1 clients: any movement since Day-0 baseline visible here. Independent third-party data — not CitationOS grading its own work. Clients find this compelling.</div>
+          <div class="chip-cost">€49/mo flat</div>
+        </div>
+        <div class="chip chip-dim">
+          <div class="chip-name">Stripe + DocuSign — Close Mechanics</div>
+          <div class="chip-role"><strong>Close:</strong> DocuSign service agreement pre-populated with client name, specialty, city, market-tier price, zip code exclusivity clause if applicable. Stripe subscription link for exact price. Both sent during the call. Payment fires full onboarding.</div>
+          <div class="chip-cost">2.9% + $15/mo</div>
+        </div>
+      </div>
+    </div>
+    <div class="sb-right">
+      <div class="conn-title">// Close → Full Onboarding</div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">DocuSign signed → webhook notifies n8n</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text"><strong>Stripe</strong> retainer payment → primary full onboarding trigger</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">n8n creates <strong>Airtable Clients row</strong> from entry offer or prospect data</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">n8n creates <strong>Airtable Operations row</strong> — month 1 revenue + commission calculated</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">Commission: <strong>25% × 6 months</strong> if rep generated lead, 10% if rep closed at door</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text"><strong>Telegram</strong> to you: "New retainer client. [Name], [City], $[Price]/mo"</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">For Stage 1 upgrades: technical foundation already deployed → content pipeline starts immediately</div></div>
+    </div>
+  </div>
+  <div class="step-out"><div class="out-label">Output</div><div class="out-arr">→</div><div class="out-val">Signed contract + confirmed payment → <strong>full client onboarding fires in 60 seconds</strong></div></div>
+</div>
+
+<!-- ═══ CONTENT PIPELINE — ABBREVIATED ═══ -->
+<div class="sl"><em>//</em> Section 02 — Content Pipeline (Delivery) — Brief Summary</div>
+
+<div class="step-block">
+  <div class="step-head">
+    <div class="sh-id">
+      <div class="sh-step">Delivery</div>
+      <div class="sh-num" style="color:var(--v);">◈</div>
+      <div class="sh-auto auto-full">Weekly / Automated</div>
+    </div>
+    <div class="sh-info">
+      <div class="sh-title">Weekly Content Research → Draft → QC → Approve → Publish → Monitor</div>
+      <div class="sh-sub">The self-improving content engine that builds citation authority month over month</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <div class="sb-left">
+      <div class="sb-what">Claude Research Agent pulls LLM Pulse data to identify which competitor pages are being cited and what content gaps exist. Cross-references with GSC. Generates prioritized brief queue. Claude Drafting Agent writes complete GEO-optimized article: answer-first opening under 60 words, question H2 headers, FAQ section, TL;DR box, sourced statistics, attorney attribution. Routes to your 2–3 minute QC review in Airtable, then attorney professional review. Airtable approval triggers n8n publishing to WordPress or GoHighLevel with FAQPage + Article schema injected, 2-hour safety window, live, IndexNow pinged. Two weeks post-publish: Claude Citation Check Agent queries all 6 platforms — cited patterns logged, non-cited articles get revision briefs auto-generated.</div>
+      <div class="chips">
+        <div class="chip chip-v"><div class="chip-name">Claude — Research + Drafting + Revision Agents</div><div class="chip-role"><strong>All content intelligence:</strong> competitor gap research, article drafting (10 GEO elements simultaneously), targeted revision on rejection, 2-week post-pub citation check. ~$0.50–2/article.</div><div class="chip-cost">API metered</div></div>
+        <div class="chip chip-c"><div class="chip-name">Airtable — Content Queue + Approval Dashboard</div><div class="chip-role"><strong>Hub:</strong> Draft appears in your QC view, then attorney queue. Status change triggers n8n publish. All 4 content types (article, community response, YouTube script, press pitch) flow through here.</div><div class="chip-cost">Included</div></div>
+        <div class="chip chip-e"><div class="chip-name">n8n — Publish Pipeline (WP + GHL + Schema + IndexNow)</div><div class="chip-role"><strong>Publishing:</strong> Airtable approval → format Markdown → WordPress REST API or GoHighLevel API → inject FAQPage + Article schema → 2-hour draft window → live → IndexNow ping → publish URL logged to Airtable.</div><div class="chip-cost">Included</div></div>
+        <div class="chip chip-m"><div class="chip-name">LLM Pulse — Citation Tracking</div><div class="chip-role"><strong>Measurement:</strong> Continuous citation rate tracking across all 6 AI platforms. Source data for Research Agent. Client-presentable dashboard. Independent third-party proof of results.</div><div class="chip-cost">€49/mo flat</div></div>
+      </div>
+    </div>
+    <div class="sb-right">
+      <div class="conn-title">// Content Loop Connections</div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text"><strong>LLM Pulse API</strong> provides competitor citation data weekly</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text"><strong>Claude Research Agent</strong> fetches competitor pages via Puppeteer MCP</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text"><strong>GSC API</strong> provides impression/click gap data</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">Briefs written to <strong>Airtable Content Queue</strong> as new rows</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text"><strong>Claude Drafting Agent</strong> generates article — routed to your QC view</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">Your approval → attorney queue → <strong>Airtable</strong> status = Approved</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">n8n: <strong>WordPress REST API</strong> or <strong>GoHighLevel API</strong> + schema + IndexNow</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">2 weeks later: <strong>Claude Citation Check</strong> queries all 6 platforms</div></div>
+      <div class="conn"><div class="conn-arr">→</div><div class="conn-text">Result logged → pattern learned or revision brief auto-generated</div></div>
+    </div>
+  </div>
+  <div class="step-out"><div class="out-label">Output</div><div class="out-arr">→</div><div class="out-val">Live article with valid schema, same-day indexed, feeding LLM Pulse. <strong>Self-improving loop: system learns what generates citations and improves every month.</strong></div></div>
+</div>
+
+<!-- ═══ COST TABLE ═══ -->
+<div class="sl"><em>//</em> Section 03 — Complete Monthly Cost — Every Tool, Every Line</div>
+
+<table class="cost-tbl">
+  <thead>
+    <tr><th>Tool</th><th>Layer</th><th>Function in CitationOS</th><th>Monthly Cost</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Claude API (Pro + Managed Agents)</strong></td><td><span class="ctag ctag-v">Intelligence</span></td><td>All agents: Scout, Research, Drafting, Revision, Monitor, Report, Schema, PDF, Citation Check, Technical Audit. Sub-agent spawning for parallel client work.</td><td><strong>$50–80</strong></td></tr>
+    <tr class="alt"><td><strong>n8n Pro (Cloud)</strong></td><td><span class="ctag ctag-e">Automation</span></td><td>All workflows: nightly Scout schedule, Stripe → onboarding, access request, Airtable → WP/GHL publish, schema injection, IndexNow, report delivery, Telegram alerts, commission records, MPA triggers.</td><td><strong>$60</strong></td></tr>
+    <tr><td><strong>Airtable</strong></td><td><span class="ctag ctag-c">Control Panel</span></td><td>6-table control panel: Prospects, Entry Offer Clients, Clients, Content Queue, Citation Log, Operations (back office), Closers (1099 tracking). 4 operator views. Back office automation.</td><td><strong>$20</strong></td></tr>
+    <tr class="alt"><td><strong>LLM Pulse</strong></td><td><span class="ctag ctag-m">Measurement</span></td><td>Independent citation tracking across 6 AI platforms. Share of voice. Competitor monitoring. Client dashboard. Research Agent data source. Monthly report data source. All clients on one account.</td><td><strong>€49 (~$55)</strong></td></tr>
+    <tr><td><strong>Apollo.io</strong></td><td><span class="ctag ctag-o">Sales</span></td><td>Contact enrichment on Google Places API data. Office manager names + verified emails for every business in every rep territory across all 5 target markets.</td><td><strong>$59</strong></td></tr>
+    <tr class="alt"><td><strong>Instantly.ai</strong></td><td><span class="ctag ctag-o">Sales</span></td><td>Post-visit follow-up email delivery. Warmed sending domains (14-day warm-up required before first send). Open + click tracking. Feeds 48-hour booking watch for Telegram alert.</td><td><strong>$97</strong></td></tr>
+    <tr><td><strong>Calendly</strong></td><td><span class="ctag ctag-o">Sales</span></td><td>Two event types: "Market Position Assessment" (20 min, Calendly QR on pamphlet) and "15-Min Access Setup" (screen-share for credential collection). Automated confirmation emails.</td><td><strong>$12</strong></td></tr>
+    <tr class="alt"><td><strong>DocuSign</strong></td><td><span class="ctag ctag-o">Sales</span></td><td>2-page service agreement template. Merge fields populated from Airtable. Sent during MPA call. Zip code exclusivity clause included. Signed before call ends.</td><td><strong>$15</strong></td></tr>
+    <tr><td><strong>Stripe</strong></td><td><span class="ctag ctag-o">Sales</span></td><td>Payment processing for all three products: $297/$397/$497 entry offer links + retainer subscription links by market tier. Webhooks trigger separate onboarding workflows per product type.</td><td><strong>2.9% + 30¢</strong></td></tr>
+    <tr class="alt"><td><strong>KiloClaw</strong></td><td><span class="ctag ctag-v">Intelligence</span></td><td>Always-on agent hosting for Reddit/Quora community monitoring (Tier 2+). Runs between n8n scheduled tasks. No infrastructure to manage.</td><td><strong>$9</strong></td></tr>
+    <tr><td><strong>Google Workspace (you)</strong></td><td><span class="ctag ctag-dim">Email</span></td><td>Your company email. Access request emails sent from here. Professional domain critical for law firm and healthcare trust. Gmail, Drive, Docs for internal ops.</td><td><strong>$7/user</strong></td></tr>
+    <tr class="alt"><td><strong>Buffer</strong></td><td><span class="ctag ctag-o">Content</span></td><td>LinkedIn content scheduling. Claude-drafted posts from anonymized audit data published on schedule. Parallel credibility-building track — office managers who Google CitationOS after a visit find real evidence.</td><td><strong>$20</strong></td></tr>
+    <tr><td><strong>Website Hosting (Cloudflare Pages)</strong></td><td><span class="ctag ctag-dim">Web</span></td><td>CitationOS marketing website. Static HTML built via gstack /design-html. Cloudflare global edge CDN. SSL, DDoS protection. QR code on pamphlet links here.</td><td><strong>$0</strong></td></tr>
+    <tr class="alt"><td><strong>Domain Name</strong></td><td><span class="ctag ctag-dim">Web</span></td><td>citationos.com or equivalent. Purchased via Cloudflare Registrar. Annual fee amortized monthly.</td><td><strong>~$1/mo</strong></td></tr>
+    <tr class="total"><td colspan="3"><strong>FIXED PLATFORM TOTAL — Covers unlimited clients, scales near-flat to 20+</strong></td><td>~$430–460/mo</td></tr>
+    <tr><td><strong>Badger Maps (per rep)</strong></td><td><span class="ctag ctag-y">Field Sales</span></td><td>Route optimization, territory management, check-in system. 20% less driving, 2+ additional stops per day per rep. Leaderboard feeds Airtable Closers performance view.</td><td><strong>$69/rep/mo</strong></td></tr>
+    <tr class="alt"><td><strong>Google Workspace (per rep)</strong></td><td><span class="ctag ctag-dim">Email</span></td><td>Company-branded email for each 1099 rep. Professional credibility when walking into law firm offices, medical practices, dealership showrooms.</td><td><strong>$7/rep/mo</strong></td></tr>
+    <tr class="total"><td colspan="3"><strong>PER-REP TOTAL — Every rep added to the field team costs this amount per month</strong></td><td>$76/rep/mo</td></tr>
+  </tbody>
+</table>
+
+<footer class="foot">
+  <div class="foot-brand">Citation<em>OS</em></div>
+  <div class="foot-info">Document 02 of 02 — Tech Stack v2 — April 2026 — 5 Target Markets // 15-Min Screen-Share // 3-Stage Value Ladder // Exclusivity Pricing</div>
+</footer>
+
+</div>
+</body>
+</html>

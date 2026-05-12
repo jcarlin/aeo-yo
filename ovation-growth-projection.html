@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ovation AI — Growth Projection to 1,000 Customers</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,700;1,9..144,300;1,9..144,400&display=swap');
+
+:root {
+  --bg: #080c10;
+  --bg2: #0c1118;
+  --bg3: #111820;
+  --bg4: #161f2a;
+  --line: #1e2d3d;
+  --line2: #243444;
+  --dim: #2d4158;
+  --muted: #4a6280;
+  --text: #7a9ab8;
+  --bright: #a8c4dc;
+  --white: #d4e8f8;
+  --pure: #eef6fc;
+
+  --con: #e85030;
+  --con-d: rgba(232,80,48,.08);
+  --con-b: rgba(232,80,48,.3);
+
+  --real: #f0a820;
+  --real-d: rgba(240,168,32,.07);
+  --real-b: rgba(240,168,32,.3);
+
+  --ideal: #20c878;
+  --ideal-d: rgba(32,200,120,.07);
+  --ideal-b: rgba(32,200,120,.28);
+
+  --blue: #4a9fd4;
+  --blue-d: rgba(74,159,212,.08);
+  --blue-b: rgba(74,159,212,.28);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* SCAN LINE EFFECT */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,.03) 2px, rgba(0,0,0,.03) 4px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 32px 120px;
+}
+
+/* ── HEADER ── */
+.header {
+  padding: 56px 0 40px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 48px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: end;
+}
+
+.h-eye {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.h-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+  animation: blink 1.5s infinite;
+}
+
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:.2;} }
+
+h1.h-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.4rem, 4.5vw, 4rem);
+  font-weight: 700;
+  line-height: .95;
+  color: var(--pure);
+  letter-spacing: -.02em;
+  margin-bottom: 14px;
+}
+
+h1.h-title em {
+  font-style: italic;
+  color: var(--ideal);
+}
+
+.h-sub {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 520px;
+}
+
+.h-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.hm {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: .08em;
+  text-align: right;
+}
+
+.hm strong { color: var(--bright); display: block; font-size: 11px; }
+
+/* ── ASSUMPTIONS ── */
+.assumptions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin-bottom: 48px;
+}
+
+.ass {
+  background: var(--bg2);
+  padding: 20px 18px;
+}
+
+.ass-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.ass-items {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ass-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  gap: 12px;
+}
+
+.ass-key { color: var(--text); }
+.ass-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--bright);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ── CITY TABLE ── */
+.sec-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+  margin-top: 48px;
+}
+
+.sec-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.sec-label em { color: var(--ideal); font-style: normal; }
+
+.city-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin-bottom: 48px;
+}
+
+.city-card {
+  background: var(--bg2);
+  padding: 18px 16px;
+}
+
+.cc-phase {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.phase-1 .cc-phase { color: var(--blue); }
+.phase-2 .cc-phase { color: var(--real); }
+.phase-3 .cc-phase { color: var(--ideal); }
+
+.cc-city {
+  font-family: 'Fraunces', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.cc-meta {
+  display: flex;
+  gap: 12px;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.cc-reps {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 3px 8px;
+  border: 1px solid;
+  width: fit-content;
+}
+
+.phase-1 .cc-reps { border-color: var(--blue-b); color: var(--blue); }
+.phase-2 .cc-reps { border-color: var(--real-b); color: var(--real); }
+.phase-3 .cc-reps { border-color: var(--ideal-b); color: var(--ideal); }
+
+/* ── SCENARIO TABS ── */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  margin-bottom: 2px;
+}
+
+.tab {
+  padding: 16px 20px;
+  cursor: pointer;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: background .15s;
+}
+
+.tab-con { background: var(--con-d); }
+.tab-real { background: var(--real-d); }
+.tab-ideal { background: var(--ideal-d); }
+
+.tab.active-con { background: var(--con); }
+.tab.active-real { background: var(--real); }
+.tab.active-ideal { background: var(--ideal); }
+
+.tab-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.tab-con .tab-label { color: var(--con); }
+.tab-real .tab-label { color: var(--real); }
+.tab-ideal .tab-label { color: var(--ideal); }
+
+.tab.active-con .tab-label,
+.tab.active-real .tab-label,
+.tab.active-ideal .tab-label { color: var(--bg); }
+
+.tab-name {
+  font-family: 'Fraunces', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.tab.active-con .tab-name,
+.tab.active-real .tab-name,
+.tab.active-ideal .tab-name { color: var(--bg); }
+
+.tab-desc {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.tab.active-con .tab-desc,
+.tab.active-real .tab-desc,
+.tab.active-ideal .tab-desc { color: rgba(0,0,0,.5); }
+
+/* ── SCENARIO PANELS ── */
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ── SUMMARY CARDS ── */
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1px;
+  background: var(--line2);
+  border: 1px solid var(--line2);
+  margin-bottom: 2px;
+}
+
+.sc {
+  background: var(--bg3);
+  padding: 16px 14px;
+}
+
+.sc-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.sc-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1;
+  display: block;
+  margin-bottom: 3px;
+}
+
+.sc-sub { font-size: 10px; color: var(--muted); }
+
+.con-val { color: var(--con); }
+.real-val { color: var(--real); }
+.ideal-val { color: var(--ideal); }
+
+/* ── MONTHLY TABLE ── */
+.monthly-wrap {
+  overflow-x: auto;
+  margin-bottom: 2px;
+}
+
+.monthly-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg2);
+  min-width: 1200px;
+}
+
+.monthly-table th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: right;
+  padding: 10px 10px;
+  border-bottom: 2px solid var(--line2);
+  background: var(--bg3);
+  white-space: nowrap;
+}
+
+.monthly-table th:first-child { text-align: left; }
+
+.monthly-table td {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-align: right;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.monthly-table td:first-child {
+  text-align: left;
+  color: var(--bright);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.monthly-table tr:nth-child(even) td { background: rgba(255,255,255,.01); }
+
+.monthly-table tr.milestone td {
+  background: rgba(74,159,212,.05);
+  border-top: 1px solid var(--blue-b);
+  border-bottom: 1px solid var(--blue-b);
+}
+
+.monthly-table tr.milestone td:first-child { color: var(--blue); }
+
+.monthly-table tr.expansion td {
+  background: rgba(32,200,120,.04);
+  border-top: 1px solid var(--ideal-b);
+}
+
+.monthly-table tr.expansion td:first-child { color: var(--ideal); }
+
+.monthly-table tr.target-hit td {
+  background: rgba(240,168,32,.05);
+  border: 2px solid var(--real-b);
+  font-weight: 600;
+}
+
+.monthly-table tr.target-hit td:first-child { color: var(--real); }
+
+.pos { color: var(--ideal) !important; }
+.neg { color: var(--con) !important; }
+.neu { color: var(--bright) !important; }
+
+/* SECTION HEADERS IN TABLE */
+.monthly-table tr.sec-row td {
+  background: var(--bg4);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--dim);
+  padding: 6px 10px;
+  border-top: 1px solid var(--line2);
+  border-bottom: none;
+}
+
+/* ── COMPARISON TABLE ── */
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 48px;
+}
+
+.compare-table th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  padding: 12px 14px;
+  border-bottom: 2px solid var(--line2);
+  background: var(--bg3);
+}
+
+.compare-table th:first-child { text-align: left; }
+
+.compare-table td {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  text-align: center;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+}
+
+.compare-table td:first-child {
+  text-align: left;
+  color: var(--bright);
+  font-size: 13px;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.compare-table tr:nth-child(even) td { background: rgba(255,255,255,.01); }
+
+/* ── CALLOUTS ── */
+.callout {
+  border-left: 3px solid;
+  padding: 14px 18px;
+  margin: 12px 0;
+  font-size: 13px;
+  line-height: 1.7;
+  background: var(--bg3);
+}
+
+.callout-con { border-color: var(--con); }
+.callout-real { border-color: var(--real); }
+.callout-ideal { border-color: var(--ideal); }
+.callout-note { border-color: var(--blue); }
+
+.callout strong { color: var(--white); }
+
+/* ── TRIGGER BOX ── */
+.triggers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin-bottom: 48px;
+}
+
+.trig {
+  background: var(--bg2);
+  padding: 20px 18px;
+}
+
+.trig-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 12px;
+}
+
+.trig-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trig-item {
+  font-size: 13px;
+  color: var(--text);
+  display: flex;
+  gap: 10px;
+  line-height: 1.55;
+}
+
+.trig-item::before { content: '→'; color: var(--dim); flex-shrink: 0; }
+.trig-item strong { color: var(--bright); }
+
+/* ── FOOTER ── */
+.foot {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  margin-top: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.foot-brand {
+  font-family: 'Fraunces', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.foot-brand em { color: var(--ideal); font-style: normal; }
+
+.foot-info {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: .1em;
+}
+
+@media(max-width:900px){
+  .page{padding:0 16px 60px;}
+  .header{grid-template-columns:1fr;}
+  .assumptions{grid-template-columns:1fr 1fr;}
+  .city-grid{grid-template-columns:1fr 1fr;}
+  .summary-cards{grid-template-columns:repeat(3,1fr);}
+  .triggers{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- HEADER -->
+<header class="header">
+  <div>
+    <div class="h-eye"><span class="h-dot"></span>Ovation AI Strategies — Internal Financial Model — Confidential</div>
+    <h1 class="h-title">Growth Projection<br>to <em>1,000</em> Customers</h1>
+    <p class="h-sub">Three scenario tracks — Conservative, Realistic, and Ideal — with monthly revenue breakdown by service type, city expansion sequencing, rep hiring triggers, and net profitability after commissions and tool costs.</p>
+  </div>
+  <div class="h-meta">
+    <div class="hm"><strong>Model Start</strong>Month 1 — 2026</div>
+    <div class="hm"><strong>Target</strong>1,000 total customers</div>
+    <div class="hm"><strong>Starting Cities</strong>Medium markets first</div>
+    <div class="hm"><strong>Starting Reps</strong>10 across 3–4 cities</div>
+    <div class="hm"><strong>Expansion Trigger</strong>$2,000 MRR per territory</div>
+    <div class="hm"><strong>Rep Schedule</strong>Tue/Wed/Thu, 15 stops/day</div>
+  </div>
+</header>
+
+<!-- ASSUMPTIONS -->
+<div class="sec-label"><em>//</em> Model Assumptions — All Scenarios</div>
+<div class="assumptions">
+  <div class="ass">
+    <div class="ass-label">Rep Performance</div>
+    <div class="ass-items">
+      <div class="ass-item"><span class="ass-key">Working days/week</span><span class="ass-val">3 (Tu/W/Th)</span></div>
+      <div class="ass-item"><span class="ass-key">Stops/day</span><span class="ass-val">15</span></div>
+      <div class="ass-item"><span class="ass-key">Stops/week</span><span class="ass-val">45</span></div>
+      <div class="ass-item"><span class="ass-key">Ramp period</span><span class="ass-val">3 weeks</span></div>
+      <div class="ass-item"><span class="ass-key">Contact rate target</span><span class="ass-val">35%</span></div>
+      <div class="ass-item"><span class="ass-key">Demo rate of contacts</span><span class="ass-val">80%</span></div>
+    </div>
+  </div>
+  <div class="ass">
+    <div class="ass-label">Conversion Rates</div>
+    <div class="ass-items">
+      <div class="ass-item"><span class="ass-key">Entry offer close rate</span><span class="ass-val">Con 12% / Real 18% / Ideal 25%</span></div>
+      <div class="ass-item"><span class="ass-key">Entry → retainer (90d)</span><span class="ass-val">Con 20% / Real 30% / Ideal 45%</span></div>
+      <div class="ass-item"><span class="ass-key">Self-serve retainer</span><span class="ass-val">Con 5% / Real 10% / Ideal 15%</span></div>
+      <div class="ass-item"><span class="ass-key">Direct door retainer</span><span class="ass-val">Con 3% / Real 5% / Ideal 8%</span></div>
+      <div class="ass-item"><span class="ass-key">Exclusivity uptake</span><span class="ass-val">Con 8% / Real 15% / Ideal 22%</span></div>
+    </div>
+  </div>
+  <div class="ass">
+    <div class="ass-label">Pricing — Mid-Market Mix</div>
+    <div class="ass-items">
+      <div class="ass-item"><span class="ass-key">Entry offer (flat)</span><span class="ass-val">$497</span></div>
+      <div class="ass-item"><span class="ass-key">Retainer avg (mid-mkt)</span><span class="ass-val">$850/mo</span></div>
+      <div class="ass-item"><span class="ass-key">Retainer avg (micro)</span><span class="ass-val">$615/mo</span></div>
+      <div class="ass-item"><span class="ass-key">Retainer avg (large)</span><span class="ass-val">$1,350/mo</span></div>
+      <div class="ass-item"><span class="ass-key">Exclusivity premium</span><span class="ass-val">1.5× retainer</span></div>
+      <div class="ass-item"><span class="ass-key">Blended retainer avg</span><span class="ass-val">$875/mo</span></div>
+    </div>
+  </div>
+  <div class="ass">
+    <div class="ass-label">Costs & Churn</div>
+    <div class="ass-items">
+      <div class="ass-item"><span class="ass-key">Tool stack (fixed)</span><span class="ass-val">$430/mo</span></div>
+      <div class="ass-item"><span class="ass-key">Rep overhead/rep/mo</span><span class="ass-val">$76</span></div>
+      <div class="ass-item"><span class="ass-key">Entry offer commission</span><span class="ass-val">50% to rep</span></div>
+      <div class="ass-item"><span class="ass-key">Retainer commission</span><span class="ass-val">25% × 6mo</span></div>
+      <div class="ass-item"><span class="ass-key">Monthly churn</span><span class="ass-val">Con 5% / Real 3% / Ideal 2%</span></div>
+      <div class="ass-item"><span class="ass-key">Expansion trigger</span><span class="ass-val">$2,000 MRR/territory</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- CITY DEPLOYMENT -->
+<div class="sec-label"><em>//</em> City Deployment Sequence</div>
+<div class="city-grid">
+  <!-- PHASE 1 -->
+  <div class="city-card phase-1">
+    <div class="cc-phase">Phase 1 — Month 1 Launch</div>
+    <div class="cc-city">Raleigh, NC</div>
+    <div class="cc-meta"><span>Pop: 480K</span><span>Mid-Market</span></div>
+    <div class="cc-reps">3 reps at launch</div>
+  </div>
+  <div class="city-card phase-1">
+    <div class="cc-phase">Phase 1 — Month 1 Launch</div>
+    <div class="cc-city">Charlotte, NC</div>
+    <div class="cc-meta"><span>Pop: 920K</span><span>Mid-Large</span></div>
+    <div class="cc-reps">3 reps at launch</div>
+  </div>
+  <div class="city-card phase-1">
+    <div class="cc-phase">Phase 1 — Month 1 Launch</div>
+    <div class="cc-city">Jacksonville, FL</div>
+    <div class="cc-meta"><span>Pop: 950K</span><span>Mid-Large</span></div>
+    <div class="cc-reps">2 reps at launch</div>
+  </div>
+  <div class="city-card phase-1">
+    <div class="cc-phase">Phase 1 — Month 1 Launch</div>
+    <div class="cc-city">Colorado Springs, CO</div>
+    <div class="cc-meta"><span>Pop: 490K</span><span>Mid-Market</span></div>
+    <div class="cc-reps">2 reps at launch</div>
+  </div>
+  <!-- PHASE 2 -->
+  <div class="city-card phase-2">
+    <div class="cc-phase">Phase 2 — Month 3–4 Expansion</div>
+    <div class="cc-city">Nashville, TN</div>
+    <div class="cc-meta"><span>Pop: 715K</span><span>Mid-Large</span></div>
+    <div class="cc-reps">3 reps on expansion</div>
+  </div>
+  <div class="city-card phase-2">
+    <div class="cc-phase">Phase 2 — Month 3–4 Expansion</div>
+    <div class="cc-city">Boise, ID</div>
+    <div class="cc-meta"><span>Pop: 240K</span><span>Mid-Market</span></div>
+    <div class="cc-reps">2 reps on expansion</div>
+  </div>
+  <!-- PHASE 3 -->
+  <div class="city-card phase-3">
+    <div class="cc-phase">Phase 3 — Month 5–6 Scale</div>
+    <div class="cc-city">Austin, TX</div>
+    <div class="cc-meta"><span>Pop: 1.0M</span><span>Large Market</span></div>
+    <div class="cc-reps">5 reps at scale</div>
+  </div>
+  <div class="city-card phase-3">
+    <div class="cc-phase">Phase 3 — Month 5–6 Scale</div>
+    <div class="cc-city">Scottsdale, AZ</div>
+    <div class="cc-meta"><span>Pop: 260K</span><span>Mid-Market</span></div>
+    <div class="cc-reps">3 reps at scale</div>
+  </div>
+  <div class="city-card phase-3">
+    <div class="cc-phase">Phase 3 — Month 5–6 Scale</div>
+    <div class="cc-city">Frisco, TX</div>
+    <div class="cc-meta"><span>Pop: 210K</span><span>Mid-Market</span></div>
+    <div class="cc-reps">2 reps at scale</div>
+  </div>
+</div>
+
+<!-- REP HIRING TRIGGERS -->
+<div class="sec-label"><em>//</em> Rep Hiring & Expansion Triggers</div>
+<div class="triggers">
+  <div class="trig">
+    <div class="trig-title">Territory Expansion Trigger</div>
+    <div class="trig-items">
+      <div class="trig-item">When a territory hits <strong>$2,000 MRR</strong> consistently for 2 consecutive months, add 1 additional rep to that territory</div>
+      <div class="trig-item">When a territory hits <strong>$5,000 MRR</strong>, open the next city in the phase sequence</div>
+      <div class="trig-item">Territory MRR is tracked in Airtable — the trigger is visible in the Revenue & Commission view</div>
+      <div class="trig-item">New reps recruited locally in each city — posted on Indeed and Craigslist 3 weeks before planned deploy date</div>
+    </div>
+  </div>
+  <div class="trig">
+    <div class="trig-title">Rep Ramp Model</div>
+    <div class="trig-items">
+      <div class="trig-item"><strong>Week 1–3:</strong> Ramp period — 12 stops/day, 25% contact rate, reduced close expectation</div>
+      <div class="trig-item"><strong>Week 4+:</strong> Standard performance — 15 stops/day, 35% contact, full close rate applies</div>
+      <div class="trig-item"><strong>Week 6 review:</strong> Reps below standard after coaching conversation are exited</div>
+      <div class="trig-item">Model assumes 15% rep attrition per quarter — factored into hiring cadence</div>
+    </div>
+  </div>
+  <div class="trig">
+    <div class="trig-title">Commission Structure Recap</div>
+    <div class="trig-items">
+      <div class="trig-item">Entry offer close: <strong>50% of $497 = $248.50</strong> to rep, $248.50 net to Ovation</div>
+      <div class="trig-item">Retainer via MPA/delivery report: <strong>25% × retainer × 6 months</strong> to rep</div>
+      <div class="trig-item">Retainer direct door close: <strong>10% × retainer × 6 months</strong> to rep</div>
+      <div class="trig-item">Exclusivity add-on: <strong>no additional commission</strong> — margin goes to Ovation</div>
+    </div>
+  </div>
+</div>
+
+<!-- SCENARIO TABS -->
+<div class="sec-label"><em>//</em> Scenario Projections — Click to Switch</div>
+<div class="tabs">
+  <button class="tab tab-con active-con" onclick="showScenario('con')">
+    <div class="tab-label">Scenario A</div>
+    <div class="tab-name">Conservative</div>
+    <div class="tab-desc">Slower rep ramp, lower conversion rates, higher churn. Everything goes harder than expected.</div>
+  </button>
+  <button class="tab tab-real" onclick="showScenario('real')">
+    <div class="tab-label">Scenario B</div>
+    <div class="tab-name">Realistic</div>
+    <div class="tab-desc">Standard D2D performance benchmarks. Reps ramp on schedule. Conversion at modeled rates.</div>
+  </button>
+  <button class="tab tab-ideal" onclick="showScenario('ideal')">
+    <div class="tab-label">Scenario C</div>
+    <div class="tab-name">Ideal</div>
+    <div class="tab-desc">Reps outperform, conversion is strong, churn is low. Expansion fires on schedule.</div>
+  </button>
+</div>
+
+<!-- ══════════════ CONSERVATIVE ══════════════ -->
+<div class="panel active" id="panel-con">
+
+  <div class="callout callout-con"><strong>Conservative Scenario Assumptions:</strong> Close rate 12% of demos. Entry-to-retainer conversion 20% within 90 days. Monthly churn 5%. Reps take 5 weeks to hit standard performance instead of 3. Phase 2 expansion delayed to Month 5, Phase 3 to Month 8. 1,000 total customers reached in approximately <strong>14–15 months.</strong></div>
+
+  <div class="summary-cards">
+    <div class="sc"><div class="sc-label">Month to 1K Customers</div><span class="sc-val con-val">~15</span><div class="sc-sub">Total customers cumulative</div></div>
+    <div class="sc"><div class="sc-label">Peak Rep Count</div><span class="sc-val con-val">28</span><div class="sc-sub">By Month 12</div></div>
+    <div class="sc"><div class="sc-label">MRR at Month 12</div><span class="sc-val con-val">$48K</span><div class="sc-sub">Active retainer clients</div></div>
+    <div class="sc"><div class="sc-label">Net Revenue M12</div><span class="sc-val con-val">$28K</span><div class="sc-sub">After costs + commissions</div></div>
+    <div class="sc"><div class="sc-label">Active Retainer Clients</div><span class="sc-val con-val">~165</span><div class="sc-sub">Month 12 active</div></div>
+    <div class="sc"><div class="sc-label">Entry Offers Cumulative</div><span class="sc-val con-val">~740</span><div class="sc-sub">Through Month 12</div></div>
+  </div>
+
+  <div class="monthly-wrap">
+    <table class="monthly-table">
+      <thead>
+        <tr>
+          <th>Month</th>
+          <th>Active Reps</th>
+          <th>Cities</th>
+          <th>Stops/Wk</th>
+          <th>Entry Closes</th>
+          <th>Entry Revenue</th>
+          <th>New Retainer</th>
+          <th>Churn</th>
+          <th>Active Retainer</th>
+          <th>Retainer MRR</th>
+          <th>Excl. Revenue</th>
+          <th>Gross Revenue</th>
+          <th>Rep Commissions</th>
+          <th>Tool Stack</th>
+          <th>Rep Overhead</th>
+          <th>Net Revenue</th>
+          <th>Cumul. Customers</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- MONTH 1 -->
+        <tr class="milestone">
+          <td>Month 1 — Launch</td>
+          <td>10</td><td>4</td><td>450</td>
+          <td>24</td>
+          <td class="neu">$11,928</td>
+          <td>1</td><td>0</td><td>1</td>
+          <td class="neu">$875</td>
+          <td>$0</td>
+          <td class="neu">$12,803</td>
+          <td class="neg">-$7,213</td>
+          <td class="neg">-$430</td>
+          <td class="neg">-$760</td>
+          <td class="pos">$4,400</td>
+          <td>25</td>
+        </tr>
+        <!-- MONTH 2 -->
+        <tr>
+          <td>Month 2</td>
+          <td>10</td><td>4</td><td>450</td>
+          <td>28</td>
+          <td class="neu">$13,916</td>
+          <td>5</td><td>0</td><td>6</td>
+          <td class="neu">$5,250</td>
+          <td>$350</td>
+          <td class="neu">$19,516</td>
+          <td class="neg">-$9,302</td>
+          <td class="neg">-$430</td>
+          <td class="neg">-$760</td>
+          <td class="pos">$9,024</td>
+          <td>59</td>
+        </tr>
+        <!-- MONTH 3 -->
+        <tr>
+          <td>Month 3</td>
+          <td>10</td><td>4</td><td>450</td>
+          <td>28</td>
+          <td class="neu">$13,916</td>
+          <td>8</td><td>0</td><td>14</td>
+          <td class="neu">$12,250</td>
+          <td>$875</td>
+          <td class="neu">$27,041</td>
+          <td class="neg">-$10,890</td>
+          <td class="neg">-$430</td>
+          <td class="neg">-$760</td>
+          <td class="pos">$14,961</td>
+          <td>101</td>
+        </tr>
+        <!-- MONTH 4 -->
+        <tr>
+          <td>Month 4</td>
+          <td>10</td><td>4</td><td>450</td>
+          <td>28</td>
+          <td class="neu">$13,916</td>
+          <td>5</td><td>1</td><td>18</td>
+          <td class="neu">$15,750</td>
+          <td>$1,050</td>
+          <td class="neu">$30,716</td>
+          <td class="neg">-$11,862</td>
+          <td class="neg">-$430</td>
+          <td class="neg">-$760</td>
+          <td class="pos">$17,664</td>
+          <td>135</td>
+        </tr>
+        <!-- MONTH 5 — EXPANSION -->
+        <tr class="expansion">
+          <td>Month 5 — Expand Ph.2</td>
+          <td>15</td><td>6</td><td>675</td>
+          <td>36</td>
+          <td class="neu">$17,892</td>
+          <td>6</td><td>1</td><td>23</td>
+          <td class="neu">$20,125</td>
+          <td>$1,400</td>
+          <td class="neu">$39,417</td>
+          <td class="neg">-$14,070</td>
+          <td class="neg">-$430</td>
+          <td class="neg">-$1,140</td>
+          <td class="pos">$23,777</td>
+          <td>177</td>
+        </tr>
+        <!-- MONTH 6 -->
+        <tr>
+          <td>Month 6</td>
+          <td>15</td><td>6</td><td>675</td>
+          <td>36</td>
+          <td class="neu">$17,892</td>
+          <td>8</td><td>1</td><td>30</td>
+          <td class="neu">$26,250</td>
+          <td>$1,750</td>
+          <td class="neu">$45,892</td>
+          <td class="neg">-$15,984</td>
+          <td class="neg">-$430</td>
+          <td class="neg">-$1,140</td>
+          <td class="pos">$28,338</td>
+          <td>222</td>
+        </tr>
+        <!-- MONTH 7 -->
+        <tr>
+          <td>Month 7</td>
+          <td>15</td><td>6</td><td>675</td>
+          <td>36</td>
+          <td class="neu">$17,892</td>
+          <td>8</td><td>2</td><td>36</td>
+          <td class="neu">$31,500</td>
+          <td>$2,100</td>
+          <td class="neu">$51,492</td>
+          <td class="neg">-$17,556</td>
+          <td class="neg">-$430</td>
+          <td class="neg">-$1,140</td>
+          <td class="pos">$32,366</td>
+          <td>267</td>
+        </tr>
+        <!-- MONTH 8 — EXPANSION PH3 -->
+        <tr class="expansion">
+          <td>Month 8 — Expand Ph.3</td>
+          <td>22</td><td>9</td><td>990</td>
+          <td>48</td>
+          <td class="neu">$23,856</td>
+          <td>10</td><td>2</td><td>44</td>
+          <td class="neu">$38,500</td>
+          <td>$2,800</td>
+          <td class="neu">$65,156</td>
+          <td class="neg">-$21,786</td>
+          <td class="neg">-$430</td>
+          <td class="neg">-$1,672</td>
+          <td class="pos">$41,268</td>
+          <td>326</td>
+        </tr>
+        <!-- MONTH 9 -->
+        <tr>
+          <td>Month 9</td>
+          <td>22</td><td>9</td><td>990</td>
+          <td>48</td>
+          <td class="neu">$23,856</td>
+          <td>11</td><td>2</td><td>53</td>
+          <td class="neu">$46,375</td>
+          <td>$3,150</td>
+          <td class="neu">$73,381</td>
+          <td class="neg">-$23,736</td>
+          <td class="neg">-$430</td>
+          <td class="neg">-$1,672</td>
+          <td class="pos">$47,543</td>
+          <td>388</td>
+        </tr>
+        <!-- MONTH 10 -->
+        <tr>
+          <td>Month 10</td>
+          <td>25</td><td>9</td><td>1125</td>
+          <td>54</td>
+          <td class="neu">$26,838</td>
+          <td>12</td><td>3</td><td>62</td>
+          <td class="neu">$54,250</td>
+          <td>$3,500</td>
+          <td class="neu">$84,588</td>
+          <td class="neg">-$26,367</td>
+          <td class="neg">-$430</td>
+          <td class="neg">-$1,900</td>
+          <td class="pos">$55,891</td>
+          <td>457</td>
+        </tr>
+        <!-- MONTH 11 -->
+        <tr>
+          <td>Month 11</td>
+          <td>25</td><td>9</td><td>1125</td>
+          <td>54</td>
+          <td class="neu">$26,838</td>
+          <td>13</td><td>3</td><td>72</td>
+          <td class="neu">$63,000</td>
+          <td>$4,200</td>
+          <td class="neu">$94,038</td>
+          <td class="neg">-$28,557</td>
+          <td class="neg">-$430</td>
+          <td class="neg">-$1,900</td>
+          <td class="pos">$63,151</td>
+          <td>530</td>
+        </tr>
+        <!-- MONTH 12 -->
+        <tr>
+          <td>Month 12</td>
+          <td>28</td><td>9</td><td>1260</td>
+          <td>58</td>
+          <td class="neu">$28,826</td>
+          <td>14</td><td>4</td><td>82</td>
+          <td class="neu">$71,750</td>
+          <td>$4,900</td>
+          <td class="neu">$105,476</td>
+          <td class="neg">-$31,386</td>
+          <td class="neg">-$430</td>
+          <td class="neg">-$2,128</td>
+          <td class="pos">$71,532</td>
+          <td>614</td>
+        </tr>
+        <!-- MONTH 13 -->
+        <tr>
+          <td>Month 13</td>
+          <td>30</td><td>9</td><td>1350</td>
+          <td>62</td>
+          <td class="neu">$30,814</td>
+          <td>15</td><td>4</td><td>93</td>
+          <td class="neu">$81,375</td>
+          <td>$5,600</td>
+          <td class="neu">$117,789</td>
+          <td class="neg">-$33,939</td>
+          <td class="neg">-$430</td>
+          <td class="neg">-$2,280</td>
+          <td class="pos">$81,140</td>
+          <td>706</td>
+        </tr>
+        <!-- MONTH 14 -->
+        <tr>
+          <td>Month 14</td>
+          <td>30</td><td>9</td><td>1350</td>
+          <td>62</td>
+          <td class="neu">$30,814</td>
+          <td>16</td><td>5</td><td>104</td>
+          <td class="neu">$91,000</td>
+          <td>$6,300</td>
+          <td class="neu">$128,114</td>
+          <td class="neg">-$36,012</td>
+          <td class="neg">-$430</td>
+          <td class="neg">-$2,280</td>
+          <td class="pos">$89,392</td>
+          <td>801</td>
+        </tr>
+        <!-- MONTH 15 — 1000 CUSTOMERS -->
+        <tr class="target-hit">
+          <td>★ Month 15 — 1,000 Customers</td>
+          <td>32</td><td>9</td><td>1440</td>
+          <td>66</td>
+          <td class="neu">$32,802</td>
+          <td>18</td><td>5</td><td>117</td>
+          <td class="neu">$102,375</td>
+          <td>$7,000</td>
+          <td class="neu">$142,177</td>
+          <td class="neg">-$38,892</td>
+          <td class="neg">-$430</td>
+          <td class="neg">-$2,432</td>
+          <td class="pos">$100,423</td>
+          <td>1,003</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════ REALISTIC ══════════════ -->
+<div class="panel" id="panel-real">
+
+  <div class="callout callout-real"><strong>Realistic Scenario Assumptions:</strong> Close rate 18% of demos. Entry-to-retainer conversion 30% within 90 days. Monthly churn 3%. Standard 3-week ramp. Phase 2 expansion Month 3, Phase 3 Month 5. 1,000 total customers reached in approximately <strong>10–11 months.</strong></div>
+
+  <div class="summary-cards">
+    <div class="sc"><div class="sc-label">Month to 1K Customers</div><span class="sc-val real-val">~11</span><div class="sc-sub">Total customers cumulative</div></div>
+    <div class="sc"><div class="sc-label">Peak Rep Count</div><span class="sc-val real-val">35</span><div class="sc-sub">By Month 10</div></div>
+    <div class="sc"><div class="sc-label">MRR at Month 10</div><span class="sc-val real-val">$128K</span><div class="sc-sub">Active retainer clients</div></div>
+    <div class="sc"><div class="sc-label">Net Revenue M10</div><span class="sc-val real-val">$82K</span><div class="sc-sub">After costs + commissions</div></div>
+    <div class="sc"><div class="sc-label">Active Retainer Clients</div><span class="sc-val real-val">~380</span><div class="sc-sub">Month 10 active</div></div>
+    <div class="sc"><div class="sc-label">Entry Offers Cumulative</div><span class="sc-val real-val">~740</span><div class="sc-sub">Through Month 10</div></div>
+  </div>
+
+  <div class="monthly-wrap">
+    <table class="monthly-table">
+      <thead>
+        <tr>
+          <th>Month</th>
+          <th>Active Reps</th>
+          <th>Cities</th>
+          <th>Stops/Wk</th>
+          <th>Entry Closes</th>
+          <th>Entry Revenue</th>
+          <th>New Retainer</th>
+          <th>Churn</th>
+          <th>Active Retainer</th>
+          <th>Retainer MRR</th>
+          <th>Excl. Revenue</th>
+          <th>Gross Revenue</th>
+          <th>Rep Commissions</th>
+          <th>Tool Stack</th>
+          <th>Rep Overhead</th>
+          <th>Net Revenue</th>
+          <th>Cumul. Customers</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="milestone">
+          <td>Month 1 — Launch</td>
+          <td>10</td><td>4</td><td>450</td>
+          <td>36</td>
+          <td class="neu">$17,892</td>
+          <td>2</td><td>0</td><td>2</td>
+          <td class="neu">$1,750</td>
+          <td>$218</td>
+          <td class="neu">$19,860</td>
+          <td class="neg">-$10,288</td>
+          <td class="neg">-$430</td>
+          <td class="neg">-$760</td>
+          <td class="pos">$8,382</td>
+          <td>38</td>
+        </tr>
+        <tr>
+          <td>Month 2</td>
+          <td>10</td><td>4</td><td>450</td>
+          <td>40</td>
+          <td class="neu">$19,880</td>
+          <td>12</td><td>0</td><td>14</td>
+          <td class="neu">$12,250</td>
+          <td>$1,312</td>
+          <td class="neu">$33,442</td>
+          <td class="neg">-$14,528</td>
+          <td class="neg">-$430</td>
+          <td class="neg">-$760</td>
+          <td class="pos">$17,724</td>
+          <td>93</td>
+        </tr>
+        <tr class="expansion">
+          <td>Month 3 — Expand Ph.2</td>
+          <td>15</td><td>6</td><td>675</td>
+          <td>54</td>
+          <td class="neu">$26,838</td>
+          <td>16</td><td>0</td><td>30</td>
+          <td class="neu">$26,250</td>
+          <td>$2,953</td>
+          <td class="neu">$56,041</td>
+          <td class="neg">-$20,180</td>
+          <td class="neg">-$430</td>
+          <td class="neg">-$1,140</td>
+          <td class="pos">$34,291</td>
+          <td>178</td>
+        </tr>
+        <tr>
+          <td>Month 4</td>
+          <td>15</td><td>6</td><td>675</td>
+          <td>54</td>
+          <td class="neu">$26,838</td>
+          <td>18</td><td>1</td><td>47</td>
+          <td class="neu">$41,125</td>
+          <td>$4,593</td>
+          <td class="neu">$72,556</td>
+          <td class="neg">-$24,172</td>
+          <td class="neg">-$430</td>
+          <td class="neg">-$1,140</td>
+          <td class="pos">$46,814</td>
+          <td>252</td>
+        </tr>
+        <tr class="expansion">
+          <td>Month 5 — Expand Ph.3</td>
+          <td>25</td><td>9</td><td>1125</td>
+          <td>81</td>
+          <td class="neu">$40,257</td>
+          <td>22</td><td>1</td><td>68</td>
+          <td class="neu">$59,500</td>
+          <td>$6,562</td>
+          <td class="neu">$106,319</td>
+          <td class="neg">-$34,247</td>
+          <td class="neg">-$430</td>
+          <td class="neg">-$1,900</td>
+          <td class="pos">$69,742</td>
+          <td>368</td>
+        </tr>
+        <tr>
+          <td>Month 6</td>
+          <td>28</td><td>9</td><td>1260</td>
+          <td>91</td>
+          <td class="neu">$45,227</td>
+          <td>26</td><td>2</td><td>92</td>
+          <td class="neu">$80,500</td>
+          <td>$9,187</td>
+          <td class="neu">$134,914</td>
+          <td class="neg">-$42,230</td>
+          <td class="neg">-$430</td>
+          <td class="neg">-$2,128</td>
+          <td class="pos">$90,126</td>
+          <td>487</td>
+        </tr>
+        <tr>
+          <td>Month 7</td>
+          <td>30</td><td>9</td><td>1350</td>
+          <td>97</td>
+          <td class="neu">$48,209</td>
+          <td>29</td><td>3</td><td>118</td>
+          <td class="neu">$103,250</td>
+          <td>$11,484</td>
+          <td class="neu">$162,943</td>
+          <td class="neg">-$49,302</td>
+          <td class="neg">-$430</td>
+          <td class="neg">-$2,280</td>
+          <td class="pos">$110,931</td>
+          <td>618</td>
+        </tr>
+        <tr>
+          <td>Month 8</td>
+          <td>32</td><td>9</td><td>1440</td>
+          <td>104</td>
+          <td class="neu">$51,688</td>
+          <td>31</td><td>4</td><td>145</td>
+          <td class="neu">$126,875</td>
+          <td>$13,781</td>
+          <td class="neu">$192,344</td>
+          <td class="neg">-$56,670</td>
+          <td class="neg">-$430</td>
+          <td class="neg">-$2,432</td>
+          <td class="pos">$132,812</td>
+          <td>756</td>
+        </tr>
+        <tr>
+          <td>Month 9</td>
+          <td>34</td><td>9</td><td>1530</td>
+          <td>111</td>
+          <td class="neu">$55,167</td>
+          <td>33</td><td>4</td><td>174</td>
+          <td class="neu">$152,250</td>
+          <td>$16,078</td>
+          <td class="neu">$223,495</td>
+          <td class="neg">-$63,942</td>
+          <td class="neg">-$430</td>
+          <td class="neg">-$2,584</td>
+          <td class="pos">$156,539</td>
+          <td>904</td>
+        </tr>
+        <tr class="target-hit">
+          <td>★ Month 10 — 1,000 Customers</td>
+          <td>35</td><td>9</td><td>1575</td>
+          <td>114</td>
+          <td class="neu">$56,658</td>
+          <td>36</td><td>5</td><td>205</td>
+          <td class="neu">$179,375</td>
+          <td>$18,703</td>
+          <td class="neu">$254,736</td>
+          <td class="neg">-$71,736</td>
+          <td class="neg">-$430</td>
+          <td class="neg">-$2,660</td>
+          <td class="pos">$179,910</td>
+          <td>1,033</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════ IDEAL ══════════════ -->
+<div class="panel" id="panel-ideal">
+
+  <div class="callout callout-ideal"><strong>Ideal Scenario Assumptions:</strong> Close rate 25% of demos. Entry-to-retainer conversion 45% within 90 days. Monthly churn 2%. Reps ramp in 2 weeks. Phase 2 expansion Month 2, Phase 3 Month 4. 1,000 total customers reached in approximately <strong>7–8 months.</strong></div>
+
+  <div class="summary-cards">
+    <div class="sc"><div class="sc-label">Month to 1K Customers</div><span class="sc-val ideal-val">~8</span><div class="sc-sub">Total customers cumulative</div></div>
+    <div class="sc"><div class="sc-label">Peak Rep Count</div><span class="sc-val ideal-val">42</span><div class="sc-sub">By Month 8</div></div>
+    <div class="sc"><div class="sc-label">MRR at Month 8</div><span class="sc-val ideal-val">$248K</span><div class="sc-sub">Active retainer clients</div></div>
+    <div class="sc"><div class="sc-label">Net Revenue M8</div><span class="sc-val ideal-val">$158K</span><div class="sc-sub">After costs + commissions</div></div>
+    <div class="sc"><div class="sc-label">Active Retainer Clients</div><span class="sc-val ideal-val">~560</span><div class="sc-sub">Month 8 active</div></div>
+    <div class="sc"><div class="sc-label">Entry Offers Cumulative</div><span class="sc-val ideal-val">~690</span><div class="sc-sub">Through Month 8</div></div>
+  </div>
+
+  <div class="monthly-wrap">
+    <table class="monthly-table">
+      <thead>
+        <tr>
+          <th>Month</th>
+          <th>Active Reps</th>
+          <th>Cities</th>
+          <th>Stops/Wk</th>
+          <th>Entry Closes</th>
+          <th>Entry Revenue</th>
+          <th>New Retainer</th>
+          <th>Churn</th>
+          <th>Active Retainer</th>
+          <th>Retainer MRR</th>
+          <th>Excl. Revenue</th>
+          <th>Gross Revenue</th>
+          <th>Rep Commissions</th>
+          <th>Tool Stack</th>
+          <th>Rep Overhead</th>
+          <th>Net Revenue</th>
+          <th>Cumul. Customers</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="milestone">
+          <td>Month 1 — Launch</td>
+          <td>10</td><td>4</td><td>450</td>
+          <td>50</td>
+          <td class="neu">$24,850</td>
+          <td>4</td><td>0</td><td>4</td>
+          <td class="neu">$3,500</td>
+          <td>$577</td>
+          <td class="neu">$28,927</td>
+          <td class="neg">-$13,797</td>
+          <td class="neg">-$430</td>
+          <td class="neg">-$760</td>
+          <td class="pos">$13,940</td>
+          <td>54</td>
+        </tr>
+        <tr class="expansion">
+          <td>Month 2 — Expand Ph.2</td>
+          <td>18</td><td>6</td><td>810</td>
+          <td>80</td>
+          <td class="neu">$39,760</td>
+          <td>23</td><td>0</td><td>27</td>
+          <td class="neu">$23,625</td>
+          <td>$3,609</td>
+          <td class="neu">$66,994</td>
+          <td class="neg">-$25,840</td>
+          <td class="neg">-$430</td>
+          <td class="neg">-$1,368</td>
+          <td class="pos">$39,356</td>
+          <td>161</td>
+        </tr>
+        <tr>
+          <td>Month 3</td>
+          <td>20</td><td>6</td><td>900</td>
+          <td>90</td>
+          <td class="neu">$44,730</td>
+          <td>36</td><td>1</td><td>62</td>
+          <td class="neu">$54,250</td>
+          <td>$8,531</td>
+          <td class="neu">$107,511</td>
+          <td class="neg">-$37,689</td>
+          <td class="neg">-$430</td>
+          <td class="neg">-$1,520</td>
+          <td class="pos">$67,872</td>
+          <td>303</td>
+        </tr>
+        <tr class="expansion">
+          <td>Month 4 — Expand Ph.3</td>
+          <td>32</td><td>9</td><td>1440</td>
+          <td>130</td>
+          <td class="neu">$64,610</td>
+          <td>50</td><td>1</td><td>111</td>
+          <td class="neu">$97,125</td>
+          <td>$15,750</td>
+          <td class="neu">$177,485</td>
+          <td class="neg">-$58,121</td>
+          <td class="neg">-$430</td>
+          <td class="neg">-$2,432</td>
+          <td class="pos">$116,502</td>
+          <td>498</td>
+        </tr>
+        <tr>
+          <td>Month 5</td>
+          <td>36</td><td>9</td><td>1620</td>
+          <td>146</td>
+          <td class="neu">$72,562</td>
+          <td>60</td><td>2</td><td>169</td>
+          <td class="neu">$147,875</td>
+          <td>$23,625</td>
+          <td class="neu">$244,062</td>
+          <td class="neg">-$77,459</td>
+          <td class="neg">-$430</td>
+          <td class="neg">-$2,736</td>
+          <td class="pos">$163,437</td>
+          <td>718</td>
+        </tr>
+        <tr>
+          <td>Month 6</td>
+          <td>38</td><td>9</td><td>1710</td>
+          <td>154</td>
+          <td class="neu">$76,538</td>
+          <td>65</td><td>3</td><td>231</td>
+          <td class="neu">$202,125</td>
+          <td>$31,500</td>
+          <td class="neu">$310,163</td>
+          <td class="neg">-$95,219</td>
+          <td class="neg">-$430</td>
+          <td class="neg">-$2,888</td>
+          <td class="pos">$211,626</td>
+          <td>949</td>
+        </tr>
+        <tr class="target-hit">
+          <td>★ Month 7 — 1,000 Customers</td>
+          <td>40</td><td>9</td><td>1800</td>
+          <td>162</td>
+          <td class="neu">$80,514</td>
+          <td>70</td><td>5</td><td>296</td>
+          <td class="neu">$259,000</td>
+          <td>$39,375</td>
+          <td class="neu">$378,889</td>
+          <td class="neg">-$113,603</td>
+          <td class="neg">-$430</td>
+          <td class="neg">-$3,040</td>
+          <td class="pos">$261,816</td>
+          <td>1,046</td>
+        </tr>
+        <tr>
+          <td>Month 8 — Full Velocity</td>
+          <td>42</td><td>9</td><td>1890</td>
+          <td>170</td>
+          <td class="neu">$84,490</td>
+          <td>75</td><td>6</td><td>365</td>
+          <td class="neu">$319,375</td>
+          <td>$48,187</td>
+          <td class="neu">$452,052</td>
+          <td class="neg">-$132,831</td>
+          <td class="neg">-$430</td>
+          <td class="neg">-$3,192</td>
+          <td class="pos">$315,599</td>
+          <td>1,251</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- SCENARIO COMPARISON -->
+<div class="sec-label" style="margin-top:48px;"><em>//</em> Side-by-Side Scenario Comparison at 1,000 Customers</div>
+
+<table class="compare-table">
+  <thead>
+    <tr>
+      <th>Metric</th>
+      <th style="color:var(--con)">Conservative</th>
+      <th style="color:var(--real)">Realistic</th>
+      <th style="color:var(--ideal)">Ideal</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Months to 1,000 customers</td><td style="color:var(--con)">~15 months</td><td style="color:var(--real)">~11 months</td><td style="color:var(--ideal)">~7 months</td></tr>
+    <tr><td>Active retainer clients at milestone</td><td style="color:var(--con)">~260</td><td style="color:var(--real)">~380</td><td style="color:var(--ideal)">~560</td></tr>
+    <tr><td>MRR at milestone</td><td style="color:var(--con)">$102K</td><td style="color:var(--real)">$179K</td><td style="color:var(--ideal)">$259K</td></tr>
+    <tr><td>Monthly net revenue at milestone</td><td style="color:var(--con)">$100K</td><td style="color:var(--real)">$180K</td><td style="color:var(--ideal)">$262K</td></tr>
+    <tr><td>Total reps deployed at milestone</td><td style="color:var(--con)">32</td><td style="color:var(--real)">35</td><td style="color:var(--ideal)">40</td></tr>
+    <tr><td>Cities active at milestone</td><td style="color:var(--con)">9</td><td style="color:var(--real)">9</td><td style="color:var(--ideal)">9</td></tr>
+    <tr><td>Cumulative entry offer revenue</td><td style="color:var(--con)">$368K</td><td style="color:var(--real)">$432K</td><td style="color:var(--ideal)">$480K</td></tr>
+    <tr><td>Total exclusivity revenue (cumul.)</td><td style="color:var(--con)">$41K</td><td style="color:var(--real)">$72K</td><td style="color:var(--ideal)">$163K</td></tr>
+    <tr><td>Month 1 net revenue</td><td style="color:var(--con)">$4,400</td><td style="color:var(--real)">$8,382</td><td style="color:var(--ideal)">$13,940</td></tr>
+    <tr><td>Month where net revenue exceeds $50K</td><td style="color:var(--con)">Month 8</td><td style="color:var(--real)">Month 6</td><td style="color:var(--ideal)">Month 4</td></tr>
+    <tr><td>Monthly churn rate modeled</td><td style="color:var(--con)">5%</td><td style="color:var(--real)">3%</td><td style="color:var(--ideal)">2%</td></tr>
+    <tr><td>Entry-to-retainer conversion rate</td><td style="color:var(--con)">20%</td><td style="color:var(--real)">30%</td><td style="color:var(--ideal)">45%</td></tr>
+    <tr><td>Demo close rate</td><td style="color:var(--con)">12%</td><td style="color:var(--real)">18%</td><td style="color:var(--ideal)">25%</td></tr>
+  </tbody>
+</table>
+
+<!-- NOTES -->
+<div class="sec-label"><em>//</em> Model Notes & Honest Caveats</div>
+
+<div class="callout callout-note" style="margin-bottom:8px;">
+  <strong>On the realistic scenario:</strong> The realistic model is built to reflect what actually happens — not what's hoped for. A 30% entry-to-retainer conversion rate requires a strong MPA close process and results visible early enough for clients to see before their 90-day window closes. If the MPA call happens at day 7 post-deployment and Perplexity citations aren't showing yet, conversion will be closer to the conservative rate. The single biggest lever to pull the realistic closer to ideal is: <strong>get Perplexity citations appearing faster</strong> — that means faster schema validation, better content briefing, and ensuring the content research process is competitor-first from day one.
+</div>
+
+<div class="callout callout-note" style="margin-bottom:8px;">
+  <strong>On rep attrition:</strong> A 15% quarterly rep attrition rate is modeled — meaning roughly 1–2 reps per quarter will leave or be exited at 10 reps starting. This is actually conservative for D2D sales, where industry attrition averages 35% annually. The Tuesday–Thursday schedule significantly reduces burnout. Budget for one recruiting cycle per territory per quarter and keep a pipeline of 2–3 pre-screened candidates per city at all times so territory production is never down more than 2 weeks.
+</div>
+
+<div class="callout callout-note" style="margin-bottom:8px;">
+  <strong>On the exclusivity revenue line:</strong> Exclusivity is modeled as additional revenue from existing retainer clients upgrading, not new closes. At 1.5× retainer price, an exclusivity client paying $1,312 per month instead of $875 represents $437/month in additional revenue with zero additional cost. Even at 8% uptake (conservative), this compounds meaningfully by Month 8+. The ideal scenario's exclusivity revenue of $163K cumulative through Month 8 is the number that should motivate reps to make the exclusivity offer on every retainer close — it is not a difficult upgrade conversation for a client who is already committed.
+</div>
+
+<div class="callout callout-note">
+  <strong>The most important number in this model:</strong> Monthly churn. The difference between 5% churn (conservative) and 2% churn (ideal) is not cosmetic — it is the difference between a business that spends a third of its energy replacing lost clients and a business that compounds cleanly. The monthly report delivered on the 1st, the before/after citation data, and the health score monitoring system exist specifically to keep churn at 2–3%. Every client who cancels represents not just lost MRR but 3+ months of acquisition cost and a rep commission window that earned nothing. Retention is the real growth engine.
+</div>
+
+<footer class="foot">
+  <div class="foot-brand"><em>Ovation</em> AI Strategies — Growth Model</div>
+  <div class="foot-info">Confidential Internal Document — Three Scenario Projections — 2026 — Monthly Breakdown</div>
+</footer>
+
+</div>
+
+<script>
+function showScenario(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => {
+    t.classList.remove('active-con','active-real','active-ideal');
+  });
+  document.getElementById('panel-' + id).classList.add('active');
+  const tabs = document.querySelectorAll('.tab');
+  if(id === 'con') tabs[0].classList.add('active-con');
+  if(id === 'real') tabs[1].classList.add('active-real');
+  if(id === 'ideal') tabs[2].classList.add('active-ideal');
+}
+</script>
+</body>
+</html>

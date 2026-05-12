@@ -1,0 +1,58 @@
+vertical: plumbing
+display_name: Plumbing
+schema_org_type: Plumber
+nap_required: true
+
+common_services:
+  - water heater installation
+  - drain cleaning
+  - sewer line repair
+  - emergency plumbing
+  - leak detection
+  - pipe replacement
+  - fixture installation
+  - sump pump service
+
+query_templates:
+  direct:
+    - "best plumber in {city}"
+    - "{city} plumber recommendations"
+    - "emergency plumber {city} {neighborhood}"
+    - "24 hour plumber near {city}"
+    - "licensed plumber {city}"
+    - "highest rated plumber {city}"
+    - "plumber near me {city}"
+  problem:
+    - "my water heater is leaking who do I call in {city}"
+    - "burst pipe {city} weekend"
+    - "sewer backup {city} emergency"
+    - "low water pressure {city} plumber"
+    - "clogged main drain {city}"
+    - "no hot water {city} plumber"
+    - "frozen pipes {city} emergency"
+  comparative:
+    - "compare plumbers in {city}"
+    - "best rated plumber {city} {year}"
+    - "{city} plumber prices comparison"
+    - "cheapest plumber {city} good reviews"
+  longtail:
+    - "tankless water heater installation {city}"
+    - "trenchless sewer repair {city}"
+    - "gas line plumber {city} permit"
+    - "polybutylene pipe replacement {city}"
+    - "sewer scope inspection {city}"
+    - "main water line replacement {city}"
+  branded:
+    - "is {business_name} {city} legit"
+    - "{business_name} reviews"
+    - "{business_name} {city} phone number"
+    - "{business_name} hours"
+    - "{business_name} services"
+
+hallucination_check_facts:
+  - phone_number
+  - business_hours
+  - services_offered
+  - service_area
+  - years_in_business
+  - address

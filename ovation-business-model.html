@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ovation AI — Complete Business Model</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Barlow+Condensed:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --paper: #f4efe3;
+  --paper2: #ece6d8;
+  --paper3: #e2dcc8;
+  --ink: #14100a;
+  --ink2: #241e14;
+  --muted: #6a5e48;
+  --rule: #c4b99e;
+  --rule2: #a89880;
+  --red: #c01818;
+  --red-bg: #faf0f0;
+  --navy: #0c1c38;
+  --navy-bg: #eef0f6;
+  --green: #145820;
+  --green-bg: #eef5f0;
+  --gold: #7a5800;
+  --gold-bg: #faf4e0;
+  --teal: #0a5050;
+  --teal-bg: #eaf4f4;
+  --violet: #3a1a6a;
+  --violet-bg: #f4eefa;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Barlow', sans-serif;
+  font-size: 18px;
+  line-height: 1.72;
+}
+
+.page {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 44px 120px;
+}
+
+/* ══ MASTHEAD ══ */
+.mast {
+  padding: 60px 0 36px;
+  text-align: center;
+  border-bottom: 4px double var(--ink);
+  margin-bottom: 0;
+}
+
+.mast-over {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.mast h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(5rem, 13vw, 11rem);
+  line-height: .88;
+  letter-spacing: .03em;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+
+.mast h1 em {
+  color: var(--red);
+  font-style: normal;
+}
+
+.mast-rule {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 22px auto;
+  max-width: 600px;
+}
+
+.mast-rule::before, .mast-rule::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--ink);
+}
+
+.mast-kicker {
+  font-family: 'Libre Baskerville', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+/* STATS STRIP */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 52px;
+}
+
+.stat {
+  padding: 16px 10px;
+  text-align: center;
+  border-right: 1px solid var(--rule);
+}
+
+.stat:last-child { border-right: none; }
+
+.stat-val {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.2rem;
+  color: var(--red);
+  line-height: 1;
+  display: block;
+}
+
+.stat-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+  margin-top: 4px;
+}
+
+/* ══ CHAPTER SYSTEM ══ */
+.chapter { margin-bottom: 68px; }
+
+.chapter-head {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 20px;
+  align-items: baseline;
+  border-top: 3px solid var(--ink);
+  padding-top: 20px;
+  margin-bottom: 32px;
+}
+
+.ch-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 5rem;
+  color: var(--paper3);
+  line-height: 1;
+  letter-spacing: .02em;
+}
+
+.ch-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(1.8rem, 3.8vw, 3.2rem);
+  color: var(--ink);
+  line-height: .95;
+  letter-spacing: .03em;
+}
+
+.ch-title em { color: var(--red); font-style: normal; }
+
+/* BODY TEXT */
+.body {
+  font-size: 18px;
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 840px;
+  margin-bottom: 26px;
+}
+
+.body strong { color: var(--ink2); font-weight: 600; }
+.body em { color: var(--red); font-style: italic; }
+
+/* PULL QUOTE */
+.pull {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.35rem;
+  font-style: italic;
+  color: var(--ink);
+  border-left: 5px solid var(--red);
+  padding: 12px 0 12px 26px;
+  margin: 36px 0;
+  line-height: 1.52;
+}
+
+.pull strong { font-style: normal; color: var(--red); }
+
+/* ══ COLUMNS ══ */
+.cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 28px 0; }
+.cols-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; margin: 28px 0; }
+
+/* ══ MARKET GRID ══ */
+.markets {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  margin: 28px 0;
+}
+
+.mc {
+  background: var(--paper);
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mc-icon { font-size: 1.8rem; }
+
+.mc-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: .04em;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.mc-proof {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.mc-1 .mc-proof { color: var(--red); }
+.mc-2 .mc-proof { color: var(--navy); }
+.mc-3 .mc-proof { color: var(--green); }
+.mc-4 .mc-proof { color: var(--gold); }
+.mc-5 .mc-proof { color: var(--teal); }
+.mc-6 .mc-proof { color: var(--violet); }
+
+.mc-desc { font-size: 12px; color: var(--muted); line-height: 1.55; }
+
+.mc-entry {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-top: 1px solid var(--rule);
+  padding-top: 8px;
+  margin-top: 4px;
+}
+
+/* ══ VALUE LADDER ══ */
+.ladder {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--ink);
+  border: 2px solid var(--ink);
+  margin: 32px 0;
+}
+
+.lr { padding: 28px 22px; display: flex; flex-direction: column; gap: 10px; }
+.lr-1 { background: var(--gold-bg); }
+.lr-2 { background: var(--navy-bg); }
+.lr-3 { background: var(--green-bg); }
+
+.lr-step {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+
+.lr-1 .lr-step { color: var(--gold); }
+.lr-2 .lr-step { color: var(--navy); }
+.lr-3 .lr-step { color: var(--green); }
+
+.lr-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: .04em;
+  line-height: 1;
+}
+
+.lr-1 .lr-title { color: var(--gold); }
+.lr-2 .lr-title { color: var(--navy); }
+.lr-3 .lr-title { color: var(--green); }
+
+.lr-price {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.8rem;
+  line-height: 1;
+}
+
+.lr-1 .lr-price { color: var(--gold); }
+.lr-2 .lr-price { color: var(--navy); }
+.lr-3 .lr-price { color: var(--green); }
+
+.lr-price span {
+  font-family: 'Barlow', sans-serif;
+  font-size: .8rem;
+  font-weight: 400;
+  color: var(--muted);
+  display: block;
+  margin-top: 2px;
+}
+
+.lr-body { font-size: 14px; color: var(--muted); line-height: 1.65; }
+.lr-body strong { color: var(--ink2); font-weight: 600; }
+
+.lr-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+
+.lr-list li {
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  gap: 8px;
+  line-height: 1.5;
+}
+
+.lr-list li::before { font-weight: 700; flex-shrink: 0; }
+.lr-1 .lr-list li::before { content: '→'; color: var(--gold); }
+.lr-2 .lr-list li::before { content: '→'; color: var(--navy); }
+.lr-3 .lr-list li::before { content: '→'; color: var(--green); }
+.lr-list li strong { color: var(--ink2); font-weight: 600; }
+
+/* ══ FLOW STEPS ══ */
+.flow { display: flex; flex-direction: column; gap: 2px; margin: 28px 0; }
+
+.flow-step {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: 60px 1fr auto;
+  gap: 18px;
+  padding: 18px 20px;
+  align-items: start;
+}
+
+.flow-step.alt { background: var(--paper2); }
+.flow-step.new { border-left: 4px solid var(--gold); }
+.flow-step.key { background: var(--navy-bg); border-color: rgba(12,28,56,.2); }
+
+.fs-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.8rem;
+  color: var(--paper3);
+  line-height: 1;
+  text-align: center;
+}
+
+.fs-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: .02em;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+}
+
+.fs-text { font-size: 15px; color: var(--muted); line-height: 1.72; }
+.fs-text strong { color: var(--ink2); font-weight: 600; }
+.fs-text em { color: var(--ink); font-style: italic; }
+
+.fs-tag {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  white-space: nowrap;
+  height: fit-content;
+  margin-top: 4px;
+}
+
+.tag-auto { background: var(--green-bg); color: var(--green); border: 1px solid rgba(20,88,32,.2); }
+.tag-human { background: var(--gold-bg); color: var(--gold); border: 1px solid rgba(122,88,0,.2); }
+.tag-rep { background: var(--navy-bg); color: var(--navy); border: 1px solid rgba(12,28,56,.2); }
+.tag-new { background: #fff8e4; color: var(--gold); border: 1px solid rgba(122,88,0,.3); }
+
+/* ══ PRICING TABLE ══ */
+.pricing { border: 2px solid var(--ink); overflow: hidden; margin: 28px 0; }
+
+.pt-head {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr 1fr 1fr;
+  background: var(--ink);
+}
+
+.pt-hcell {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.55);
+  padding: 12px 12px;
+  border-right: 1px solid rgba(255,255,255,.1);
+}
+
+.pt-hcell:last-child { border-right: none; }
+
+.pt-row {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr 1fr 1fr;
+  border-top: 1px solid var(--rule);
+}
+
+.pt-row.alt { background: var(--paper2); }
+
+.pt-cell { padding: 13px 12px; border-right: 1px solid var(--rule); font-size: 14px; }
+.pt-cell:last-child { border-right: none; }
+
+.pt-market { font-weight: 700; color: var(--ink2); display: block; }
+.pt-spec { font-size: 12px; color: var(--muted); display: block; }
+.pt-price { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: var(--red); display: block; line-height: 1; }
+.pt-excl { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: var(--navy); display: block; line-height: 1; }
+.pt-note { font-size: 12px; color: var(--muted); }
+
+/* ══ EXCLUSIVITY BOX ══ */
+.excl-box {
+  background: var(--navy);
+  color: white;
+  padding: 28px 30px;
+  margin: 28px 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.eb-icon { font-size: 2.4rem; }
+.eb-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: .04em; color: white; margin-bottom: 6px; }
+.eb-body { font-size: 16px; color: rgba(255,255,255,.58); line-height: 1.7; }
+.eb-body strong { color: white; }
+
+/* ══ DELIVERY TABLE ══ */
+.del-table { border: 2px solid var(--ink); overflow: hidden; margin: 28px 0; }
+
+.del-head {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+  background: var(--ink);
+}
+
+.del-hcell {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.55);
+  padding: 12px 14px;
+  border-right: 1px solid rgba(255,255,255,.1);
+  text-align: center;
+}
+
+.del-hcell:first-child { text-align: left; }
+.del-hcell:last-child { border-right: none; }
+
+.del-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+  border-top: 1px solid var(--rule);
+}
+
+.del-row.alt { background: var(--paper2); }
+.del-row.section { background: var(--ink2); }
+
+.del-cell {
+  padding: 11px 14px;
+  border-right: 1px solid var(--rule);
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.del-cell:first-child { text-align: left; color: var(--ink2); }
+.del-cell:last-child { border-right: none; }
+
+.del-row.section .del-cell {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.5);
+  text-align: left;
+  padding: 8px 14px;
+}
+
+.check { color: var(--green); font-weight: 700; font-size: 1rem; }
+.dash { color: var(--rule); }
+.num { font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; font-weight: 700; color: var(--red); }
+
+/* ══ CALLOUTS ══ */
+.callout { padding: 22px 26px; margin: 22px 0; border-left: 5px solid; }
+.callout.red { background: var(--red-bg); border-color: var(--red); }
+.callout.navy { background: var(--navy-bg); border-color: var(--navy); }
+.callout.green { background: var(--green-bg); border-color: var(--green); }
+.callout.gold { background: var(--gold-bg); border-color: var(--gold); }
+.callout.teal { background: var(--teal-bg); border-color: var(--teal); }
+
+.callout-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.callout.red .callout-title { color: var(--red); }
+.callout.navy .callout-title { color: var(--navy); }
+.callout.green .callout-title { color: var(--green); }
+.callout.gold .callout-title { color: var(--gold); }
+.callout.teal .callout-title { color: var(--teal); }
+
+.callout-body { font-size: 16px; color: var(--ink2); line-height: 1.75; }
+.callout-body strong { font-weight: 600; }
+
+/* ══ COMMISSION TABLE ══ */
+.ct { border: 1px solid var(--rule); margin: 28px 0; overflow: hidden; }
+.ct-head { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1.4fr; background: var(--ink2); }
+.ct-hcell {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.5);
+  padding: 11px 14px;
+  border-right: 1px solid rgba(255,255,255,.1);
+}
+.ct-row { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1.4fr; border-top: 1px solid var(--rule); }
+.ct-row.alt { background: var(--paper2); }
+.ct-cell { padding: 14px 14px; border-right: 1px solid var(--rule); font-size: 15px; color: var(--muted); }
+.ct-cell:last-child { border-right: none; }
+.ct-cell strong { color: var(--ink2); font-weight: 600; }
+.ct-big { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; color: var(--green); display: block; line-height: 1; }
+
+/* ══ ECON ══ */
+.econ { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: var(--rule); border: 2px solid var(--ink); margin: 28px 0; }
+.ec { background: var(--paper); padding: 20px 16px; }
+.ec.dark { background: var(--ink); }
+.ec-label { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-bottom: 7px; display: block; }
+.ec.dark .ec-label { color: rgba(255,255,255,.38); }
+.ec-val { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; color: var(--red); line-height: 1; display: block; margin-bottom: 5px; }
+.ec.dark .ec-val { color: white; }
+.ec-sub { font-size: 13px; color: var(--muted); line-height: 1.55; }
+.ec.dark .ec-sub { color: rgba(255,255,255,.33); }
+
+/* ══ BACK OFFICE ══ */
+.bo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--rule); border: 1px solid var(--rule); margin: 28px 0; }
+.bo-card { background: var(--paper); padding: 22px 20px; }
+.bo-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: .04em; color: var(--ink); margin-bottom: 4px; }
+.bo-sub { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.bo-items { display: flex; flex-direction: column; gap: 7px; }
+.bo-item { display: flex; gap: 10px; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.bo-item::before { content: '→'; color: var(--rule2); font-weight: 700; flex-shrink: 0; }
+.bo-item strong { color: var(--ink2); font-weight: 600; }
+
+/* LIST */
+ul.list { list-style: none; display: flex; flex-direction: column; gap: 7px; margin: 12px 0; }
+ul.list li { font-size: 16px; color: var(--muted); display: flex; gap: 10px; line-height: 1.6; }
+ul.list li::before { content: '→'; color: var(--red); font-weight: 700; flex-shrink: 0; }
+ul.list li strong { color: var(--ink2); font-weight: 600; }
+
+/* RULE */
+.rule-line { height: 1px; background: var(--rule); margin: 48px 0; }
+
+/* FOOTER */
+.foot {
+  border-top: 3px double var(--ink);
+  padding-top: 24px;
+  margin-top: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.foot-brand { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: .06em; color: var(--ink); }
+.foot-brand em { color: var(--red); font-style: normal; }
+.foot-info { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+@media(max-width:960px){
+  .page{padding:0 22px 60px;}
+  .stats{grid-template-columns:repeat(3,1fr);}
+  .cols-2,.cols-3,.ladder,.econ,.bo-grid{grid-template-columns:1fr;}
+  .markets{grid-template-columns:repeat(3,1fr);}
+  .chapter-head{grid-template-columns:52px 1fr;}
+  .ch-num{font-size:3.2rem;}
+  .flow-step{grid-template-columns:40px 1fr;}.fs-tag{display:none;}
+  .pt-head,.pt-row{grid-template-columns:1fr 1fr;}
+  .del-head,.del-row{grid-template-columns:1fr 1fr;}
+  .ct-head,.ct-row{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- MASTHEAD -->
+<header class="mast">
+  <div class="mast-over">Complete Business Model — Internal Team Document — 2026</div>
+  <h1>OVATION<br><em>AI</em></h1>
+  <div class="mast-rule">
+    <span style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);">AI Visibility Agency — End to End Operating Model</span>
+  </div>
+  <p class="mast-kicker">From knocking on a door to a client appearing in ChatGPT — every stage, every number, every system</p>
+</header>
+
+<div class="stats">
+  <div class="stat"><span class="stat-val">6</span><span class="stat-label">Target Markets</span></div>
+  <div class="stat"><span class="stat-val">92%</span><span class="stat-label">Businesses invisible to AI</span></div>
+  <div class="stat"><span class="stat-val">3</span><span class="stat-label">Value ladder stages</span></div>
+  <div class="stat"><span class="stat-val">$497</span><span class="stat-label">Entry offer — flat</span></div>
+  <div class="stat"><span class="stat-val">9×</span><span class="stat-label">AI referral conversion lift</span></div>
+  <div class="stat"><span class="stat-val">~1hr</span><span class="stat-label">Delivery time per client/mo</span></div>
+</div>
+
+<!-- CH1: OPPORTUNITY -->
+<div class="chapter">
+  <div class="chapter-head">
+    <div class="ch-num">01</div>
+    <div class="ch-title">THE <em>OPPORTUNITY</em></div>
+  </div>
+
+  <p class="body">Search has permanently changed. When someone needs a lawyer, a dentist, a contractor, a hotel, or a car dealership, they increasingly ask ChatGPT, Perplexity, or Google AI directly. <strong>The AI gives one answer. Whoever gets named gets the call. Everyone else is invisible.</strong></p>
+
+  <div class="pull">92% of all local businesses have websites that are completely unreadable to AI systems. <strong>We fix that — systematically, measurably, and on an ongoing basis.</strong></div>
+
+  <div class="cols-3">
+    <div class="callout red">
+      <div class="callout-title">The Gap</div>
+      <div class="callout-body">ChatGPT recommends only <strong>1.2% of business locations</strong> versus 35.9% in Google's local 3-pack. AI visibility is 30× harder than local SEO and almost nobody is doing it correctly.</div>
+    </div>
+    <div class="callout navy">
+      <div class="callout-title">The Conversion</div>
+      <div class="callout-body">AI referral traffic converts at <strong>9–23× the rate</strong> of organic search visitors. Clients found through AI arrive already informed, high-intent, and closer to purchase than any other channel.</div>
+    </div>
+    <div class="callout green">
+      <div class="callout-title">The Window</div>
+      <div class="callout-body">Only <strong>8% of businesses</strong> have correctly structured sites for AI visibility. The window is real and narrowing. Agencies that establish market positions now own them.</div>
+    </div>
+  </div>
+
+  <p class="body">Ovation AI goes to the customer rather than waiting for the customer to come to us. We are the only AI visibility agency deploying door-to-door field sales to reach local professional service businesses directly — most of whom have never heard of AI visibility and do not yet know their competitors are being named by ChatGPT while they are not.</p>
+</div>
+
+<!-- CH2: SIX TARGET MARKETS -->
+<div class="chapter">
+  <div class="chapter-head">
+    <div class="ch-num">02</div>
+    <div class="ch-title">SIX <em>TARGET MARKETS</em></div>
+  </div>
+
+  <p class="body">We target six categories sharing three traits: <strong>high per-client value, an office manager or accessible decision-maker with purchasing authority, and near-zero current AI visibility.</strong></p>
+
+  <div class="markets">
+    <div class="mc mc-1">
+      <div class="mc-icon">⚖️</div>
+      <div class="mc-name">Personal Injury Law</div>
+      <div class="mc-proof">$50K–$500K per case</div>
+      <div class="mc-desc">Highest case value. YMYL AI search growing 11.9×. Every firm over 5 attorneys has an office manager with purchase authority.</div>
+      <div class="mc-entry">Entry: Office Manager</div>
+    </div>
+    <div class="mc mc-2">
+      <div class="mc-icon">🦷</div>
+      <div class="mc-name">Dental Practices</div>
+      <div class="mc-proof">Highest marketing spend per capita in healthcare</div>
+      <div class="mc-desc">Aggressive marketers by nature. Completely repeatable delivery — same schema, same content topics, same directory targets practice to practice.</div>
+      <div class="mc-entry">Entry: Office Manager</div>
+    </div>
+    <div class="mc mc-3">
+      <div class="mc-icon">🏥</div>
+      <div class="mc-name">Healthcare Practices</div>
+      <div class="mc-proof">82% of health queries trigger AI answer first</div>
+      <div class="mc-desc">Ortho, chiro, med spa, primary care. AI Overviews appear before any website for most health queries. Pain is acute and demonstrable in 90 seconds.</div>
+      <div class="mc-entry">Entry: Office Manager</div>
+    </div>
+    <div class="mc mc-4">
+      <div class="mc-icon">🔧</div>
+      <div class="mc-name">Home Services</div>
+      <div class="mc-proof">Highest AI Overview frequency of any local category</div>
+      <div class="mc-desc">HVAC, plumbing, roofing, electrical. Owner-direct sales. GBP optimization shows impact in 3–5 days — fastest early results of any vertical.</div>
+      <div class="mc-entry">Entry: Owner Direct</div>
+    </div>
+    <div class="mc mc-5">
+      <div class="mc-icon">🚗</div>
+      <div class="mc-name">Car Dealerships</div>
+      <div class="mc-proof">$1.75M annual loss per dealer from AI invisibility</div>
+      <div class="mc-desc">30% of buyers use AI in their purchase journey. 68.4% use ChatGPT. 16,839 franchised dealerships almost entirely absent from AI. 9× conversion advantage.</div>
+      <div class="mc-entry">Entry: GM / Marketing Mgr</div>
+    </div>
+    <div class="mc mc-6">
+      <div class="mc-icon">🌴</div>
+      <div class="mc-name">Tourism</div>
+      <div class="mc-proof">AI search penetration for travel decisions is among the highest of any category</div>
+      <div class="mc-desc">Hotels, tour operators, attractions, vacation rentals, restaurants. TripAdvisor and GBP are primary AI entity signals. Schema types are well-established.</div>
+      <div class="mc-entry">Entry: Office Manager</div>
+    </div>
+  </div>
+
+  <div class="callout gold">
+    <div class="callout-title">Car Dealerships — The Door Demo</div>
+    <div class="callout-body">Walk in. Pull up ChatGPT. "Best Honda dealer in [city]." A competitor appears. The client doesn't. A 100-car-per-month dealer losing 10% of AI-influenced buyers loses approximately <strong>$1.75 million annually</strong>. The meeting books itself.</div>
+  </div>
+</div>
+
+<!-- CH3: THREE-STAGE VALUE LADDER -->
+<div class="chapter">
+  <div class="chapter-head">
+    <div class="ch-num">03</div>
+    <div class="ch-title">THE THREE-STAGE <em>VALUE LADDER</em></div>
+  </div>
+
+  <p class="body">The business operates as a three-stage value ladder. Each stage delivers genuine standalone value — the client feels served at every step, not funneled. The rep closes Stage 1 at the door. Stage 2 earns the right to sell Stage 3. <strong>Walk-aways from the door do not receive the door price on the MPA call.</strong></p>
+
+  <div class="ladder">
+    <div class="lr lr-1">
+      <div class="lr-step">Stage 01 — Door Close</div>
+      <div class="lr-title">Citation Visibility Fix</div>
+      <div class="lr-price">$497<span>Flat — US markets</span></div>
+      <div class="lr-body">One-time entry offer closed at the door by the 1099 rep. Card swiped on the spot. <strong>Complete standalone value delivered within 48 hours</strong> via 15-minute screen-share access handoff.</div>
+      <ul class="lr-list">
+        <li><strong>Full 6-platform citation audit</strong> delivered as PDF</li>
+        <li><strong>Schema suite deployed</strong> — all types, validated</li>
+        <li><strong>GBP fully optimized</strong> — all fields, Q&A, posts</li>
+        <li><strong>llms.txt deployed</strong> to root domain</li>
+        <li><strong>NAP sweep</strong> across 60+ directories</li>
+        <li>Access via <strong>15-min screen-share handoff</strong></li>
+      </ul>
+    </div>
+    <div class="lr lr-2">
+      <div class="lr-step">Stage 02 — Free Client Meeting</div>
+      <div class="lr-title">Market Position Assessment</div>
+      <div class="lr-price">Free<span>For Stage 1 clients AND door walk-aways</span></div>
+      <div class="lr-body">A client review meeting for Stage 1 buyers. A complimentary intelligence session for walk-aways. Genuine value delivery — not a sales call. <strong>Upsell to Stage 3 happens here.</strong></div>
+      <ul class="lr-list">
+        <li><strong>Before/after audit</strong> showing technical foundation live</li>
+        <li>LLM Pulse <strong>share of voice dashboard</strong> shown live</li>
+        <li><strong>Early Perplexity citations</strong> if present (weeks 2–4)</li>
+        <li><strong>90-day roadmap</strong> presented</li>
+        <li>Stage 3 retainer at <strong>standard market price</strong></li>
+        <li>Walk-aways: same meeting — <strong>not the door price</strong></li>
+      </ul>
+    </div>
+    <div class="lr lr-3">
+      <div class="lr-step">Stage 03 — Monthly Retainer</div>
+      <div class="lr-title">AI Citation Authority</div>
+      <div class="lr-price">$560–$2,625<span>Dynamic — market size + competition density</span></div>
+      <div class="lr-body">The ongoing program that builds citation authority month over month. Compounding results. <strong>Exclusivity available at 1.5× the standard tier price.</strong></div>
+      <ul class="lr-list">
+        <li><strong>Weekly citation monitoring</strong> — all 6 AI platforms</li>
+        <li><strong>2–8 GEO-optimized articles</strong> per month by tier</li>
+        <li><strong>Community responses</strong> drafted (Tier 2+)</li>
+        <li><strong>YouTube Q&A scripts</strong> (Tier 2+)</li>
+        <li><strong>Press outreach drafting</strong> (Tier 3+)</li>
+        <li><strong>Monthly report</strong> auto-delivered on the 1st</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- CH4: COMPLETE SALES FLOW -->
+<div class="chapter">
+  <div class="chapter-head">
+    <div class="ch-num">04</div>
+    <div class="ch-title">COMPLETE <em>SALES FLOW</em></div>
+  </div>
+
+  <p class="body">From nightly prospect mining to the first citation appearing in ChatGPT — every step in sequence. The field sales system does the intelligence work overnight. Reps execute in the field. Automation handles everything after they walk out the door.</p>
+
+  <div class="flow">
+
+    <div class="flow-step">
+      <div class="fs-num">1</div>
+      <div class="fs-body">
+        <div class="fs-title">Nightly Prospect Mining + Pre-Audit</div>
+        <div class="fs-text">Google Places API pulls every business in the rep's specialty and zip codes. Apollo enriches each with office manager contact data. Citation audit script runs on each business — OpenAI API + Perplexity API — calculating citation rate, competitor names, market tier, and competitive density score. <strong>Only businesses with citation rate zero AND at least one competitor appearing enter the route queue.</strong></div>
+      </div>
+      <div class="fs-tag tag-auto">Auto — Nightly</div>
+    </div>
+
+    <div class="flow-step alt">
+      <div class="fs-num">2</div>
+      <div class="fs-body">
+        <div class="fs-title">Morning Brief on Rep's Phone — Pre-7am</div>
+        <div class="fs-text">Optimized daily route via Badger Maps delivered to rep's Telegram. For each stop: office manager name, competitor being named by ChatGPT, exact query showing the gap, a personalized preliminary audit PDF, and a Claude-written door opener specific to that business. <strong>Rep reads it before leaving the house. Knows exactly what to say at every door.</strong></div>
+      </div>
+      <div class="fs-tag tag-auto">Auto — Pre-7am</div>
+    </div>
+
+    <div class="flow-step">
+      <div class="fs-num">3</div>
+      <div class="fs-body">
+        <div class="fs-title">Door Visit — 90-Second Live Demo + Close</div>
+        <div class="fs-text">Ask for office manager by name. One sentence. Real ChatGPT on phone — not Ovation's tool. Competitor appears. Their name doesn't. <strong>3–5 seconds of silence.</strong> Zip code exclusivity mentioned. Pamphlet handed. Rep closes at <strong>$497 flat.</strong> If prospect won't close at any price: free MPA offered. Rep logs outcome in Airtable mobile immediately.</div>
+      </div>
+      <div class="fs-tag tag-rep">Human — Rep</div>
+    </div>
+
+    <div class="flow-step alt new">
+      <div class="fs-num">4</div>
+      <div class="fs-body">
+        <div class="fs-title">Entry Offer Payment → Access Request Fires in 60 Seconds</div>
+        <div class="fs-text">Stripe payment confirmation triggers automated email to office manager requesting website access and GBP manager invite. Option 1: encrypted web form — self-service credential collection. Option 2: 15-minute screen-share if form not completed in 24 hours. <strong>Telegram alert fires to operations if access not collected within 24 hours.</strong> Technical deployment begins the moment access is received.</div>
+      </div>
+      <div class="fs-tag tag-new">New Step</div>
+    </div>
+
+    <div class="flow-step new">
+      <div class="fs-num">5</div>
+      <div class="fs-body">
+        <div class="fs-title">Technical Foundation Deployed Within 48 Hours</div>
+        <div class="fs-text">Schema suite deployed and validated. GBP fully optimized with Q&As and scheduled posts. llms.txt uploaded to root domain. NAP sweep completed across 60+ directories. Day-0 citation baseline timestamped. <strong>Airtable Technical Foundation Status tracks: Not Started → Access Received → Deployed → Validated.</strong> MPA cannot be triggered until status reaches Validated.</div>
+      </div>
+      <div class="fs-tag tag-auto">Auto — 48hrs</div>
+    </div>
+
+    <div class="flow-step alt new">
+      <div class="fs-num">6</div>
+      <div class="fs-body">
+        <div class="fs-title">Delivery Report + Direct Retainer Payment Link</div>
+        <div class="fs-text">24–48 hours post-deployment: structured delivery report emailed to office manager showing what was deployed, before/after technical readiness score, which AI platforms can now read their site, and early citation timeline. Final section: monthly retainer offer with a <strong>direct Stripe payment link embedded.</strong> Expected 10–15% self-service conversion — pure margin, no closer required.</div>
+      </div>
+      <div class="fs-tag tag-auto">Auto — Post-deploy</div>
+    </div>
+
+    <div class="flow-step">
+      <div class="fs-num">7</div>
+      <div class="fs-body">
+        <div class="fs-title">MPA Triggered 7–10 Days After Technical Deployment</div>
+        <div class="fs-text">n8n watches for 7 days post-deployment with no retainer payment. Fires an email: <em>"Your technical foundation is live — let's review what we've done and show you where things stand now."</em> Calendly link for 20-minute MPA session. <strong>Client books because they're curious about results, not because they were pressured.</strong> Also offered to door walk-aways as a complimentary intelligence session.</div>
+      </div>
+      <div class="fs-tag tag-auto">Auto Trigger</div>
+    </div>
+
+    <div class="flow-step alt key">
+      <div class="fs-num">8</div>
+      <div class="fs-body">
+        <div class="fs-title">Market Position Assessment — The Retainer Close</div>
+        <div class="fs-text"><strong>For Stage 1 clients:</strong> Show what was deployed, run live audit showing technical foundation active, display LLM Pulse baseline and any early Perplexity citations. Present monthly program roadmap. Quote market-tier retainer price. <strong>For walk-aways:</strong> Same structure from zero — the live demo is the before. No technical foundation to show yet. Close rate significantly higher for Stage 1 clients who've seen real work done.</div>
+      </div>
+      <div class="fs-tag tag-human">Human — Close</div>
+    </div>
+
+    <div class="flow-step">
+      <div class="fs-num">9</div>
+      <div class="fs-body">
+        <div class="fs-title">Retainer Payment → Full Client Activation in 60 Seconds</div>
+        <div class="fs-text">Stripe payment fires everything simultaneously: Clients record created, LLM Pulse ongoing tracking configured, commission window opened for rep, monthly content pipeline initialized, GBP weekly post scheduling activated, Telegram alert to operations. <strong>For Stage 1 upgrades: technical foundation already done — content and monitoring begin immediately with no setup delay.</strong></div>
+      </div>
+      <div class="fs-tag tag-auto">Auto — 60 seconds</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CH5: DYNAMIC PRICING -->
+<div class="chapter">
+  <div class="chapter-head">
+    <div class="ch-num">05</div>
+    <div class="ch-title">DYNAMIC PRICING + <em>EXCLUSIVITY</em></div>
+  </div>
+
+  <p class="body">Retainer pricing is calculated dynamically for every client based on two variables: <strong>market population</strong> and <strong>competitive density</strong> — the number of competitors already appearing in AI results at audit time. A specific number is quoted on every close — never a tier name. Exclusivity is available at 1.5× the standard market-tier price.</p>
+
+  <div class="pricing">
+    <div class="pt-head">
+      <div class="pt-hcell">Market Tier</div>
+      <div class="pt-hcell">Population</div>
+      <div class="pt-hcell">AI Competitors</div>
+      <div class="pt-hcell">Monthly Retainer</div>
+      <div class="pt-hcell">Exclusivity Price</div>
+      <div class="pt-hcell">First Citation ETA</div>
+    </div>
+    <div class="pt-row">
+      <div class="pt-cell"><span class="pt-market">Micro Market</span><span class="pt-spec">Easiest wins, fastest results</span></div>
+      <div class="pt-cell"><span class="pt-note">Under 100K</span></div>
+      <div class="pt-cell"><span class="pt-note">Under 5</span></div>
+      <div class="pt-cell"><span class="pt-price">$560–675</span></div>
+      <div class="pt-cell"><span class="pt-excl">$840–1,012</span><span class="pt-note">1.5×</span></div>
+      <div class="pt-cell"><span class="pt-note">Perplexity: 2–3 wks</span></div>
+    </div>
+    <div class="pt-row alt">
+      <div class="pt-cell"><span class="pt-market">Mid Market</span><span class="pt-spec">Sweet spot — most clients</span></div>
+      <div class="pt-cell"><span class="pt-note">100K–500K</span></div>
+      <div class="pt-cell"><span class="pt-note">5–12</span></div>
+      <div class="pt-cell"><span class="pt-price">$750–1,050</span></div>
+      <div class="pt-cell"><span class="pt-excl">$1,125–1,575</span><span class="pt-note">1.5×</span></div>
+      <div class="pt-cell"><span class="pt-note">Perplexity: 2–4 wks</span></div>
+    </div>
+    <div class="pt-row">
+      <div class="pt-cell"><span class="pt-market">Large Market</span><span class="pt-spec">More content velocity required</span></div>
+      <div class="pt-cell"><span class="pt-note">500K–1.5M</span></div>
+      <div class="pt-cell"><span class="pt-note">12–20</span></div>
+      <div class="pt-cell"><span class="pt-price">$1,125–1,650</span></div>
+      <div class="pt-cell"><span class="pt-excl">$1,688–2,475</span><span class="pt-note">1.5×</span></div>
+      <div class="pt-cell"><span class="pt-note">Perplexity: 3–5 wks</span></div>
+    </div>
+    <div class="pt-row alt">
+      <div class="pt-cell"><span class="pt-market">Major Metro</span><span class="pt-spec">Full authority program required</span></div>
+      <div class="pt-cell"><span class="pt-note">Over 1.5M</span></div>
+      <div class="pt-cell"><span class="pt-note">20+</span></div>
+      <div class="pt-cell"><span class="pt-price">$1,875–2,625</span></div>
+      <div class="pt-cell"><span class="pt-excl">$2,812–3,937</span><span class="pt-note">Min $3,000</span></div>
+      <div class="pt-cell"><span class="pt-note">Perplexity: 3–5 wks</span></div>
+    </div>
+  </div>
+
+  <div class="excl-box">
+    <div class="eb-icon">🔒</div>
+    <div>
+      <div class="eb-title">Zip Code Exclusivity — The Competitive Lock</div>
+      <div class="eb-body">Exclusivity means <strong>we will not work with any competitor in the same specialty and zip code</strong> for as long as the client remains a client. Written into the service agreement on day one. Priced at <strong>1.5× the standard market-tier retainer</strong>, rounded to the nearest $25. Close call framing: <em>"Whoever signs with us first owns this market. Their competitor cannot hire us to work against them. That guarantee is priced at one and a half times the standard program."</em></div>
+    </div>
+  </div>
+</div>
+
+<!-- CH6: MONTHLY SERVICE DELIVERY -->
+<div class="chapter">
+  <div class="chapter-head">
+    <div class="ch-num">06</div>
+    <div class="ch-title">MONTHLY SERVICE <em>DELIVERY</em></div>
+  </div>
+
+  <p class="body">AI citation authority is built through four systematic layers. The entry offer delivers the technical foundation. The monthly retainer builds content velocity and off-site authority on top of it. <strong>Approximately 85% of all monthly delivery is fully automated.</strong> The irreducible human steps — professional content review, community posting from a verified account, video recording — cannot be automated because their value comes specifically from the fact that a real named professional is doing them.</p>
+
+  <div class="del-table">
+    <div class="del-head">
+      <div class="del-hcell">Deliverable</div>
+      <div class="del-hcell">Micro $560–675</div>
+      <div class="del-hcell">Mid $750–1,050</div>
+      <div class="del-hcell">Large $1,125–1,650</div>
+      <div class="del-hcell">Metro $1,875–2,625</div>
+    </div>
+
+    <div class="del-row section">
+      <div class="del-cell" style="grid-column:1/-1;">Content</div>
+    </div>
+    <div class="del-row">
+      <div class="del-cell">GEO-optimized articles per month</div>
+      <div class="del-cell"><span class="num">2</span></div>
+      <div class="del-cell"><span class="num">4</span></div>
+      <div class="del-cell"><span class="num">6</span></div>
+      <div class="del-cell"><span class="num">8</span></div>
+    </div>
+    <div class="del-row alt">
+      <div class="del-cell">Competitor-gap content research (automated)</div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+    </div>
+    <div class="del-row">
+      <div class="del-cell">FAQPage + Article schema on every publish</div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+    </div>
+    <div class="del-row alt">
+      <div class="del-cell">IndexNow ping on every publish</div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+    </div>
+    <div class="del-row">
+      <div class="del-cell">Post-publication citation check (2wk + 4wk)</div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+    </div>
+    <div class="del-row alt">
+      <div class="del-cell">Self-learning content loop (pattern logging)</div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+    </div>
+    <div class="del-row">
+      <div class="del-cell">Community response drafts (attorney posts)</div>
+      <div class="del-cell"><span class="dash">—</span></div>
+      <div class="del-cell">3/week</div>
+      <div class="del-cell">5/week</div>
+      <div class="del-cell">5/week</div>
+    </div>
+    <div class="del-row alt">
+      <div class="del-cell">YouTube Q&A video scripts</div>
+      <div class="del-cell"><span class="dash">—</span></div>
+      <div class="del-cell">2/month</div>
+      <div class="del-cell">3/month</div>
+      <div class="del-cell">4/month</div>
+    </div>
+    <div class="del-row">
+      <div class="del-cell">Press outreach hook monitoring + pitches</div>
+      <div class="del-cell"><span class="dash">—</span></div>
+      <div class="del-cell"><span class="dash">—</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+    </div>
+    <div class="del-row alt">
+      <div class="del-cell">Original research content quarterly</div>
+      <div class="del-cell"><span class="dash">—</span></div>
+      <div class="del-cell"><span class="dash">—</span></div>
+      <div class="del-cell"><span class="dash">—</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+    </div>
+
+    <div class="del-row section">
+      <div class="del-cell" style="grid-column:1/-1;">GBP Maintenance</div>
+    </div>
+    <div class="del-row">
+      <div class="del-cell">Weekly GBP posts via API</div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+    </div>
+    <div class="del-row alt">
+      <div class="del-cell">Monthly Q&A additions (2–3 pairs)</div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+    </div>
+    <div class="del-row">
+      <div class="del-cell">Review request templates monthly</div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+    </div>
+
+    <div class="del-row section">
+      <div class="del-cell" style="grid-column:1/-1;">Monitoring & Reporting</div>
+    </div>
+    <div class="del-row">
+      <div class="del-cell">Weekly citation audit — all 6 AI platforms</div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+    </div>
+    <div class="del-row alt">
+      <div class="del-cell">LLM Pulse continuous passive monitoring</div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+    </div>
+    <div class="del-row">
+      <div class="del-cell">Monthly entity consistency audit (60+ directories)</div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+    </div>
+    <div class="del-row alt">
+      <div class="del-cell">Monthly report auto-delivered on the 1st</div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+    </div>
+
+    <div class="del-row section">
+      <div class="del-cell" style="grid-column:1/-1;">Retention</div>
+    </div>
+    <div class="del-row">
+      <div class="del-cell">Month 3 personal upsell email from founder</div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+    </div>
+    <div class="del-row alt">
+      <div class="del-cell">Month 6 referral email to managing partner</div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+      <div class="del-cell"><span class="check">✓</span></div>
+    </div>
+    <div class="del-row">
+      <div class="del-cell">Zip code exclusivity available</div>
+      <div class="del-cell">1.5×</div>
+      <div class="del-cell">1.5×</div>
+      <div class="del-cell">1.5×</div>
+      <div class="del-cell">1.5×</div>
+    </div>
+  </div>
+
+  <div class="callout green">
+    <div class="callout-title">The Self-Learning Content Loop</div>
+    <div class="callout-body">Two weeks after every article publishes, the system checks whether it is being cited. If cited, the topic structure is logged as a successful pattern that informs future content briefs. If not cited at four weeks, a revision brief is generated automatically. <strong>The system gets measurably better at producing citations every month without additional instruction.</strong></div>
+  </div>
+</div>
+
+<!-- CH7: REP STRUCTURE -->
+<div class="chapter">
+  <div class="chapter-head">
+    <div class="ch-num">07</div>
+    <div class="ch-title">1099 REP <em>STRUCTURE</em></div>
+  </div>
+
+  <p class="body">The field sales team is the engine for rapid scaling. Every rep is a 1099 independent contractor — no salary, no benefits, pure performance compensation. The system does all intelligence work overnight. Reps show up, follow the route, run the demo, and close. Onboarding a new rep takes one day.</p>
+
+  <div class="callout navy">
+    <div class="callout-title">What the System Gives Every Rep Each Morning</div>
+    <div class="callout-body">
+      <strong>Pre-audited prospect list</strong> — only high-gap, high-priority businesses on their route<br>
+      <strong>Optimized daily route</strong> — Badger Maps, 8–12 stops, minimum drive time<br>
+      <strong>Personalized morning brief</strong> — competitor name, exact query, door opener for each stop<br>
+      <strong>Preliminary audit PDF</strong> — personalized one-pager showing the gap for each specific business<br>
+      <strong>Live demo tool</strong> — real ChatGPT on their phone, no tech knowledge required<br>
+      <strong>Airtable mobile app</strong> — log visit outcomes in 10 seconds per stop
+    </div>
+  </div>
+
+  <div class="ct">
+    <div class="ct-head">
+      <div class="ct-hcell">Scenario</div>
+      <div class="ct-hcell">Who Closes</div>
+      <div class="ct-hcell">Rep Commission</div>
+      <div class="ct-hcell">Notes</div>
+    </div>
+    <div class="ct-row">
+      <div class="ct-cell"><strong>Entry offer closed at door</strong></div>
+      <div class="ct-cell">1099 Rep</div>
+      <div class="ct-cell"><span class="ct-big">50%</span>of $497</div>
+      <div class="ct-cell">$248.50 per close. Clean flat percentage. Reps target 3–5 closes per day.</div>
+    </div>
+    <div class="ct-row alt">
+      <div class="ct-cell"><strong>Full retainer closed at door</strong></div>
+      <div class="ct-cell">1099 Rep</div>
+      <div class="ct-cell"><span class="ct-big">10%</span>× 6 months</div>
+      <div class="ct-cell">If prospect skips entry offer and signs retainer directly at the door.</div>
+    </div>
+    <div class="ct-row">
+      <div class="ct-cell"><strong>Retainer closed on MPA — rep generated lead</strong></div>
+      <div class="ct-cell">Operations Team</div>
+      <div class="ct-cell"><span class="ct-big">25%</span>× 6 months</div>
+      <div class="ct-cell">Rep credited for lead generation. At $900/mo: rep earns $225/mo × 6 = $1,350 total.</div>
+    </div>
+    <div class="ct-row alt">
+      <div class="ct-cell"><strong>Retainer via delivery report self-serve link</strong></div>
+      <div class="ct-cell">Self-serve</div>
+      <div class="ct-cell"><span class="ct-big">25%</span>× 6 months</div>
+      <div class="ct-cell">Rep still earns 25% — they generated the entry offer that led here.</div>
+    </div>
+  </div>
+
+  <div class="callout gold">
+    <div class="callout-title">1099 Compliance</div>
+    <div class="callout-body">W9 required before first commission payment. 1099-NEC issued at year end for any closer earning above $600 in a calendar year. Contractor agreement signed before first day in field. Both tracked in Airtable Closers table with W9 status checkbox and contractor agreement signed checkbox. <strong>Do not pay commission without both on file.</strong></div>
+  </div>
+</div>
+
+<!-- CH8: BACK OFFICE -->
+<div class="chapter">
+  <div class="chapter-head">
+    <div class="ch-num">08</div>
+    <div class="ch-title">CONTROL PANEL &amp; <em>BACK OFFICE</em></div>
+  </div>
+
+  <p class="body">The entire business runs from one Airtable workspace — seven tables, four operator views, and a morning dashboard that shows everything that needs attention before the first coffee. No context-switching between tools. <strong>One URL.</strong></p>
+
+  <div class="bo-grid">
+    <div class="bo-card">
+      <div class="bo-title">Revenue Tracking</div>
+      <div class="bo-sub">Auto-fed from Stripe via n8n — zero manual entry</div>
+      <div class="bo-items">
+        <div class="bo-item"><strong>Monthly revenue per client</strong> — Stripe webhook writes an Operations record on every billing cycle automatically</div>
+        <div class="bo-item"><strong>MRR formula</strong> — sums all active client prices in real time. Updates immediately when a client signs or cancels</div>
+        <div class="bo-item"><strong>Churn risk flags</strong> — formula flags any client with Declining health score or a contract with a 30-day cancel window within 60 days</div>
+      </div>
+    </div>
+    <div class="bo-card">
+      <div class="bo-title">1099 Commission Tracking</div>
+      <div class="bo-sub">Every closer, every commission, every payment — audit-ready at year end</div>
+      <div class="bo-items">
+        <div class="bo-item"><strong>Commission owed</strong> — Airtable formula calculates automatically from rate and monthly price. No manual math.</div>
+        <div class="bo-item"><strong>Paid / unpaid</strong> — checkbox per Operations record. Monthly view shows exactly what's owed and what's been paid</div>
+        <div class="bo-item"><strong>1099 annual summary</strong> — total commission paid YTD per closer. W9 on file flag ensures compliance</div>
+      </div>
+    </div>
+    <div class="bo-card">
+      <div class="bo-title">Client Health Scoring</div>
+      <div class="bo-sub">Churn early warning — visible before the client says anything</div>
+      <div class="bo-items">
+        <div class="bo-item"><strong>Growing</strong> — citation rate up week-over-week. Strongest upsell candidates</div>
+        <div class="bo-item"><strong>Flat</strong> — citation rate unchanged. Proactive conversation needed at month 4+</div>
+        <div class="bo-item"><strong>Declining</strong> — citation rate falling. Telegram alert fires immediately. You know before the client notices</div>
+      </div>
+    </div>
+    <div class="bo-card">
+      <div class="bo-title">Profitability Tracking</div>
+      <div class="bo-sub">Know your real margin on every client</div>
+      <div class="bo-items">
+        <div class="bo-item"><strong>Time logged per client</strong> — simple number field in Operations. 10 seconds to log after any client interaction</div>
+        <div class="bo-item"><strong>Effective hourly rate</strong> — formula: (price − commission) ÷ hours. If a client is taking disproportionate time, this shows it</div>
+        <div class="bo-item"><strong>Unprofitable client flag</strong> — formula flags any client where effective hourly rate drops below your floor</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CH9: ECONOMICS -->
+<div class="chapter">
+  <div class="chapter-head">
+    <div class="ch-num">09</div>
+    <div class="ch-title">BUSINESS <em>ECONOMICS</em></div>
+  </div>
+
+  <div class="econ">
+    <div class="ec"><span class="ec-label">Fixed Tool Stack</span><span class="ec-val">~$430</span><div class="ec-sub">/month. Covers up to 15 clients. Scales near-flat to 20+. Does not include rep costs.</div></div>
+    <div class="ec"><span class="ec-label">Per-Rep Monthly</span><span class="ec-val">$76</span><div class="ec-sub">/rep/month. Badger Maps $69 + Google Workspace $7. All rep infrastructure.</div></div>
+    <div class="ec"><span class="ec-label">Net at 10 Clients</span><span class="ec-val">~$7,800</span><div class="ec-sub">At avg $900/mo. After tools, before commissions. ~10 hours total team time.</div></div>
+    <div class="ec dark"><span class="ec-label">Team Time Per Client</span><span class="ec-val">~1hr</span><div class="ec-sub">/month steady state. Content QC, report review, client comms. Agents handle the rest.</div></div>
+  </div>
+
+  <div class="cols-2">
+    <div class="callout navy">
+      <div class="callout-title">Revenue Scenarios</div>
+      <div class="callout-body">
+        <strong>3 clients avg $700:</strong> $2,100/mo — model proven<br>
+        <strong>7 clients avg $900:</strong> $6,300/mo — comfortable operation<br>
+        <strong>12 clients avg $1,100:</strong> $13,200/mo — scale point<br>
+        <strong>20 clients avg $1,200:</strong> $24,000/mo — operator model<br><br>
+        <strong>Entry offer pipeline at scale:</strong> 5 reps × 3 closes/day × $497 × 50% commission = $18,637/mo gross, $18,637 net to Ovation before tool costs
+      </div>
+    </div>
+    <div class="callout green">
+      <div class="callout-title">Retention Engine</div>
+      <div class="callout-body">
+        Monthly report arrives on the 1st automatically — never missed<br>
+        Before/after citation rate makes results undeniable<br>
+        Health scores flag churn risk before clients notice<br>
+        Month 3 upsell grounded in real citation growth data<br>
+        Month 6 referral: one free month for any referred client<br>
+        <strong>Exclusivity clients have the highest retention</strong> — they're locking out competitors, not just buying a service
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CH10: FASTEST GROWING MARKETS -->
+<div class="chapter">
+  <div class="chapter-head">
+    <div class="ch-num">10</div>
+    <div class="ch-title">TARGET <em>MARKETS — WHERE TO DEPLOY</em></div>
+  </div>
+
+  <p class="body">We target fast-growing US markets in the 100,000–500,000 population range — Mid Market tier. These cities have the right balance of competitive density and achievable citation results. Strong professional services density, high population growth since 2020, and almost no AI visibility competition in the local market.</p>
+
+  <div class="cols-2">
+    <div class="callout teal">
+      <div class="callout-title">Primary Target Cities — Mid Market Tier</div>
+      <div class="callout-body">
+        Austin TX — Nashville TN — Raleigh NC<br>
+        Charlotte NC — Jacksonville FL — Colorado Springs CO<br>
+        Boise ID — Scottsdale AZ — Frisco TX<br><br>
+        Selection criteria: population 100K–500K, growth rate over 5% since 2020, strong professional services and tourism density.
+      </div>
+    </div>
+    <div class="callout navy">
+      <div class="callout-title">Territory Assignment Protocol</div>
+      <div class="callout-body">
+        Each rep is assigned 10–15 zip codes within one target city. Territories are assigned at the rep level in Airtable Closers table. The nightly Scout Agent only pulls prospects from assigned zip codes for each rep. <strong>Zip code exclusivity for clients locks out competing practices — first rep to close a specialty in a zip owns that territory for the client's lifetime.</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="foot-brand">OVATION <em>AI</em></div>
+  <div class="foot-info">Complete Business Model — Internal Team Document — 2026 — Not for External Distribution</div>
+</footer>
+
+</div>
+</body>
+</html>

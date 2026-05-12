@@ -1,0 +1,60 @@
+"""Smoke tests for the CLI shell — verifies --help and --version work."""
+
+from __future__ import annotations
+
+from typer.testing import CliRunner
+
+from aeo.cli import app
+
+
+def test_cli_help() -> None:
+    runner = CliRunner()
+    result = runner.invoke(app, ["--help"])
+    assert result.exit_code == 0
+    assert "aeo" in result.stdout.lower() or "AEO" in result.stdout
+    # All Phase-N subcommands declared
+    for cmd in ("scan", "crawl", "audit", "simulate", "analyze", "remediate", "report", "batch"):
+        assert cmd in result.stdout
+
+
+def test_cli_version() -> None:
+    from aeo import __version__
+
+    runner = CliRunner()
+    result = runner.invoke(app, ["--version"])
+    assert result.exit_code == 0
+    assert __version__ in result.stdout
+
+
+def test_cli_subcommand_exits_with_phase_message() -> None:
+    """Subcommands declared before their phase exit cleanly with code 2."""
+    runner = CliRunner()
+    result = runner.invoke(app, ["crawl", "--url", "https://example.com"])
+    assert result.exit_code == 2
+    assert "phase" in result.stdout.lower()
+
+
+def test_cli_show_subgroup_help() -> None:
+    runner = CliRunner()
+    result = runner.invoke(app, ["show", "--help"])
+    assert result.exit_code == 0
+    assert "business" in result.stdout
+    assert "run" in result.stdout
+    assert "simulations" in result.stdout
+
+
+def test_cli_intel_subgroup_help() -> None:
+    runner = CliRunner()
+    result = runner.invoke(app, ["intel", "--help"])
+    assert result.exit_code == 0
+    assert "leaderboard" in result.stdout
+    assert "competitors" in result.stdout
+
+
+def test_cli_bank_subgroup_help() -> None:
+    runner = CliRunner()
+    result = runner.invoke(app, ["bank", "--help"])
+    assert result.exit_code == 0
+    assert "list" in result.stdout
+    assert "validate" in result.stdout
+    assert "suggest" in result.stdout

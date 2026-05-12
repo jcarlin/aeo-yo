@@ -1,0 +1,39 @@
+# Dev mode model swap — used when AEO_ENV=dev.
+# Cheap variants of the production models to keep local iteration affordable.
+
+models:
+  claude-opus-4-7:
+    # Substitute Haiku 4.5 for dev — same provider, ~25x cheaper.
+    provider: anthropic
+    api_model_id: claude-haiku-4-5-20251001
+    cost_input_per_mtok: 0.80
+    cost_output_per_mtok: 4.00
+    grounding: web_search
+
+  claude-sonnet-4-6:
+    provider: anthropic
+    api_model_id: claude-haiku-4-5-20251001
+    cost_input_per_mtok: 0.80
+    cost_output_per_mtok: 4.00
+    grounding: web_search
+
+  gpt-5:
+    provider: openai
+    api_model_id: gpt-5-mini
+    cost_input_per_mtok: 0.30
+    cost_output_per_mtok: 1.20
+    grounding: web_search_preview
+
+  sonar-pro:
+    provider: perplexity
+    api_model_id: sonar
+    cost_input_per_mtok: 1.00
+    cost_output_per_mtok: 1.00
+    grounding: native
+
+  gemini-2.5-pro:
+    provider: google
+    api_model_id: gemini-2.5-flash
+    cost_input_per_mtok: 0.30
+    cost_output_per_mtok: 1.20
+    grounding: google_search

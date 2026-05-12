@@ -1,0 +1,60 @@
+# LLM client configuration. Per-provider model IDs, pricing, and grounding hints.
+# Prices in USD per million tokens. Source: provider documentation, May 2026.
+# Pricing is used by observe/costs.py for per-call tracking and pre-flight estimation.
+
+models:
+  claude-opus-4-7:
+    provider: anthropic
+    api_model_id: claude-opus-4-7
+    cost_input_per_mtok: 15.00
+    cost_output_per_mtok: 75.00
+    grounding: web_search
+
+  claude-sonnet-4-6:
+    provider: anthropic
+    api_model_id: claude-sonnet-4-6
+    cost_input_per_mtok: 3.00
+    cost_output_per_mtok: 15.00
+    grounding: web_search
+
+  gpt-5:
+    provider: openai
+    api_model_id: gpt-5
+    cost_input_per_mtok: 5.00
+    cost_output_per_mtok: 25.00
+    grounding: web_search_preview
+
+  gpt-5-mini:
+    provider: openai
+    api_model_id: gpt-5-mini
+    cost_input_per_mtok: 0.30
+    cost_output_per_mtok: 1.20
+    grounding: web_search_preview
+
+  sonar-pro:
+    provider: perplexity
+    api_model_id: sonar-pro
+    cost_input_per_mtok: 3.00
+    cost_output_per_mtok: 15.00
+    grounding: native  # Perplexity grounding is always-on
+
+  sonar:
+    provider: perplexity
+    api_model_id: sonar
+    cost_input_per_mtok: 1.00
+    cost_output_per_mtok: 1.00
+    grounding: native
+
+  gemini-2.5-pro:
+    provider: google
+    api_model_id: gemini-2.5-pro
+    cost_input_per_mtok: 2.50
+    cost_output_per_mtok: 10.00
+    grounding: google_search
+
+  gemini-2.5-flash:
+    provider: google
+    api_model_id: gemini-2.5-flash
+    cost_input_per_mtok: 0.30
+    cost_output_per_mtok: 1.20
+    grounding: google_search
