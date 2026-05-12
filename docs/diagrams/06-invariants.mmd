@@ -1,0 +1,17 @@
+%%{init: {'theme':'default'}}%%
+mindmap
+  root((10<br/>invariants))
+    Boundaries
+      1 · No business logic in cli.py
+      5 · All LLM calls via simulate/models/
+      6 · All persistence via SQLAlchemy ORM
+    Contracts
+      7 · All cross-module data is Pydantic
+      8 · All prompts externalized to .md
+    Hygiene
+      2 · No bare except: pass
+      3 · No mutable defaults · no import *
+      4 · All HTTP via utils/retry.py
+    Time & Path
+      9 · All paths are pathlib.Path
+      10 · All datetimes UTC · ISO 8601 · tz-aware

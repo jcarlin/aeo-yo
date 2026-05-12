@@ -1,0 +1,35 @@
+%%{init: {'theme':'default'}}%%
+stateDiagram-v2
+    [*] --> P0
+    P0: Phase 0 · Foundation ✓
+    P1: Phase 1 · Crawl + Orchestrator
+    P2: Phase 2 · Audit engine
+    P3: Phase 3 · LLM Simulation
+    P4: Phase 4 · Analysis
+    P5: Phase 5 · Competitive intel
+    P6: Phase 6 · Remediation + Diff
+    P7: Phase 7 · Reporting (PDF)
+    P8: Phase 8 · Batch + Replay + Ops
+    P9: Phase 9 · Verticals + DoD
+    P0 --> P1
+    P1 --> P2
+    P2 --> P3
+    P3 --> P4
+    P4 --> P5
+    P5 --> P6
+    P6 --> P7
+    P7 --> P8
+    P8 --> P9
+    P9 --> [*]
+    note right of P0
+      Shipped 2026-05-11
+      11 ORM tables · all Pydantic types
+      structlog · budget · Typer shell
+      92 tests · 91% coverage
+    end note
+    note right of P1
+      In progress
+      Crawl4AI · Playwright · platform registry
+      ground-truth extraction · checkpoint resume
+      Strict TDD from here forward
+    end note

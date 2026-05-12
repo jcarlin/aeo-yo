@@ -1,0 +1,26 @@
+%%{init: {'theme':'dark'}}%%
+graph LR
+    classDef prov fill:#0b1220,stroke:#20c8f0,color:#e6f7ff;
+    classDef norm fill:#0a2a1a,stroke:#20c878,color:#d6ffe8;
+    classDef unified fill:#241407,stroke:#ff6b35,color:#ffe4d1;
+
+    A[Anthropic SDK<br/>web_search_20250305]:::prov
+    O[OpenAI SDK<br/>web_search_preview]:::prov
+    P[Perplexity REST<br/>sonar / sonar-pro<br/>native grounding]:::prov
+    G[google-genai SDK<br/>google_search tool]:::prov
+
+    AC[anthropic.py]:::norm
+    OC[openai.py]:::norm
+    PC[perplexity.py]:::norm
+    GC[gemini.py]:::norm
+
+    BASE{{simulate/models/base.py<br/>ModelClient ABC}}:::unified
+    MR[(ModelResponse<br/>+ Citation list<br/>+ cost_usd<br/>+ latency_ms)]:::unified
+
+    A --> AC --> BASE
+    O --> OC --> BASE
+    P --> PC --> BASE
+    G --> GC --> BASE
+    BASE --> MR
+
+    R[runner.py<br/>tenacity retries<br/>auth-fail-fast<br/>pre-flight cost cap] --> BASE

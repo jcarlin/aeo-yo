@@ -1,0 +1,24 @@
+%%{init: {'theme':'default'}}%%
+gantt
+    title AEO Platform — phased delivery
+    dateFormat YYYY-MM-DD
+    axisFormat %b %d
+    todayMarker off
+
+    section Foundation
+    Phase 0 · skeleton + types + ORM        :done, p0, 2026-05-01, 2026-05-11
+
+    section Engine
+    Phase 1 · crawl + LangGraph + resume    :active, p1, 2026-05-12, 5d
+    Phase 2 · 10 checkers · 100-pt audit    :p2, after p1, 5d
+    Phase 3 · 4 LLM clients · query bank    :p3, after p2, 6d
+    Phase 4 · matcher · judge · hallucinations :p4, after p3, 5d
+    Phase 5 · competitor intel · leaderboard :p5, after p4, 3d
+
+    section Deliverables
+    Phase 6 · 6 remediation assets + diff   :p6, after p5, 5d
+    Phase 7 · 4 PDF report types            :p7, after p6, 4d
+
+    section Operations
+    Phase 8 · batch · replay · ops · prune  :p8, after p7, 4d
+    Phase 9 · 4 verticals · bank suggest · DoD :p9, after p8, 4d

@@ -1,0 +1,46 @@
+%%{init: {'theme':'default'}}%%
+flowchart TB
+    classDef type fill:#e8f4ff,stroke:#20c8f0,color:#02263a;
+    classDef table fill:#f4f0ff,stroke:#8c5cff,color:#2a1a4a;
+    classDef blob fill:#fff7e6,stroke:#ff6b35,color:#3a1f04;
+
+    subgraph "Pydantic contracts (in-memory, cross-module)"
+      direction LR
+      TY1[BusinessProfile]:::type
+      TY2[CrawlResult]:::type
+      TY3[AuditResult<br/>+ CheckResult + Finding]:::type
+      TY4[ModelResponse<br/>+ Citation]:::type
+      TY5[QueryAnalysis<br/>+ MatchResult]:::type
+      TY6[RemediationBundle<br/>+ Asset]:::type
+      TY7[ScoreDiff · SimulationDiff]:::type
+    end
+
+    subgraph "SQLite — 11 ORM tables"
+      direction LR
+      DB1[businesses]:::table
+      DB2[runs]:::table
+      DB3[crawls]:::table
+      DB4[audits]:::table
+      DB5[check_results]:::table
+      DB6[simulations<br/><i>ix_longitudinal</i>]:::table
+      DB7[analyses]:::table
+      DB8[competitor_mentions]:::table
+      DB9[hallucinations]:::table
+      DB10[assets]:::table
+      DB11[reports]:::table
+    end
+
+    subgraph "data/snapshots/&#123;run_id&#125;/ — disk blobs"
+      direction LR
+      BL1[crawl/ HTML + MD<br/>headers · timing]:::blob
+      BL2[simulations/&#123;model&#125;/<br/>&#123;query_hash&#125;.json]:::blob
+      BL3[analyses/<br/>judge outputs]:::blob
+    end
+
+    TY1 --> DB1
+    TY2 --> BL1 --> DB3
+    TY3 --> DB4 --> DB5
+    TY4 --> BL2 --> DB6
+    TY5 --> BL3 --> DB7 & DB8 & DB9
+    TY6 --> DB10
+    TY7 --> DB11

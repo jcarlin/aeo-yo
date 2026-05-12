@@ -1,0 +1,30 @@
+%%{init: {'theme':'dark','flowchart':{'curve':'basis'}}}%%
+graph TB
+    classDef rep fill:#0d1f3c,stroke:#c01818,color:#f4efe3;
+    classDef engine fill:#08090e,stroke:#20c8f0,color:#e6f7ff;
+    classDef artifact fill:#241407,stroke:#ff6b35,color:#ffe4d1;
+    classDef close fill:#1a0f2e,stroke:#8c5cff,color:#ece1ff;
+
+    A[Rep prospects a vertical x city<br/>plumbers · dentists · HVAC · legal]:::rep
+    B[Door-knock<br/>walks in with the PDF]:::rep
+
+    subgraph "What aeo did, the night before"
+      direction TB
+      C[aeo scan --url their-site.com<br/>--vertical plumbing --city Denver]:::engine
+      D[7-node DAG runs in ~minutes]:::engine
+      E[Audit · 32 of 100<br/>llms.txt missing · robots blocks GPTBot<br/>schema empty · NAP inconsistent]:::artifact
+      F[Simulation · 40 queries x 4 LLMs<br/>business surfaces in 3 of 160<br/>3 competitors dominate]:::artifact
+      G[Hallucinations · ChatGPT says<br/>your phone is 555-0000<br/>your hours are wrong]:::artifact
+      H[Remediation bundle<br/>llms.txt · robots.txt · AGENTS.md<br/>schema.json · sitemap.xml · DEPLOY.md]:::artifact
+      I[Diff PDF · before / after]:::artifact
+    end
+
+    J[Door-close offer<br/>$497 flat · 48h fix]:::close
+    K[Delivery · webmaster drops bundle<br/>aeo scan re-run · diff PDF]:::close
+    L[MPA close · $560–$2,625/mo retainer<br/>+ 1.5x for zip-code exclusivity]:::close
+
+    A --> B
+    B --> C --> D
+    D --> E & F & G & H & I
+    E & F & G --> J
+    J --> H --> K --> I --> L

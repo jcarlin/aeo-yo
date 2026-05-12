@@ -1,0 +1,36 @@
+%%{init: {'theme':'dark','flowchart':{'curve':'basis'}}}%%
+graph LR
+    classDef phase fill:#0b1220,stroke:#20c8f0,stroke-width:1.5px,color:#e6f7ff;
+    classDef done fill:#0a2a1a,stroke:#20c878,stroke-width:1.5px,color:#d6ffe8;
+    classDef next fill:#241407,stroke:#ff6b35,stroke-width:1.5px,color:#ffe4d1;
+    classDef persist fill:#1a0f2e,stroke:#8c5cff,stroke-width:1.5px,color:#ece1ff;
+
+    CLI([aeo CLI<br/>Typer]):::done
+    ORCH([Orchestrator<br/>LangGraph + SQLite checkpoint]):::done
+
+    subgraph Ingest
+      C[crawl<br/>Crawl4AI + Playwright<br/>JS vs no-JS diff]:::next
+    end
+    subgraph Score
+      A[audit<br/>10 checkers · 100 pts]:::phase
+    end
+    subgraph Measure
+      S[simulate<br/>4 LLMs · 40+ queries · grounded]:::phase
+      AN[analyze<br/>matcher + LLM-as-judge<br/>+ hallucinations]:::phase
+      I[intel<br/>competitor leaderboard]:::phase
+    end
+    subgraph Deliver
+      R[remediate<br/>6 assets + DEPLOY.md]:::phase
+      RP[report<br/>WeasyPrint PDF · 4 types]:::phase
+    end
+
+    DB[(SQLite<br/>11 tables)]:::persist
+    FS[(snapshots/<br/>per-run blobs)]:::persist
+
+    CLI --> ORCH
+    ORCH --> C --> A --> S --> AN --> I --> R --> RP
+    C -.snapshot.-> FS
+    S -.snapshot.-> FS
+    AN -.snapshot.-> FS
+    C & A & S & AN & I & R & RP -.row.-> DB
+    DB -.checkpoint.-> ORCH

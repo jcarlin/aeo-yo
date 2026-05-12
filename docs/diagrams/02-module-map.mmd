@@ -1,0 +1,42 @@
+%%{init: {'theme':'default'}}%%
+graph TB
+    classDef done fill:#d6ffe8,stroke:#20c878,stroke-width:2px,color:#0a2a1a;
+    classDef p1 fill:#fff7e6,stroke:#ff6b35,stroke-width:1px,stroke-dasharray: 4 3,color:#241407;
+    classDef p2 fill:#fff7e6,stroke:#ff6b35,stroke-width:1px,stroke-dasharray: 4 3,color:#241407;
+    classDef p3 fill:#fff7e6,stroke:#ff6b35,stroke-width:1px,stroke-dasharray: 4 3,color:#241407;
+    classDef later fill:#f4f0ff,stroke:#8c5cff,stroke-width:1px,stroke-dasharray: 4 3,color:#2a1a4a;
+
+    subgraph "src/aeo/ — Phase 0 foundation"
+      direction TB
+      CLI[cli.py · Typer shell]:::done
+      CFG[config.py · pydantic-settings]:::done
+      PATHS[paths.py · Path SSOT]:::done
+
+      subgraph types/
+        T1[business · crawl · audit<br/>simulate · analyze · remediate<br/>diff · workflow]:::done
+      end
+      subgraph persist/
+        P1[db.py · models.py · snapshots.py<br/>migrations/001_initial]:::done
+      end
+      subgraph observe/
+        O1[logging · costs · budget]:::done
+      end
+      subgraph utils/
+        U1[http · retry · text]:::done
+      end
+    end
+
+    subgraph "Phase 1+ — fills in"
+      direction TB
+      CRAWL["crawl/ · ingest · politeness<br/>platforms · ground_truth · antibot"]:::p1
+      ORCH["orchestrate/ · workflow · checkpoints"]:::p1
+      AUDIT["audit/ · 10 checkers + scoring"]:::p2
+      SIM["simulate/ · 4 model clients<br/>query_bank · runner · grounding"]:::p3
+      ANALYZE["analyze/ · matcher · judge<br/>hallucination · confidence"]:::later
+      INTEL["intel/ · competitors · leaderboard"]:::later
+      REM["remediate/ · 6 generators<br/>+ versioning"]:::later
+      DIFF["diff/ · score_diff · simulation_diff"]:::later
+      REPORT["report/ · render · sections · assets"]:::later
+    end
+
+    CLI --> CRAWL & AUDIT & SIM & ANALYZE & INTEL & REM & REPORT
