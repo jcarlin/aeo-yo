@@ -22,6 +22,9 @@ dependencies = [
   # Orchestration
   "langgraph>=0.2,<1.0",
   "langgraph-checkpoint-sqlite>=2.0,<3.0",
+  # langgraph-checkpoint-sqlite 2.0.x calls aiosqlite.Connection.is_alive(),
+  # which aiosqlite 0.21+ removed. Pin to <0.21 until upstream fixes it.
+  "aiosqlite>=0.20,<0.21",
   # Crawling
   "crawl4ai>=0.8.6,<1.0",
   "playwright>=1.45,<2.0",

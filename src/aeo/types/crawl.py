@@ -7,6 +7,7 @@ from typing import Any
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
+from aeo.crawl.antibot import AntiBotBlock
 from aeo.types.business import BusinessFacts
 
 
@@ -67,3 +68,5 @@ class CrawlResult(BaseModel):
     agents_md_content: str | None = None
     sitemap_xml_content: str | None = None
     agent_permissions_content: str | None = None
+    platform_id: str | None = None
+    antibot_block: AntiBotBlock | None = None

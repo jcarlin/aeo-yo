@@ -1,0 +1,130 @@
+# Per-platform crawl profiles. Phase 1 PRD §8.1.
+#
+# `signatures` drives detection. Order is significant: profiles listed
+# earlier are checked first. A profile matches when ANY of its `signatures`
+# (header, html_contains, meta_generator) hits.
+#
+# `requires_js`, `wait_for`, and anti-bot heuristics drive the production
+# Crawl4AI fetcher. `ground_truth_selectors` drives `ground_truth.py`.
+#
+# `raw_html` is a permissive fallback — it ONLY matches when the page is
+# clearly hand-rolled HTML (no recognized platform marker but still has a
+# basic <html> structure). It does NOT match anything-and-everything; the
+# `unregistered` case must still raise UnregisteredPlatformError.
+
+wordpress:
+  signatures:
+    meta_generator_prefix: ["WordPress"]
+    html_contains:
+      - "wp-content/"
+      - "wp-includes/"
+    header_server_contains: []
+  requires_js: false
+  wait_for: null
+  ground_truth_selectors:
+    phone_selectors: ["a[href^='tel:']", ".site-phone", ".phone"]
+    address_selectors: ["address", ".vcard", "address.vcard"]
+    hours_selectors: [".hours", ".business-hours"]
+    services_selectors: [".services li", "ul.services li"]
+
+wix:
+  signatures:
+    html_contains:
+      - "wix-bi-session"
+      - "static.wixstatic.com"
+      - "static.parastorage.com"
+      - "_wixCIDX"
+    meta_generator_prefix: []
+    header_server_contains: []
+  requires_js: true
+  wait_for: "#SITE_CONTAINER"
+  ground_truth_selectors:
+    phone_selectors: ["a[href^='tel:']", ".contact-info", "footer"]
+    address_selectors: [".contact-info", "footer"]
+    hours_selectors: [".contact-info", "footer"]
+    services_selectors: ["section ul li"]
+
+squarespace:
+  signatures:
+    html_contains:
+      - "Static.SQUARESPACE_CONTEXT"
+      - "static1.squarespace.com"
+      - "assets.squarespace.com"
+    meta_generator_prefix: []
+    header_server_contains: ["Squarespace"]
+  requires_js: false
+  wait_for: "#page"
+  ground_truth_selectors:
+    phone_selectors: ["a[href^='tel:']", ".contact"]
+    address_selectors: [".contact"]
+    hours_selectors: [".contact"]
+    services_selectors: ["main ul li"]
+
+webflow:
+  signatures:
+    meta_generator_prefix: ["Webflow"]
+    html_contains:
+      - "data-wf-page"
+      - "data-wf-site"
+      - "assets-global.website-files.com"
+    header_server_contains: []
+  requires_js: false
+  wait_for: ".page-wrapper"
+  ground_truth_selectors:
+    phone_selectors: [".contact", "main"]
+    address_selectors: [".contact", "main"]
+    hours_selectors: [".contact"]
+    services_selectors: ["main ul li"]
+
+duda:
+  signatures:
+    meta_generator_prefix: ["Duda"]
+    html_contains:
+      - "du-cdn.multiscreensite.com"
+      - "lirp.cdn-website.com"
+      - "dmsxx.cdn-website.com"
+      - "dmAPI"
+    header_server_contains: []
+  requires_js: false
+  wait_for: "#dm"
+  ground_truth_selectors:
+    phone_selectors: ["main"]
+    address_selectors: ["main"]
+    hours_selectors: ["main"]
+    services_selectors: ["main ul li"]
+
+react_spa:
+  signatures:
+    html_contains:
+      - "/_next/static/"
+      - "id=\"__next\""
+      - "/_next/static/chunks/"
+    meta_generator_prefix: []
+    header_server_contains: []
+  requires_js: true
+  wait_for: "#__next > *"
+  ground_truth_selectors:
+    phone_selectors: ["a[href^='tel:']", "main"]
+    address_selectors: ["main"]
+    hours_selectors: ["main"]
+    services_selectors: ["main ul li"]
+
+raw_html:
+  # Final permissive fallback; matches a hand-rolled page that has no
+  # platform fingerprint but DOES still look like a real site. To qualify
+  # the page must contain a tel: link AND <address> or canonical link AND
+  # have no obscure third-party CMS marker.
+  signatures:
+    html_contains: []
+    meta_generator_prefix: []
+    header_server_contains: []
+    fallback_requires:
+      tel_link: true
+      no_unknown_generator: true
+  requires_js: false
+  wait_for: null
+  ground_truth_selectors:
+    phone_selectors: ["a[href^='tel:']", "main"]
+    address_selectors: ["main"]
+    hours_selectors: ["main"]
+    services_selectors: ["main ul li"]

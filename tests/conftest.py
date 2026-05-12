@@ -14,6 +14,12 @@ from sqlalchemy.orm import Session
 os.environ.setdefault("AEO_ENV", "dev")
 os.environ.setdefault("VCR_RECORD_MODE", "none")
 
+# Pre-configure logging with the file sink disabled so tests don't leak a
+# FileHandler against the repo's data/logs directory.
+from aeo.observe.logging import configure_logging
+
+configure_logging(write_to_file=False)
+
 
 @pytest.fixture
 def repo_root() -> Path:

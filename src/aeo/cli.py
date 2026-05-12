@@ -8,6 +8,8 @@ documented CLI scaffolding, not module stubbing.
 
 from __future__ import annotations
 
+import asyncio
+
 import typer
 from rich.console import Console
 
@@ -63,11 +65,37 @@ def scan(
 @app.command()
 def crawl(
     url: str = typer.Option(..., "--url"),
+    vertical: str = typer.Option("unknown", "--vertical"),
+    city: str = typer.Option("unknown", "--city"),
+    state: str | None = typer.Option(None, "--state"),
     max_depth: int = typer.Option(3, "--max-depth"),
     max_pages: int = typer.Option(500, "--max-pages"),
 ) -> None:
     """Crawl a site and snapshot it to disk + DB."""
-    _not_yet(1, "aeo crawl")
+    from aeo.crawl.fetch import ProductionFetcher
+    from aeo.orchestrate.driver import run_crawl
+
+    fetcher = ProductionFetcher.default()
+    run_id, result = asyncio.run(
+        run_crawl(
+            url=url,
+            vertical=vertical,
+            city=city,
+            state=state,
+            fetcher=fetcher,
+            max_depth=max_depth,
+            max_pages=max_pages,
+        )
+    )
+    console.print(
+        f"[green]crawl complete[/green] run_id={run_id} "
+        f"platform={result.platform_id} pages={result.pages_succeeded}"
+    )
+    if result.antibot_block is not None:
+        console.print(
+            f"[yellow]antibot detected:[/yellow] {result.antibot_block.platform} "
+            f"({result.antibot_block.signal})"
+        )
 
 
 @app.command()
@@ -127,7 +155,17 @@ def batch(
 @app.command()
 def resume(run_id: str = typer.Option(..., "--run-id")) -> None:
     """Resume an interrupted workflow from its last successful checkpoint."""
-    _not_yet(1, "aeo resume")
+    from aeo.crawl.fetch import ProductionFetcher
+    from aeo.orchestrate.driver import resume_run
+
+    fetcher = ProductionFetcher.default()
+    result = asyncio.run(resume_run(run_id=run_id, fetcher=fetcher))
+    if result is None:
+        console.print(f"[yellow]no crawl result restored for run {run_id}[/yellow]")
+        raise typer.Exit(code=1)
+    console.print(
+        f"[green]resume complete[/green] run_id={run_id} pages={result.pages_succeeded}"
+    )
 
 
 @app.command()

@@ -1,0 +1,225 @@
+"""Crawl orchestrator.
+
+Coordinates: fetch (via injected `Fetcher`) → platform-detect → antibot →
+parse → ground-truth → snapshot. The fetcher abstraction lets production
+swap between Crawl4AI/Playwright (rendered) + httpx (no-JS) while tests use
+a deterministic FileFetcher reading from `tests/fixtures/sites/`.
+
+Per Open Decision #5: an unregistered platform refuses with
+UnregisteredPlatformError rather than silently degrading.
+"""
+
+from __future__ import annotations
+
+from collections import deque
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Protocol
+from urllib.parse import urljoin, urlparse
+
+from aeo.crawl import ground_truth, parse, snapshot
+from aeo.crawl.antibot import detect_antibot
+from aeo.crawl.platforms import detect_platform, load_profiles
+from aeo.crawl.politeness import RateLimiter, host_for, user_agent
+from aeo.observe.logging import get_logger
+from aeo.paths import run_crawl_dir
+from aeo.types.business import BusinessFacts
+from aeo.types.crawl import CrawlResult, PageSnapshot
+
+log = get_logger(__name__)
+
+
+@dataclass(slots=True)
+class RawFetch:
+    """The raw response from a fetcher."""
+
+    url: str
+    html: str
+    status_code: int
+    rendered: bool
+    fetch_duration_ms: int = 0
+    headers: dict[str, str] = field(default_factory=dict)
+
+
+class Fetcher(Protocol):
+    """Anything that can fetch a URL with or without JS rendering."""
+
+    async def fetch(self, url: str, *, render: bool) -> RawFetch | None: ...
+
+
+@dataclass(slots=True)
+class FileFetcher:
+    """Deterministic in-test fetcher reading HTML from fixture dirs."""
+
+    url_to_fixture_dir: dict[str, Path]
+
+    async def fetch(self, url: str, *, render: bool) -> RawFetch | None:
+        fixture_dir = self.url_to_fixture_dir.get(url)
+        if fixture_dir is None:
+            return None
+        path = fixture_dir / ("index.html" if render else "index.no_js.html")
+        if not path.exists():
+            path = fixture_dir / "index.html"
+        if not path.exists():
+            return None
+        return RawFetch(
+            url=url,
+            html=path.read_text(encoding="utf-8"),
+            status_code=200,
+            rendered=render,
+            fetch_duration_ms=1,
+            headers={"Server": "FileFetcher"},
+        )
+
+
+async def crawl_site(
+    *,
+    url: str,
+    run_id: str,
+    fetcher: Fetcher,
+    max_depth: int = 3,
+    max_pages: int = 500,
+    rate_limiter: RateLimiter | None = None,
+) -> CrawlResult:
+    """Crawl `url` and return a fully-populated CrawlResult.
+
+    On Cloudflare/antibot challenge: returns a CrawlResult with
+    `antibot_block` populated and zero pages — the audit checker handles it
+    as a finding rather than a crash (Risk R1 mitigation).
+    """
+    started_at = datetime.now(UTC)
+    domain = urlparse(url).netloc
+    crawl_dir = run_crawl_dir(run_id, domain)
+    limiter = rate_limiter or RateLimiter.from_settings()
+
+    # 1. Root fetch (rendered).
+    await limiter.acquire(host_for(url))
+    root = await fetcher.fetch(url, render=True)
+    if root is None:
+        raise RuntimeError(f"Fetcher returned no response for root URL {url!r}")
+
+    # 2. Antibot check on root response.
+    block = detect_antibot(html=root.html, status_code=root.status_code, headers=root.headers)
+    if block is not None:
+        log.warning("antibot_block_detected", url=url, platform=block.platform)
+        completed_at = datetime.now(UTC)
+        return CrawlResult(
+            run_id=run_id,
+            domain=domain,
+            pages=[],
+            no_js_pages={},
+            business_facts=BusinessFacts(),
+            snapshot_dir=crawl_dir,
+            crawl_duration_ms=int((completed_at - started_at).total_seconds() * 1000),
+            pages_attempted=1,
+            pages_succeeded=0,
+            started_at=started_at,
+            completed_at=completed_at,
+            antibot_block=block,
+        )
+
+    # 3. Platform detection — may raise UnregisteredPlatformError.
+    platform_id = detect_platform(html=root.html, headers=root.headers, url=url)
+    profile = load_profiles()[platform_id]
+
+    # 4. BFS over discovered internal links.
+    rendered_pages: list[PageSnapshot] = []
+    no_js_pages: dict[str, PageSnapshot] = {}
+    seen: set[str] = {url}
+    queue: deque[tuple[RawFetch, int]] = deque([(root, 0)])
+    pages_attempted = 0
+
+    while queue and len(rendered_pages) < max_pages:
+        raw, depth = queue.popleft()
+        pages_attempted += 1
+        page = await _persist_and_parse(raw=raw, crawl_dir=crawl_dir, domain=domain)
+        rendered_pages.append(page)
+
+        # Always also fetch no-JS for render-mode diff.
+        await limiter.acquire(host_for(raw.url))
+        no_js_raw = await fetcher.fetch(raw.url, render=False)
+        if no_js_raw is not None:
+            no_js_page = await _persist_and_parse(
+                raw=no_js_raw, crawl_dir=crawl_dir, domain=domain, variant="no_js"
+            )
+            no_js_pages[raw.url] = no_js_page
+
+        if depth < max_depth:
+            for link in page.links_internal:
+                absolute = urljoin(raw.url, link)
+                if absolute in seen:
+                    continue
+                seen.add(absolute)
+                if len(seen) > max_pages:
+                    break
+                await limiter.acquire(host_for(absolute))
+                child = await fetcher.fetch(absolute, render=True)
+                if child is not None:
+                    queue.append((child, depth + 1))
+
+    # 5. Ground truth from the rendered root page (profile-driven).
+    facts = ground_truth.extract_business_facts(html=root.html, profile=profile)
+
+    completed_at = datetime.now(UTC)
+    log.info(
+        "crawl_completed",
+        run_id=run_id,
+        domain=domain,
+        platform=platform_id,
+        pages_succeeded=len(rendered_pages),
+        ua=user_agent(),
+    )
+    return CrawlResult(
+        run_id=run_id,
+        domain=domain,
+        pages=rendered_pages,
+        no_js_pages=no_js_pages,
+        business_facts=facts,
+        snapshot_dir=crawl_dir,
+        crawl_duration_ms=int((completed_at - started_at).total_seconds() * 1000),
+        pages_attempted=pages_attempted,
+        pages_succeeded=len(rendered_pages),
+        started_at=started_at,
+        completed_at=completed_at,
+        platform_id=platform_id,
+    )
+
+
+async def _persist_and_parse(
+    *,
+    raw: RawFetch,
+    crawl_dir: Path,
+    domain: str,
+    variant: str = "rendered",
+) -> PageSnapshot:
+    """Write raw HTML+meta to disk and return a parsed PageSnapshot."""
+    sub_dir = crawl_dir if variant == "rendered" else crawl_dir / "no_js"
+    html_path, _meta_path = snapshot.write_page_blob(
+        crawl_dir=sub_dir,
+        url=raw.url,
+        html=raw.html,
+        meta={
+            "status_code": raw.status_code,
+            "fetch_duration_ms": raw.fetch_duration_ms,
+            "rendered": raw.rendered,
+            "headers": raw.headers,
+        },
+    )
+    return parse.parse_page(
+        url=raw.url,
+        html=raw.html,
+        base_domain=domain,
+        html_path=html_path,
+        status_code=raw.status_code,
+        fetch_duration_ms=raw.fetch_duration_ms,
+        rendered=raw.rendered,
+    )
+
+
+__all__ = [
+    "Fetcher",
+    "FileFetcher",
+    "RawFetch",
+    "crawl_site",
+]
