@@ -95,7 +95,9 @@ async def test_production_fetcher_dispatches_by_render_flag() -> None:
     rendered = await pf.fetch("https://x.example/", render=True)
     no_js = await pf.fetch("https://x.example/", render=False)
 
-    assert rendered is not None and rendered.html == "rendered"
-    assert no_js is not None and no_js.html == "no-js"
+    assert rendered is not None
+    assert rendered.html == "rendered"
+    assert no_js is not None
+    assert no_js.html == "no-js"
     assert rendered_calls == ["https://x.example/"]
     assert no_js_calls == ["https://x.example/"]

@@ -99,9 +99,40 @@ def crawl(
 
 
 @app.command()
-def audit(url: str = typer.Option(..., "--url")) -> None:
+def audit(
+    url: str = typer.Option(..., "--url"),
+    vertical: str = typer.Option("unknown", "--vertical"),
+    city: str = typer.Option("unknown", "--city"),
+    state: str | None = typer.Option(None, "--state"),
+    max_depth: int = typer.Option(2, "--max-depth"),
+    max_pages: int = typer.Option(50, "--max-pages"),
+) -> None:
     """Run AEO audit checkers against a crawled site."""
-    _not_yet(2, "aeo audit")
+    from aeo.crawl.fetch import ProductionFetcher
+    from aeo.orchestrate.driver import run_audit
+
+    fetcher = ProductionFetcher.default()
+    run_id, audit_result = asyncio.run(
+        run_audit(
+            url=url,
+            vertical=vertical,
+            city=city,
+            state=state,
+            fetcher=fetcher,
+            max_depth=max_depth,
+            max_pages=max_pages,
+        )
+    )
+    console.print(
+        f"[green]audit complete[/green] run_id={run_id} "
+        f"score={audit_result.score_total:.1f}/100 band={audit_result.band}"
+    )
+    for cr in audit_result.check_results:
+        status_color = {"pass": "green", "warn": "yellow", "fail": "red"}.get(cr.status, "white")
+        console.print(
+            f"  [{status_color}]{cr.status:<4}[/{status_color}] "
+            f"{cr.checker_id:<20} {cr.points_earned:>5.1f}/{cr.points_possible:.0f}"
+        )
 
 
 @app.command()

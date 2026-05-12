@@ -48,29 +48,70 @@ class Fetcher(Protocol):
     async def fetch(self, url: str, *, render: bool) -> RawFetch | None: ...
 
 
+AUX_FILE_BASENAMES: tuple[str, ...] = (
+    "robots.txt",
+    "llms.txt",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "sitemap.xml",
+    "agent-permissions.json",
+)
+
+
 @dataclass(slots=True)
 class FileFetcher:
-    """Deterministic in-test fetcher reading HTML from fixture dirs."""
+    """Deterministic in-test fetcher reading HTML from fixture dirs.
+
+    Also serves auxiliary text files (robots.txt, llms.txt, AGENTS.md,
+    sitemap.xml, agent-permissions.json) from the same fixture directory
+    when their URL path matches a known aux basename.
+    """
 
     url_to_fixture_dir: dict[str, Path]
 
     async def fetch(self, url: str, *, render: bool) -> RawFetch | None:
         fixture_dir = self.url_to_fixture_dir.get(url)
-        if fixture_dir is None:
-            return None
-        path = fixture_dir / ("index.html" if render else "index.no_js.html")
-        if not path.exists():
-            path = fixture_dir / "index.html"
-        if not path.exists():
-            return None
-        return RawFetch(
-            url=url,
-            html=path.read_text(encoding="utf-8"),
-            status_code=200,
-            rendered=render,
-            fetch_duration_ms=1,
-            headers={"Server": "FileFetcher"},
-        )
+        if fixture_dir is not None:
+            path = fixture_dir / ("index.html" if render else "index.no_js.html")
+            if not path.exists():
+                path = fixture_dir / "index.html"
+            if not path.exists():
+                return None
+            return RawFetch(
+                url=url,
+                html=path.read_text(encoding="utf-8"),
+                status_code=200,
+                rendered=render,
+                fetch_duration_ms=1,
+                headers={"Server": "FileFetcher"},
+            )
+        # Aux file lookup: strip the trailing aux basename and re-check the dict.
+        parsed = urlparse(url)
+        basename = parsed.path.lstrip("/")
+        if basename in AUX_FILE_BASENAMES:
+            base_url = f"{parsed.scheme}://{parsed.netloc}/"
+            aux_dir = self.url_to_fixture_dir.get(base_url)
+            if aux_dir is None:
+                return None
+            aux_path = aux_dir / basename
+            if aux_path.exists():
+                return RawFetch(
+                    url=url,
+                    html=aux_path.read_text(encoding="utf-8"),
+                    status_code=200,
+                    rendered=False,
+                    fetch_duration_ms=1,
+                    headers={"Server": "FileFetcher"},
+                )
+            return RawFetch(
+                url=url,
+                html="",
+                status_code=404,
+                rendered=False,
+                fetch_duration_ms=1,
+                headers={"Server": "FileFetcher"},
+            )
+        return None
 
 
 async def crawl_site(
@@ -161,6 +202,9 @@ async def crawl_site(
     # 5. Ground truth from the rendered root page (profile-driven).
     facts = ground_truth.extract_business_facts(html=root.html, profile=profile)
 
+    # 6. Auxiliary text files that the Phase 2 audit consumes.
+    aux = await _fetch_auxiliary_files(fetcher=fetcher, base_url=url, limiter=limiter)
+
     completed_at = datetime.now(UTC)
     log.info(
         "crawl_completed",
@@ -183,7 +227,35 @@ async def crawl_site(
         started_at=started_at,
         completed_at=completed_at,
         platform_id=platform_id,
+        robots_txt_content=aux["robots.txt"],
+        llms_txt_content=aux["llms.txt"],
+        agents_md_content=aux["AGENTS.md"] or aux["CLAUDE.md"],
+        sitemap_xml_content=aux["sitemap.xml"],
+        agent_permissions_content=aux["agent-permissions.json"],
     )
+
+
+async def _fetch_auxiliary_files(
+    *,
+    fetcher: Fetcher,
+    base_url: str,
+    limiter: RateLimiter,
+) -> dict[str, str | None]:
+    """Fetch the five audit-relevant aux files. Missing/404 → None.
+
+    Uses `render=False` because these are plain-text resources; no JS render
+    needed and the no-JS arm of a production fetcher (httpx) is cheaper.
+    """
+    aux: dict[str, str | None] = {}
+    for basename in AUX_FILE_BASENAMES:
+        aux_url = urljoin(base_url, basename)
+        await limiter.acquire(host_for(aux_url))
+        raw = await fetcher.fetch(aux_url, render=False)
+        if raw is None or raw.status_code >= 400 or not raw.html.strip():
+            aux[basename] = None
+        else:
+            aux[basename] = raw.html
+    return aux
 
 
 async def _persist_and_parse(

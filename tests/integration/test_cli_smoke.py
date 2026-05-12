@@ -27,14 +27,23 @@ def test_cli_version() -> None:
 
 
 def test_cli_subcommand_exits_with_phase_message() -> None:
-    """Subcommands declared before their phase exit cleanly with code 2.
+    """Subcommands declared before their owning phase exit cleanly with code 2.
 
-    `crawl` is now wired (Phase 1); `audit` still scaffolds to Phase 2.
+    `crawl` (Phase 1) and `audit` (Phase 2) are wired. `simulate` is the
+    earliest remaining stub.
     """
     runner = CliRunner()
-    result = runner.invoke(app, ["audit", "--url", "https://example.com"])
+    result = runner.invoke(app, ["simulate", "--domain", "example.com"])
     assert result.exit_code == 2
     assert "phase" in result.stdout.lower()
+
+
+def test_cli_audit_help_lists_phase2_options() -> None:
+    runner = CliRunner()
+    result = runner.invoke(app, ["audit", "--help"])
+    assert result.exit_code == 0
+    for flag in ("--url", "--vertical", "--city"):
+        assert flag in result.stdout
 
 
 def test_cli_crawl_help_lists_phase1_options() -> None:
