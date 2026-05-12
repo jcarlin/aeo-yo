@@ -9,13 +9,13 @@ other runs, malformed JSON, and events we don't care about all yield
 from __future__ import annotations
 
 import json
-from enum import Enum
+from enum import StrEnum
 from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict
 
 
-class Phase(str, Enum):
+class Phase(StrEnum):
     """A workflow phase shown in the UI's progress display."""
 
     CRAWL = "crawl"

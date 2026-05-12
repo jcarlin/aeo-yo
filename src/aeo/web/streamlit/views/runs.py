@@ -145,7 +145,7 @@ def _render_crawl_tab(crawl: CrawlRow | None) -> None:
         }
         for p in pages
     ]
-    st.dataframe(table, use_container_width=True, hide_index=True)
+    st.dataframe(table, width="stretch", hide_index=True)
     if manifest.get("antibot_block"):
         st.warning(f"Antibot signal detected: {manifest['antibot_block']}")
 
@@ -168,7 +168,7 @@ def _render_audit_tab(audit: AuditRow | None, checks: list[CheckResultRow]) -> N
         }
         for cr in checks
     ]
-    st.dataframe(rows, use_container_width=True, hide_index=True)
+    st.dataframe(rows, width="stretch", hide_index=True)
 
     for cr in checks:
         findings = cr.findings_json or []
@@ -214,11 +214,16 @@ def _render_simulate_tab(run_id: str, sims: list[SimulationRow]) -> None:
         }
         for s in sims
     ]
-    st.dataframe(rows, use_container_width=True, hide_index=True)
+    st.dataframe(rows, width="stretch", hide_index=True)
 
     with st.expander("Inspect a single response"):
         idx = st.number_input(
-            "Row index", min_value=0, max_value=len(sims) - 1, value=0, step=1, key="sim_inspect_idx"
+            "Row index",
+            min_value=0,
+            max_value=len(sims) - 1,
+            value=0,
+            step=1,
+            key="sim_inspect_idx",
         )
         chosen = sims[int(idx)]
         st.write(f"**Query**: {chosen.query}")
@@ -228,7 +233,7 @@ def _render_simulate_tab(run_id: str, sims: list[SimulationRow]) -> None:
         st.write(chosen.response_text)
         if chosen.citations_json:
             st.markdown("**Citations**")
-            st.dataframe(chosen.citations_json, use_container_width=True, hide_index=True)
+            st.dataframe(chosen.citations_json, width="stretch", hide_index=True)
 
 
 def _render_errors_tab(run: RunRow) -> None:
@@ -263,11 +268,7 @@ def _list_run_summaries() -> list[dict[str, Any]]:
         for run in runs:
             crawl = session.query(CrawlRow).filter(CrawlRow.run_id == run.id).first()
             audit = session.query(AuditRow).filter(AuditRow.run_id == run.id).first()
-            sim_count = (
-                session.query(SimulationRow)
-                .filter(SimulationRow.run_id == run.id)
-                .count()
-            )
+            sim_count = session.query(SimulationRow).filter(SimulationRow.run_id == run.id).count()
             biz: BusinessRow = run.business
             summaries.append(
                 {

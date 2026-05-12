@@ -11,7 +11,7 @@ testable in isolation.
 from __future__ import annotations
 
 import asyncio
-from collections.abc import Awaitable, Callable
+from collections.abc import Callable, Coroutine
 from threading import Thread
 from typing import Any
 
@@ -33,7 +33,7 @@ class WorkerResult(BaseModel):
 
 def run_in_worker_thread(
     *,
-    coro_factory: Callable[[], Awaitable[Any]],
+    coro_factory: Callable[[], Coroutine[Any, Any, Any]],
     results: dict[str, WorkerResult],
     key: str,
 ) -> Thread:
@@ -46,7 +46,7 @@ def run_in_worker_thread(
 
     def _runner() -> None:
         try:
-            value = asyncio.run(coro_factory())
+            value: Any = asyncio.run(coro_factory())
             results[key] = WorkerResult(value=value)
         except BaseException as exc:  # noqa: BLE001 — captured for the UI to display
             results[key] = WorkerResult(error=f"{type(exc).__name__}: {exc}")

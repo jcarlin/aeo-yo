@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help bootstrap test lint typecheck check clean migrate live-record gitleaks
+.PHONY: help bootstrap test lint typecheck check clean migrate live-record gitleaks ui ui-seed ui-clean
 
 help: ## Show available targets
 	@awk 'BEGIN {FS = ":.*?## "} /^[a-zA-Z_-]+:.*?## / {printf "  %-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -53,3 +53,15 @@ live-record: ## Refresh VCR cassettes with LIVE API calls (cost-gated)
 	fi
 	@echo "Recording VCR cassettes against live APIs. Costs apply."
 	VCR_RECORD_MODE=new_episodes uv run pytest -m live -v
+
+# -------- Local Streamlit UI (single-process: server + browser client) --------
+
+ui: ## Launch local Streamlit UI — single command, opens browser automatically
+	@echo "Starting AEO local UI. Browser opens at http://localhost:8501"
+	AEO_ENV=dev uv run streamlit run src/aeo/web/streamlit/app.py
+
+ui-seed: ## Seed the local DB with one example audit (so the UI has content)
+	AEO_ENV=dev uv run aeo audit --url https://example-plumber.com --vertical plumbing --city Austin
+
+ui-clean: ## Wipe the local data dir (DB + snapshots + logs + checkpoints)
+	rm -rf ./data/aeo.db ./data/snapshots ./data/logs ./data/checkpoints

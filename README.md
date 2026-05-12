@@ -158,6 +158,30 @@ uv run aeo resume --run-id <run_id>
 
 LangGraph's SQLite checkpointer restarts from the last successful node. Useful if a long crawl was killed mid-pipeline.
 
+## Local UI (Streamlit)
+
+A single-process Streamlit app at `src/aeo/web/streamlit/` for browsing past runs and triggering new ones interactively. Single command starts both the backend and the browser client:
+
+```bash
+uv sync --extra ui        # one-time: install streamlit
+make ui                    # opens http://localhost:8501 in your browser
+make ui-seed               # optional: run a quick audit so the UI has data to show
+make ui-clean              # destructive: wipe data/aeo.db + snapshots + logs + checkpoints
+```
+
+Four pages, accessible via the sidebar:
+
+| Page | What it does |
+|---|---|
+| **All Runs** | Lists every persisted run; click into a run to drill down through Crawl / Audit / Simulate / Errors sub-tabs. |
+| **Run Pipeline** | Three trigger cards (crawl / audit / simulate) backed by `aeo.orchestrate.driver`. Long ops run in a daemon thread; live progress polled from the structured log. |
+| **Resume** | Lists runs that started but never produced an `AuditRow` and still have a LangGraph checkpoint on disk. One-click resume. |
+| **Models & Costs** | Read-only view of `config/models.yaml` plus a cost calculator (N queries × M models, defaults match `estimate_simple`). |
+
+### API key entry
+
+If `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` / `PERPLEXITY_API_KEY` / `GOOGLE_API_KEY` aren't set in your shell when you run `make ui`, a sidebar form lets you paste them in. Keys are written straight to `os.environ` in the running process and picked up by the next simulate call — no persistence to disk, no display of saved values anywhere in the UI, and Streamlit's "show password" toggle is suppressed via CSS. Restart Streamlit to clear.
+
 ## Secret scanning
 
 [gitleaks](https://github.com/gitleaks/gitleaks) runs on every commit via pre-commit and scans staged changes against the default ruleset plus the project allowlists in [`.gitleaks.toml`](.gitleaks.toml). Manual scans:

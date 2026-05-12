@@ -8,9 +8,8 @@ run.
 
 from __future__ import annotations
 
-import asyncio
 import uuid
-from collections.abc import Awaitable, Callable
+from collections.abc import Callable, Coroutine
 from typing import Any
 
 import streamlit as st
@@ -150,13 +149,13 @@ def _simulate_card() -> None:
         # estimate_simple's avg token counts.
         rough = estimate_simulate_cost(query_count=20, model_specs=chosen_specs)
         st.info(
-            f"~20 queries × {len(chosen_specs)} models ≈ "
+            f"~20 queries x {len(chosen_specs)} models = "
             f"${rough.total_usd:.4f} total. Run with `dry_run=True` for an "
             f"exact pre-flight from the actual query bank."
         )
         st.dataframe(
             [{"model": mid, "projected_usd": float(cost)} for mid, cost in rough.per_model.items()],
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
         return
@@ -176,7 +175,7 @@ def _simulate_card() -> None:
     _spawn("simulate", _coro)
 
 
-def _spawn(kind: str, coro_factory: Callable[[], Awaitable[Any]]) -> None:
+def _spawn(kind: str, coro_factory: Callable[[], Coroutine[Any, Any, Any]]) -> None:
     """Hand a coro factory to a background thread and remember the run_id."""
     run_id = uuid.uuid4().hex
     st.query_params["run_id"] = run_id
@@ -206,8 +205,8 @@ def _render_progress_fragment(run_id: str) -> None:
         _render_completion(run_id, results[run_id])
         return
 
-    statuses: dict[Phase, str] = {p: "pending" for p in Phase}
-    details: dict[Phase, str] = {p: "" for p in Phase}
+    statuses: dict[Phase, str] = dict.fromkeys(Phase, "pending")
+    details: dict[Phase, str] = dict.fromkeys(Phase, "")
     log_path = todays_log_path()
     if log_path.exists():
         parser = LogTailParser(run_id=run_id)
