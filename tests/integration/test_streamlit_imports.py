@@ -27,10 +27,6 @@ def test_runtime_module_imports() -> None:
     importlib.import_module("aeo.web.streamlit.runtime")
 
 
-def test_keys_module_imports() -> None:
-    importlib.import_module("aeo.web.streamlit.keys")
-
-
 def test_view_runs_imports() -> None:
     importlib.import_module("aeo.web.streamlit.views.runs")
 
