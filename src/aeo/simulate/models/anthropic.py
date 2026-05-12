@@ -67,19 +67,21 @@ class AnthropicClient(ModelClient):
             raise ProviderAuthError(
                 provider="anthropic", status_code=401, detail="missing ANTHROPIC_API_KEY"
             )
-        client = anthropic.AsyncAnthropic(api_key=secret.get_secret_value())
         kwargs = grounding_kwargs(self.spec)
 
         started = time.perf_counter()
-        try:
-            response = await client.messages.create(
-                model=self.spec.api_model_id,
-                max_tokens=2048,
-                messages=[{"role": "user", "content": query.text}],
-                **kwargs,
-            )
-        except anthropic.AuthenticationError as e:
-            raise ProviderAuthError(provider="anthropic", status_code=401, detail=str(e)) from e
+        async with anthropic.AsyncAnthropic(api_key=secret.get_secret_value()) as client:
+            try:
+                response = await client.messages.create(
+                    model=self.spec.api_model_id,
+                    max_tokens=2048,
+                    messages=[{"role": "user", "content": query.text}],
+                    **kwargs,
+                )
+            except anthropic.AuthenticationError as e:
+                raise ProviderAuthError(
+                    provider="anthropic", status_code=401, detail=str(e)
+                ) from e
         latency_ms = int((time.perf_counter() - started) * 1000)
 
         raw = response.model_dump()

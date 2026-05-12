@@ -77,25 +77,25 @@ class JudgeClient:
             raise ProviderAuthError(
                 provider="anthropic", status_code=401, detail="missing ANTHROPIC_API_KEY"
             )
-        client = anthropic.AsyncAnthropic(api_key=secret.get_secret_value())
-        try:
-            response = await client.messages.create(
-                model=self.spec.api_model_id,
-                max_tokens=4096,
-                tools=[
-                    {
-                        "name": _TOOL_NAME,
-                        "description": "Emit the structured analysis verdict.",
-                        "input_schema": _judge_input_schema(),
-                    }
-                ],
-                tool_choice={"type": "tool", "name": _TOOL_NAME},
-                messages=[{"role": "user", "content": prompt}],
-            )
-        except anthropic.AuthenticationError as e:
-            raise ProviderAuthError(
-                provider="anthropic", status_code=401, detail=str(e)
-            ) from e
+        async with anthropic.AsyncAnthropic(api_key=secret.get_secret_value()) as client:
+            try:
+                response = await client.messages.create(
+                    model=self.spec.api_model_id,
+                    max_tokens=4096,
+                    tools=[
+                        {
+                            "name": _TOOL_NAME,
+                            "description": "Emit the structured analysis verdict.",
+                            "input_schema": _judge_input_schema(),
+                        }
+                    ],
+                    tool_choice={"type": "tool", "name": _TOOL_NAME},
+                    messages=[{"role": "user", "content": prompt}],
+                )
+            except anthropic.AuthenticationError as e:
+                raise ProviderAuthError(
+                    provider="anthropic", status_code=401, detail=str(e)
+                ) from e
 
         tool_block = self._find_tool_block(response)
         if tool_block is None:

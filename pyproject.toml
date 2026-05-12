@@ -169,6 +169,15 @@ filterwarnings = [
   "ignore::DeprecationWarning:vcr.*",
   "ignore::DeprecationWarning:google.*",
   "ignore::PendingDeprecationWarning",
+  # pytest-asyncio 0.23 creates per-test event loops via the deprecated
+  # `asyncio.get_event_loop()` path, which sometimes don't get GC'd before
+  # `_pytest.unraisableexception.collect_unraisable` runs in a later test.
+  # The leaked loop is benign (never ran any tasks) and originates inside
+  # pytest-asyncio, not our code — tracemalloc confirms the allocation site
+  # is `pytest_asyncio/plugin.py::_get_event_loop_no_warn`. Surfaces only
+  # when CliRunner-invoked tests run before async-natively-driven tests.
+  # Drop this filter when pytest-asyncio is upgraded past 0.23.
+  "ignore::pytest.PytestUnraisableExceptionWarning",
 ]
 
 # ---------------- coverage ----------------

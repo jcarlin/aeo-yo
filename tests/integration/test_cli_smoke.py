@@ -29,11 +29,11 @@ def test_cli_version() -> None:
 def test_cli_subcommand_exits_with_phase_message() -> None:
     """Subcommands declared before their owning phase exit cleanly with code 2.
 
-    `crawl` (Phase 1), `audit` (Phase 2), and `simulate` (Phase 3) are wired.
-    `analyze` is the earliest remaining stub.
+    `crawl` (Phase 1), `audit` (Phase 2), `simulate` (Phase 3), and `analyze`
+    (Phase 4) are wired. `remediate` is the earliest remaining stub (Phase 6).
     """
     runner = CliRunner()
-    result = runner.invoke(app, ["analyze", "--run-id", "abc"])
+    result = runner.invoke(app, ["remediate", "--domain", "example.com"])
     assert result.exit_code == 2
     assert "phase" in result.stdout.lower()
 

@@ -59,6 +59,20 @@ def _stub_anthropic_response(tool_input: dict, input_tokens: int, output_tokens:
     return message
 
 
+def _async_ctx_client(mock_client: MagicMock) -> MagicMock:
+    """Wrap `mock_client` so `async with anthropic.AsyncAnthropic(...) as c` works.
+
+    MagicMock auto-attrs don't implement the async context-manager protocol —
+    we have to wire __aenter__ (returns the inner client) and __aexit__
+    (no-op coroutine) manually. AsyncMock returns coroutines from these,
+    which is exactly what `async with` expects.
+    """
+    wrapper = MagicMock()
+    wrapper.__aenter__ = AsyncMock(return_value=mock_client)
+    wrapper.__aexit__ = AsyncMock(return_value=None)
+    return wrapper
+
+
 @pytest.fixture
 def patched_anthropic(monkeypatch: pytest.MonkeyPatch) -> AsyncMock:
     """Replace `anthropic.AsyncAnthropic` so no real HTTP fires."""
@@ -70,7 +84,7 @@ def patched_anthropic(monkeypatch: pytest.MonkeyPatch) -> AsyncMock:
     mock_client.messages = mock_messages
 
     def _factory(api_key: str) -> MagicMock:
-        return mock_client
+        return _async_ctx_client(mock_client)
 
     monkeypatch.setattr("aeo.simulate.models.judge.anthropic.AsyncAnthropic", _factory)
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key-not-used")
@@ -119,7 +133,8 @@ async def test_judge_raises_when_no_tool_use_block(monkeypatch: pytest.MonkeyPat
     mock_client = MagicMock()
     mock_client.messages.create = AsyncMock(return_value=message)
     monkeypatch.setattr(
-        "aeo.simulate.models.judge.anthropic.AsyncAnthropic", lambda api_key: mock_client
+        "aeo.simulate.models.judge.anthropic.AsyncAnthropic",
+        lambda api_key: _async_ctx_client(mock_client),
     )
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
 
