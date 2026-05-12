@@ -7,6 +7,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+ConfidenceBand = Literal["low", "medium", "high"]
+
 CitationType = Literal[
     "source_link",
     "named_in_prose",
@@ -72,3 +74,34 @@ class QueryAnalysis(BaseModel):
     judge_reasoning: str = ""
     judge_model: str
     judge_cost_usd: Decimal = Decimal("0")
+
+
+class QueryConfidence(BaseModel):
+    """Cross-model agreement summary for one query within a run.
+
+    Computed on-read from `AnalysisRow ↔ SimulationRow`. No materialized table
+    — Phase 5 may revisit this once leaderboard latency demands it.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    query_hash: str
+    business_id: int
+    n_models: int = Field(ge=1)
+    n_appeared: int = Field(ge=0)
+    agreement: float = Field(ge=0.0, le=1.0)
+    confidence: ConfidenceBand
+    disagreement_flag: bool
+
+
+class AnalyzeResult(BaseModel):
+    """Outcome of one analyze run, returned by `run_analyze`."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    run_id: str
+    analyses: list[QueryAnalysis] = Field(default_factory=list)
+    judge_cost_usd: Decimal = Decimal("0")
+    n_judged: int = 0
+    n_heuristic_only: int = 0
+    errors: list[str] = Field(default_factory=list)
