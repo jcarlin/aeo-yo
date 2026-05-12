@@ -1,0 +1,313 @@
+"""All Runs page: list every persisted run + drill-down detail.
+
+Read-only over the SQLite DB. No trigger logic lives here — that belongs
+to `views/trigger.py`. Drill-down splits the run into four sub-tabs:
+Crawl / Audit / Simulate / Errors.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+import streamlit as st
+from sqlalchemy.orm import joinedload
+
+from aeo.persist.db import get_session
+from aeo.persist.models import (
+    AuditRow,
+    BusinessRow,
+    CheckResultRow,
+    CrawlRow,
+    RunRow,
+    SimulationRow,
+)
+
+
+def render() -> None:
+    """Entry point: list view, plus drill-down for `?run_id=...`."""
+    st.header("All Runs")
+    selected = st.query_params.get("run_id")
+    if selected:
+        _render_back_link()
+        _render_run_detail(selected)
+        return
+    _render_run_list()
+
+
+def _render_back_link() -> None:
+    if st.button("← Back to all runs", key="back_to_list"):
+        st.query_params.pop("run_id", None)
+        st.rerun()
+
+
+def _render_run_list() -> None:
+    rows = _list_run_summaries()
+    if not rows:
+        st.info(
+            "No runs yet. Use the **Run Pipeline** tab to trigger one, "
+            "or run `make ui-seed` for a quick example."
+        )
+        return
+
+    st.write(f"{len(rows)} run(s)")
+    for r in rows:
+        status_icon = _status_icon(r)
+        score_str = f"{r['score']:.0f}" if r["score"] is not None else "—"
+        cost_str = f"${r['cost_usd']:.4f}" if r["cost_usd"] else "—"
+        cols = st.columns([3, 1, 1.5, 1, 1, 1, 1])
+        cols[0].write(f"**{r['domain']}**")
+        cols[1].write(r["vertical"] or "—")
+        cols[2].write(r["started_at"].strftime("%Y-%m-%d %H:%M") if r["started_at"] else "—")
+        cols[3].write(f"{status_icon} {r['status']}")
+        cols[4].write(score_str)
+        cols[5].write(str(r["sim_count"]))
+        cols[6].write(cost_str)
+        if st.button("Inspect", key=f"inspect_{r['run_id']}"):
+            st.query_params["run_id"] = r["run_id"]
+            st.rerun()
+
+
+def _render_run_detail(run_id: str) -> None:
+    with get_session() as session:
+        run = (
+            session.query(RunRow)
+            .options(joinedload(RunRow.business))
+            .filter(RunRow.id == run_id)
+            .one_or_none()
+        )
+        if run is None:
+            st.error(f"Run `{run_id}` not found.")
+            return
+        biz = run.business
+        crawl = session.query(CrawlRow).filter(CrawlRow.run_id == run_id).one_or_none()
+        audit = session.query(AuditRow).filter(AuditRow.run_id == run_id).one_or_none()
+        checks: list[CheckResultRow] = (
+            session.query(CheckResultRow).filter(CheckResultRow.audit_id == audit.id).all()
+            if audit is not None
+            else []
+        )
+        sims: list[SimulationRow] = (
+            session.query(SimulationRow)
+            .filter(SimulationRow.run_id == run_id)
+            .order_by(SimulationRow.run_at.asc())
+            .all()
+        )
+
+        st.subheader(f"{biz.domain} — {biz.vertical or 'unknown'}")
+        st.caption(
+            f"run_id `{run_id}` · started {run.started_at:%Y-%m-%d %H:%M UTC} · "
+            f"cost ${run.cost_total_usd}"
+        )
+
+        crawl_tab, audit_tab, simulate_tab, errors_tab = st.tabs(
+            ["Crawl", "Audit", "Simulate", "Errors / Raw"]
+        )
+        with crawl_tab:
+            _render_crawl_tab(crawl)
+        with audit_tab:
+            _render_audit_tab(audit, checks)
+        with simulate_tab:
+            _render_simulate_tab(run_id, sims)
+        with errors_tab:
+            _render_errors_tab(run)
+
+
+def _render_crawl_tab(crawl: CrawlRow | None) -> None:
+    if crawl is None:
+        st.info("No crawl recorded for this run.")
+        return
+    meta = crawl.metadata_json or {}
+    col_a, col_b, col_c = st.columns(3)
+    col_a.metric("Pages crawled", crawl.pages_crawled)
+    col_b.metric("Duration (ms)", crawl.crawl_duration_ms)
+    col_c.metric("Pages attempted", meta.get("pages_attempted", "—"))
+    if "business_facts" in meta:
+        with st.expander("Business facts (ground truth)"):
+            st.json(meta["business_facts"])
+
+    manifest = _try_load_manifest(crawl.snapshot_path)
+    if manifest is None:
+        st.caption(f"snapshot dir: `{crawl.snapshot_path}` (manifest not on disk)")
+        return
+    st.caption(f"snapshot dir: `{crawl.snapshot_path}`")
+    pages = manifest.get("pages", [])
+    if not pages:
+        return
+    table = [
+        {
+            "url": p.get("url"),
+            "title": p.get("title"),
+            "status_code": p.get("status_code"),
+            "rendered": p.get("rendered"),
+            "token_count": p.get("token_count"),
+        }
+        for p in pages
+    ]
+    st.dataframe(table, use_container_width=True, hide_index=True)
+    if manifest.get("antibot_block"):
+        st.warning(f"Antibot signal detected: {manifest['antibot_block']}")
+
+
+def _render_audit_tab(audit: AuditRow | None, checks: list[CheckResultRow]) -> None:
+    if audit is None:
+        st.info("No audit recorded for this run yet.")
+        return
+    col_a, col_b = st.columns(2)
+    col_a.metric("Score", f"{audit.score_total:.1f} / {audit.score_max:.0f}")
+    col_b.metric("Band", audit.band)
+    st.caption(f"completed {audit.completed_at:%Y-%m-%d %H:%M UTC}")
+
+    rows = [
+        {
+            "checker_id": cr.checker_id,
+            "status": cr.status,
+            "points": f"{cr.points_earned:.0f}/{cr.points_possible:.0f}",
+            "findings": len(cr.findings_json or []),
+        }
+        for cr in checks
+    ]
+    st.dataframe(rows, use_container_width=True, hide_index=True)
+
+    for cr in checks:
+        findings = cr.findings_json or []
+        if not findings:
+            continue
+        with st.expander(f"{cr.checker_id} — {len(findings)} finding(s)"):
+            for f in findings:
+                severity = f.get("severity", "info")
+                emoji = {"info": ":information_source:", "warn": ":warning:", "error": ":x:"}.get(
+                    severity, ":pushpin:"
+                )
+                st.write(f"{emoji} **{f.get('message', '')}**")
+                if f.get("location"):
+                    st.caption(f.get("location"))
+                if f.get("remediation_hint"):
+                    st.caption(f"_Fix_: {f.get('remediation_hint')}")
+
+
+def _render_simulate_tab(run_id: str, sims: list[SimulationRow]) -> None:
+    if not sims:
+        st.info("No simulations yet for this run.")
+        if st.button("Trigger simulate for this run →", key="goto_sim"):
+            st.query_params["page"] = "trigger"
+            st.query_params["prefill_run"] = run_id
+            st.rerun()
+        return
+    grounded_count = sum(1 for s in sims if s.grounded)
+    col_a, col_b, col_c = st.columns(3)
+    col_a.metric("Simulations", len(sims))
+    col_b.metric("Grounded %", f"{(grounded_count / len(sims) * 100):.0f}")
+    col_c.metric("Models", len({s.model_id for s in sims}))
+
+    rows = [
+        {
+            "query": s.query[:60] + ("…" if len(s.query) > 60 else ""),
+            "model": s.model_id,
+            "citations": len(s.citations_json or []),
+            "tokens_in": s.input_tokens,
+            "tokens_out": s.output_tokens,
+            "cost_usd": float(s.cost_usd),
+            "latency_ms": s.latency_ms,
+            "grounded": s.grounded,
+        }
+        for s in sims
+    ]
+    st.dataframe(rows, use_container_width=True, hide_index=True)
+
+    with st.expander("Inspect a single response"):
+        idx = st.number_input(
+            "Row index", min_value=0, max_value=len(sims) - 1, value=0, step=1, key="sim_inspect_idx"
+        )
+        chosen = sims[int(idx)]
+        st.write(f"**Query**: {chosen.query}")
+        st.write(f"**Model**: {chosen.model_id} ({chosen.provider})")
+        st.write(f"**Cost**: ${chosen.cost_usd} · **Latency**: {chosen.latency_ms} ms")
+        st.markdown("---")
+        st.write(chosen.response_text)
+        if chosen.citations_json:
+            st.markdown("**Citations**")
+            st.dataframe(chosen.citations_json, use_container_width=True, hide_index=True)
+
+
+def _render_errors_tab(run: RunRow) -> None:
+    if run.errors_json:
+        st.error(f"{len(run.errors_json)} error(s) recorded")
+        st.json(run.errors_json)
+    else:
+        st.success("No errors recorded for this run.")
+    with st.expander("Run config snapshot"):
+        st.json(run.config_snapshot_json or {})
+
+
+def _status_icon(row: dict[str, Any]) -> str:
+    if row["audit_id"] is not None:
+        return ":white_check_mark:"
+    if row["crawl_id"] is not None:
+        return ":hourglass_flowing_sand:"
+    return ":heavy_minus_sign:"
+
+
+def _list_run_summaries() -> list[dict[str, Any]]:
+    """Build the All-Runs table rows in one DB session."""
+    with get_session() as session:
+        runs = (
+            session.query(RunRow)
+            .options(joinedload(RunRow.business))
+            .order_by(RunRow.started_at.desc())
+            .limit(200)
+            .all()
+        )
+        summaries: list[dict[str, Any]] = []
+        for run in runs:
+            crawl = session.query(CrawlRow).filter(CrawlRow.run_id == run.id).first()
+            audit = session.query(AuditRow).filter(AuditRow.run_id == run.id).first()
+            sim_count = (
+                session.query(SimulationRow)
+                .filter(SimulationRow.run_id == run.id)
+                .count()
+            )
+            biz: BusinessRow = run.business
+            summaries.append(
+                {
+                    "run_id": run.id,
+                    "domain": biz.domain,
+                    "vertical": biz.vertical,
+                    "started_at": run.started_at,
+                    "status": _status_label(run, audit, crawl),
+                    "score": audit.score_total if audit is not None else None,
+                    "sim_count": sim_count,
+                    "cost_usd": float(run.cost_total_usd or 0),
+                    "audit_id": audit.id if audit is not None else None,
+                    "crawl_id": crawl.id if crawl is not None else None,
+                }
+            )
+        return summaries
+
+
+def _status_label(run: RunRow, audit: AuditRow | None, crawl: CrawlRow | None) -> str:
+    if run.errors_json:
+        return "errored"
+    if audit is not None:
+        return "audit done"
+    if crawl is not None:
+        return "crawl only"
+    return "pending"
+
+
+def _try_load_manifest(snapshot_path: str | None) -> dict[str, Any] | None:
+    if not snapshot_path:
+        return None
+    path = Path(snapshot_path) / "manifest.json"
+    if not path.exists():
+        return None
+    try:
+        with path.open(encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, json.JSONDecodeError):
+        return None
+    return data if isinstance(data, dict) else None
+
+
+__all__ = ["render"]

@@ -122,12 +122,75 @@ def audit(
 
 @app.command()
 def simulate(
-    domain: str = typer.Option(..., "--domain"),
-    queries: int = typer.Option(50, "--queries"),
+    url: str | None = typer.Option(None, "--url", help="Run full DAG (crawl + audit + simulate)."),
+    domain: str | None = typer.Option(
+        None, "--domain", help="Use most-recent cached crawl for this domain."
+    ),
+    vertical: str = typer.Option("unknown", "--vertical"),
+    city: str = typer.Option("unknown", "--city"),
+    state: str | None = typer.Option(None, "--state"),
+    neighborhood: str | None = typer.Option(None, "--neighborhood"),
+    models: str | None = typer.Option(
+        None,
+        "--models",
+        help="Comma-separated model IDs (defaults to settings.simulate.default_models).",
+    ),
     dry_run: bool = typer.Option(False, "--dry-run"),
+    yes: bool = typer.Option(False, "--yes", help="Skip the budget-prompt confirmation."),
+    force: bool = typer.Option(False, "--force", help="Override budget caps."),
+    max_depth: int = typer.Option(2, "--max-depth"),
+    max_pages: int = typer.Option(50, "--max-pages"),
 ) -> None:
     """Run LLM query bank against multiple models with grounding."""
-    _not_yet(3, "aeo simulate")
+    from aeo.cli_render import render_simulate_result
+    from aeo.crawl.fetch import ProductionFetcher
+    from aeo.observe.budget import BudgetExceeded
+    from aeo.orchestrate.driver import run_simulate as driver_run_simulate
+    from aeo.simulate.exceptions import (
+        BusinessNotFoundError,
+        NoUsableLLMClientsError,
+        VerticalConfigError,
+    )
+
+    if (url is None) == (domain is None):
+        console.print("[red]error:[/red] exactly one of --url or --domain is required")
+        raise typer.Exit(code=2)
+
+    requested = [m.strip() for m in models.split(",")] if models else None
+    fetcher = ProductionFetcher.default() if url else None
+
+    try:
+        run_id, result = asyncio.run(
+            driver_run_simulate(
+                url=url,
+                domain=domain,
+                vertical=vertical,
+                city=city,
+                state=state,
+                neighborhood=neighborhood,
+                fetcher=fetcher,
+                models=requested,
+                dry_run=dry_run,
+                yes=yes,
+                force=force,
+                max_depth=max_depth,
+                max_pages=max_pages,
+            )
+        )
+    except BusinessNotFoundError as e:
+        console.print(f"[red]not found:[/red] {e}")
+        raise typer.Exit(code=2) from e
+    except NoUsableLLMClientsError as e:
+        console.print(f"[red]no usable models:[/red] {e}")
+        raise typer.Exit(code=2) from e
+    except VerticalConfigError as e:
+        console.print(f"[red]bad vertical:[/red] {e}")
+        raise typer.Exit(code=2) from e
+    except BudgetExceeded as e:
+        console.print(f"[red]budget exceeded:[/red] {e}")
+        raise typer.Exit(code=2) from e
+
+    render_simulate_result(run_id, result, console)
 
 
 @app.command()

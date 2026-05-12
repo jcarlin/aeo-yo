@@ -2686,3 +2686,47 @@ This file is a living document. The expected cadence:
 - `pytest -q` (full suite) — 364 passed in 169s (+13 from 351: 10 normalizer + 3 new `test_no_stubs` cases for the 3 new provider files)
 
 **Next:** Phase 3c — concurrent runner, atomicity, budget pre-flight, auth-fail-fast, VCR e2e, LangGraph simulate node, driver, CLI, full gate (Tasks 13–22).
+
+---
+
+## Phase 3c Completion Log — 2026-05-12
+
+**Status:** DONE. Committed as `feat(phase-3c): concurrent runner + workflow + CLI`.
+
+**Tasks completed:**
+- [x] Task 13 — `simulate/models/__init__.py::build_clients` factory (key-gated, skip-missing default, raises `NoUsableLLMClientsError`; 4 tests).
+- [x] Task 14 — `simulate/runner.py` (asyncio.Semaphore-bounded fan-out, pre-flight estimate, budget caps, dry-run, snapshot-then-DB, error collection; 4 tests).
+- [x] Task 15 — `tests/integration/test_simulate_atomicity.py` (crash injected into `persist_simulation` → blob on disk, no row in DB; 1 test).
+- [x] Task 16 — `tests/integration/test_simulate_auth_failfast.py` (Perplexity 401 surface → exactly 1 attempt; 1 test).
+- [x] Task 17 — `tests/integration/test_simulate_budget_preflight.py` (per-run AND daily caps short-circuit before any HTTP; 2 tests).
+- [x] Task 6 — VCR infra: `pytest-recording>=0.13` in dev deps, `vcr_config` fixture in `tests/conftest.py`, `tests/fixtures/cassettes/simulate/` directory created; smoke test (3 tests).
+- [x] Task 19 — `orchestrate/workflow.py::make_simulate_node` + optional `simulate_*` kwargs in `build_graph`; 3 tests.
+- [x] Task 20 — `orchestrate/driver.py::run_simulate` with `--url` (full DAG) / `--domain` (cached) mutex, `BusinessNotFoundError` on unseen domain; 6 tests.
+- [x] Task 21 — `cli.py::simulate` rewired (was Phase-3 stub) + `cli_render.render_simulate_result`; 6 tests in `test_cli_simulate.py` + updated `test_cli_smoke.py` to point at `analyze` as next stub.
+
+**Tasks deferred:**
+- [ ] Task 18 — live VCR e2e cassette recording. **Why:** requires Anthropic+OpenAI+Gemini API keys (Perplexity per Open Decision #2). Infra is fully wired (`pytest-recording`, `vcr_config` fixture, cassette directory, `--record-mode` plumbing); when keys arrive, run `make live-record LIVE=1` (manual operation) then commit the cassette. CI replay is then free.
+
+**Deviations from plan:**
+1. **`build_graph` extended with optional `simulate_*` kwargs** instead of always wiring simulate. Original `run_crawl`/`run_audit` drivers don't pass simulate kwargs and still get the short DAG; `run_simulate` driver passes them and gets the long DAG. Cleaner than always running simulate (which would trigger LLM costs from any DAG call).
+2. **Simulate node looks up `business_id` from `state.business.domain`** via the session factory — `WorkflowState` doesn't carry `business_id` directly. The driver seeds the `BusinessRow` before invoking the graph, so the lookup succeeds.
+3. **Dry-run with `--url` skips crawl+audit entirely**, calls `run_simulate(dry_run=True)` directly. Rationale: dry-run is for cost estimation; crawl+audit aren't free of time even if free of $; the estimate doesn't need crawl content (the query bank reads vertical YAML, not crawl result).
+4. **URL-path live-run reconstructs `RunSimulateResult` from state + DB after the graph completes** because the simulate node only returns `simulation_results` to the LangGraph state (not the full result with estimate/projected_cost). The reconstruction uses `len(sims) // len(clients)` as queries_planned and re-runs `estimate_simple` post-hoc; this loses pre-flight estimate info but matches what the caller actually cares about (run_id + simulations + cost_total + errors count).
+5. **`simulate/runner.py` collects non-auth exceptions** (`except Exception as e:  # noqa: BLE001`) into the result's `errors` field; only `ProviderAuthError` is re-raised. Plan said "fail-fast on auth, collect others" — implemented as written.
+6. **Test `test_cli_simulate_no_usable_models`** uses `_wipe_keys_except(monkeypatch)` (all wiped) instead of `monkeypatch.delenv` to ensure pydantic-settings can't read a key from `.env` if one is present. Same pattern reused across 3c tests.
+7. **`tests/conftest.py` was extended** with `vcr_config`, `make_business`, `tmp_vertical_yaml`, `fake_client` fixtures (originally in `tests/unit/simulate/conftest.py`) so integration tests can use them too. Avoids duplication.
+
+**Gate verification (2026-05-12):**
+- `ruff check src/aeo tests` — clean
+- `ruff format --check src/aeo tests` — clean (138 files)
+- `mypy src/aeo` (strict) — clean (70 source files)
+- `pytest tests/test_no_stubs.py tests/test_invariants.py` — 73 passed (CLAUDE.md §15 invariants hold; new files registered)
+- `pytest -q` (full suite) — 395 passed in 170s (no regressions; +31 from 3b: 4 build_clients + 4 runner + 3 vcr + 1 atomicity + 1 auth + 2 budget + 3 sim_node + 6 driver + 6 cli + 1 no_stubs auto-discovery)
+
+**Not yet verified (require API keys / manual operation):**
+- Live smoke: `aeo simulate --url <real plumber> --vertical plumbing --city Denver --queries 40` end-to-end.
+- Cassette replay test (Task 18 deferred).
+- Per-PRD coverage gate: `pytest --cov` with ≥80% on `src/aeo/simulate/` and ≥90% on per-provider normalizers.
+- 5 random snapshot inspection (no live data to inspect yet).
+
+**Next:** Phase 4 — LLM-as-judge analysis. See `docs/PLAN.md §Phase 4`.
