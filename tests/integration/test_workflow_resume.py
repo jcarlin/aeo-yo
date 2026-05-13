@@ -29,11 +29,19 @@ class _OnceFailFetcher:
         self._wrapped = wrapped
         self._calls = 0
 
-    async def fetch(self, url: str, *, render: bool) -> RawFetch | None:
+    async def fetch(
+        self,
+        url: str,
+        *,
+        render: bool,
+        request_headers: dict[str, str] | None = None,
+    ) -> RawFetch | None:
         self._calls += 1
         if self._calls == 1:
             raise RuntimeError("simulated network failure")
-        return await self._wrapped.fetch(url, render=render)
+        return await self._wrapped.fetch(
+            url, render=render, request_headers=request_headers
+        )
 
 
 def _state_for(fixture: str, run_id: str) -> WorkflowState:

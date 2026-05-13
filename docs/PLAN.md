@@ -139,7 +139,7 @@ Ruff configured to fail on:
 
 ### Phase 0: Foundation
 ### Phase 1: Crawl + Orchestrator scaffold
-### Phase 2: Audit engine (10 checkers)
+### Phase 2: Audit engine (15 checkers — 10 core + 5 iAR-parity, see docs/IAR-PARITY-HYBRID-PLAN.md)
 ### Phase 3: LLM simulation (4 model clients + query bank + runner)
 ### Phase 4: Analysis (matcher + LLM-as-judge + hallucination)
 ### Phase 5: Competitive intel + leaderboard

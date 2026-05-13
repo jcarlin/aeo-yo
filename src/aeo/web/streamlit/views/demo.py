@@ -299,7 +299,7 @@ def _render_phase1_results(session: DemoSession) -> None:
             st.warning("Audit incomplete — see Run History for partial results.")
             return
 
-        band, color = fmt_band(audit.score_total)
+        band, color = fmt_band(audit.score_total, audit.score_max)
         st.markdown(
             f"<div style='font-size:42px; font-weight:600;'>"
             f"<span style='color:{color};'>{audit.score_total:.0f}</span>"
@@ -688,9 +688,13 @@ def _render_failed(session: DemoSession) -> None:
         st.code(session.last_error, language="text")
     st.write("")
 
+    phase = session.failed_phase or 1
+    can_retry = _can_retry(session, phase)
+
     col_a, col_b = st.columns([2, 2])
-    if col_a.button(_copy.DEMO_RETRY_CTA, type="primary", key="failed_retry"):
-        phase = session.failed_phase or 1
+    if not can_retry:
+        col_a.info("Session expired — please start a new demo.")
+    elif col_a.button(_copy.DEMO_RETRY_CTA, type="primary", key="failed_retry"):
         if phase == 1:
             session.step = "phase1_running"
             _persist_session(session)
@@ -707,6 +711,17 @@ def _render_failed(session: DemoSession) -> None:
     if col_b.button(_copy.DEMO_NEW_DEMO_TERTIARY_CTA, key="failed_new"):
         _reset_session()
         st.rerun()
+
+
+def _can_retry(session: DemoSession, phase: int) -> bool:
+    """All phases need url+vertical; later phases also need the prior run_id."""
+    if not (session.url and session.vertical):
+        return False
+    if phase >= 2 and not session.run_id_audit:
+        return False
+    if phase >= 3 and not session.run_id_sim:
+        return False
+    return True
 
 
 # ---------------------------------------------------------------------------
@@ -755,28 +770,41 @@ def _get_session() -> DemoSession:
     return session
 
 
+_QUERY_PARAM_FIELDS: tuple[tuple[str, str], ...] = (
+    ("run_audit", "run_id_audit"),
+    ("run_sim", "run_id_sim"),
+    ("url", "url"),
+    ("vertical", "vertical"),
+    ("city", "city"),
+    ("state", "state"),
+)
+
+
 def _persist_session(session: DemoSession) -> None:
     st.session_state["demo"] = session
     st.query_params["page"] = "demo"
     st.query_params["step"] = session.step
-    if session.run_id_audit:
-        st.query_params["run_audit"] = session.run_id_audit
-    else:
-        st.query_params.pop("run_audit", None)
-    if session.run_id_sim:
-        st.query_params["run_sim"] = session.run_id_sim
-    else:
-        st.query_params.pop("run_sim", None)
+    for param_key, field_name in _QUERY_PARAM_FIELDS:
+        value = getattr(session, field_name)
+        if value:
+            st.query_params[param_key] = value
+        else:
+            st.query_params.pop(param_key, None)
 
 
 def _hydrate_session_from_url_params() -> None:
     if "demo" in st.session_state:
         return
     step = st.query_params.get("step")
-    run_audit = st.query_params.get("run_audit")
-    run_sim = st.query_params.get("run_sim")
-    if not (step or run_audit or run_sim):
+    params = {
+        field_name: st.query_params.get(param_key)
+        for param_key, field_name in _QUERY_PARAM_FIELDS
+    }
+    if not (step or any(params.values())):
         return
+    # Validate URL before trusting it — drop if malformed.
+    if params.get("url") and _validate_url(params["url"]) is not None:
+        params["url"] = None
     valid_steps = {
         "phase1_form",
         "phase1_running",
@@ -789,15 +817,14 @@ def _hydrate_session_from_url_params() -> None:
     }
     st.session_state["demo"] = DemoSession(
         step=step if step in valid_steps else "phase1_form",  # type: ignore[arg-type]
-        run_id_audit=run_audit,
-        run_id_sim=run_sim,
+        **{k: v for k, v in params.items() if v is not None},
     )
 
 
 def _reset_session() -> None:
     st.session_state.pop("demo", None)
     st.session_state.pop("demo_worker_results", None)
-    for key in ("step", "run_audit", "run_sim"):
+    for key in ("step", *(param_key for param_key, _ in _QUERY_PARAM_FIELDS)):
         st.query_params.pop(key, None)
 
 

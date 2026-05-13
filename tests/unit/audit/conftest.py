@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from aeo.types.business import BusinessFacts
-from aeo.types.crawl import CrawlResult, Heading, PageSnapshot
+from aeo.types.crawl import CrawlResult, Heading, MarkdownProbe, PageSnapshot
 
 _MISSING: Any = object()
 
@@ -59,6 +59,10 @@ def make_crawl(
     sitemap_xml_content: str | None = None,
     agent_permissions_content: str | None = None,
     platform_id: str | None = "raw_html",
+    markdown_negotiation: MarkdownProbe | None = None,
+    web_bot_auth_directory_content: str | None = None,
+    mcp_server_card_content: str | None = None,
+    agent_skills_index_content: str | None = None,
 ) -> CrawlResult:
     if pages is _MISSING:
         pages = [make_page()]
@@ -81,4 +85,8 @@ def make_crawl(
         sitemap_xml_content=sitemap_xml_content,
         agent_permissions_content=agent_permissions_content,
         platform_id=platform_id,
+        markdown_negotiation=markdown_negotiation,
+        web_bot_auth_directory_content=web_bot_auth_directory_content,
+        mcp_server_card_content=mcp_server_card_content,
+        agent_skills_index_content=agent_skills_index_content,
     )

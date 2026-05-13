@@ -56,8 +56,8 @@ async def test_audit_node_runs_after_crawl(tmp_data_dir: Path) -> None:
     assert audit.run_id == "run-audit-1"
     # WordPress fixture has robots.txt + sitemap + JSON-LD → score should be > 30
     assert audit.score_total > 30.0
-    assert audit.score_max == 100.0
-    assert len(audit.check_results) == 10
+    assert audit.score_max == 119.0
+    assert len(audit.check_results) == 15
 
 
 async def test_audit_node_checkpoint_recoverable(tmp_data_dir: Path) -> None:

@@ -42,7 +42,7 @@ async def test_run_audit_persists_audit_and_check_result_rows(
     )
 
     assert audit.run_id == run_id
-    assert len(audit.check_results) == 10
+    assert len(audit.check_results) == 15
 
     biz = in_memory_db.query(BusinessRow).filter_by(domain="wordpress.example").one()
     assert biz.vertical == "plumbing"
@@ -51,6 +51,6 @@ async def test_run_audit_persists_audit_and_check_result_rows(
     audit_row = in_memory_db.query(AuditRow).filter_by(run_id=run_id).one()
     assert audit_row.score_total == pytest.approx(audit.score_total)
     assert audit_row.band == audit.band
-    # 10 CheckResult rows linked to this audit
+    # 15 CheckResult rows linked to this audit (10 PRD §8.2 + 5 iAR-parity)
     cr_count = in_memory_db.query(CheckResultRow).filter_by(audit_id=audit_row.id).count()
-    assert cr_count == 10
+    assert cr_count == 15

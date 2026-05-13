@@ -91,8 +91,8 @@ def _crawl_card() -> None:
 def _audit_card() -> None:
     st.subheader(_copy.TRIGGER_AUDIT_SUBHEADER)
     st.caption(
-        "Crawl + run the 10-checker rubric. Same as Step 1 of the Demo "
-        "page, exposed here for re-runs."
+        "Crawl + run the 15-checker rubric (10 core + 5 agent-readiness). Same as "
+        "Step 1 of the Demo page, exposed here for re-runs."
     )
     with st.form("audit_form"):
         url = st.text_input("URL", placeholder="https://example.com", key="audit_url")

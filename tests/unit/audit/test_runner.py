@@ -1,4 +1,4 @@
-"""Audit runner orchestrates the 10 checkers and produces an AuditResult.
+"""Audit runner orchestrates the 15 registered checkers and produces an AuditResult.
 
 A perfect input → exactly 100 points and band "Strong".
 A worst-case input (no auxiliary files, no JSON-LD, JS-only) sits in Critical.
@@ -119,10 +119,12 @@ def _perfect_crawl():
 
 def test_perfect_crawl_scores_one_hundred() -> None:
     audit = runner.run_audit(_perfect_crawl(), run_id="test")
+    # 100/119 (the 5 iAR-parity additions soft-warn at 0 since the fixture
+    # doesn't populate their new aux fields). 100/119 = 84% > 80% → Strong.
     assert math.isclose(audit.score_total, 100.0)
     assert audit.band == "Strong"
-    # All 10 checkers ran and emitted CheckResults.
-    assert len(audit.check_results) == 10
+    # All 15 registered checkers ran and emitted CheckResults.
+    assert len(audit.check_results) == 15
     assert {cr.checker_id for cr in audit.check_results} == {
         robots_txt.CHECKER_ID,
         llms_txt.CHECKER_ID,
@@ -134,8 +136,14 @@ def test_perfect_crawl_scores_one_hundred() -> None:
         sitemap.CHECKER_ID,
         nap_consistency.CHECKER_ID,
         agent_permissions.CHECKER_ID,
+        # iAR-parity additions (docs/IAR-PARITY-HYBRID-PLAN.md Part A).
+        "markdown_negotiation",
+        "content_signals",
+        "web_bot_auth",
+        "mcp_server_card",
+        "agent_skills_index",
     }
-    assert audit.score_max == 100.0
+    assert audit.score_max == 119.0
 
 
 def test_worst_case_lands_in_critical_band() -> None:
@@ -168,7 +176,7 @@ def test_run_audit_is_deterministic_for_same_input() -> None:
     ]
 
 
-def test_perfect_checker_points_sum_to_100() -> None:
-    """The 10 checkers must sum to exactly 100 points possible."""
+def test_checker_points_sum_to_registry_total() -> None:
+    """10 PRD §8.2 checkers (100 pts) + 5 iAR-parity additions (19 pts) = 119."""
     total_possible = sum(c.POINTS_POSSIBLE for c in runner.CHECKERS)
-    assert math.isclose(total_possible, 100.0)
+    assert math.isclose(total_possible, 119.0)

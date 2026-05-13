@@ -47,6 +47,37 @@ class PageSnapshot(BaseModel):
     token_count: int = 0
 
 
+class AuxFile(BaseModel):
+    """Auxiliary HTTP resource fetched alongside the crawl (robots.txt, well-known/*, etc.).
+
+    Wraps body + status + headers so header-aware checkers (markdown_negotiation,
+    future Web Bot Auth header inspection) have everything they need on the
+    CrawlResult without extra fetches. Body-only consumers reach `.body`.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    body: str
+    status_code: int
+    headers: dict[str, str] = Field(default_factory=dict)
+
+
+class MarkdownProbe(BaseModel):
+    """Result of a single `GET /` with `Accept: text/markdown`.
+
+    Drives the `markdown_negotiation` audit checker. Stored on CrawlResult
+    rather than fetched at check-time so the checker stays sync (per the
+    existing checker pattern).
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    status_code: int
+    content_type: str
+    body_starts_with_markdown_signal: bool
+    vary_accept: bool
+
+
 class CrawlResult(BaseModel):
     """Output of crawl/runner. Persisted via persist/snapshots + DB row."""
 
@@ -70,3 +101,9 @@ class CrawlResult(BaseModel):
     agent_permissions_content: str | None = None
     platform_id: str | None = None
     antibot_block: AntiBotBlock | None = None
+    # iAR-parity probes (Part A of docs/IAR-PARITY-HYBRID-PLAN.md). All None
+    # when the crawl didn't observe them; checkers handle the None case.
+    markdown_negotiation: MarkdownProbe | None = None
+    web_bot_auth_directory_content: str | None = None
+    mcp_server_card_content: str | None = None
+    agent_skills_index_content: str | None = None

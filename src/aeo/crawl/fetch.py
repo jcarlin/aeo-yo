@@ -33,19 +33,36 @@ class HttpxFetcher(BaseModel):
 
     timeout_seconds: float = 30.0
 
-    async def fetch(self, url: str, *, render: bool) -> RawFetch | None:
+    async def fetch(
+        self,
+        url: str,
+        *,
+        render: bool,
+        request_headers: dict[str, str] | None = None,
+    ) -> RawFetch | None:
         if render:
             # An HttpxFetcher cannot render JS; the orchestrator should route
             # render=True elsewhere (Crawl4AIFetcher).
             return None
         async with http_utils.async_session() as client:
-            return await _httpx_fetch(client, url, rendered=False)
+            return await _httpx_fetch(
+                client, url, rendered=False, request_headers=request_headers
+            )
 
 
-async def _httpx_fetch(client: httpx.AsyncClient, url: str, *, rendered: bool) -> RawFetch | None:
+async def _httpx_fetch(
+    client: httpx.AsyncClient,
+    url: str,
+    *,
+    rendered: bool,
+    request_headers: dict[str, str] | None = None,
+) -> RawFetch | None:
+    headers = {"User-Agent": user_agent()}
+    if request_headers:
+        headers.update(request_headers)
     start = time.monotonic()
     try:
-        response = await client.get(url, headers={"User-Agent": user_agent()})
+        response = await client.get(url, headers=headers)
     except httpx.HTTPError as exc:
         log.warning("httpx_fetch_failed", url=url, error=str(exc))
         return None
@@ -67,13 +84,20 @@ class Crawl4AIFetcher(BaseModel):
 
     wait_for: str | None = None
 
-    async def fetch(self, url: str, *, render: bool) -> RawFetch | None:
+    async def fetch(
+        self,
+        url: str,
+        *,
+        render: bool,
+        request_headers: dict[str, str] | None = None,
+    ) -> RawFetch | None:
         if not render:
             return None
         # Imported lazily so the heavy Crawl4AI/Playwright dependency only
         # loads when the CLI actually runs a live crawl.
         from crawl4ai import AsyncWebCrawler
 
+        extra_headers = dict(request_headers or {})
         start = time.monotonic()
         async with AsyncWebCrawler(verbose=False) as crawler:
             result = await crawler.arun(
@@ -81,6 +105,7 @@ class Crawl4AIFetcher(BaseModel):
                 user_agent=user_agent(),
                 wait_for=self.wait_for,
                 bypass_cache=True,
+                extra_headers=extra_headers or None,
             )
         elapsed_ms = int((time.monotonic() - start) * 1000)
         if not result.success:
@@ -94,7 +119,7 @@ class Crawl4AIFetcher(BaseModel):
             status_code=int(result.status_code or 200),
             rendered=True,
             fetch_duration_ms=elapsed_ms,
-            headers={},
+            headers=dict(getattr(result, "response_headers", None) or {}),
         )
 
 
@@ -115,8 +140,15 @@ class ProductionFetcher(BaseModel):
             no_js=HttpxFetcher(),
         )
 
-    async def fetch(self, url: str, *, render: bool) -> RawFetch | None:
-        return await (self.rendered if render else self.no_js).fetch(url, render=render)
+    async def fetch(
+        self,
+        url: str,
+        *,
+        render: bool,
+        request_headers: dict[str, str] | None = None,
+    ) -> RawFetch | None:
+        target = self.rendered if render else self.no_js
+        return await target.fetch(url, render=render, request_headers=request_headers)
 
 
 __all__ = ["Crawl4AIFetcher", "HttpxFetcher", "ProductionFetcher"]

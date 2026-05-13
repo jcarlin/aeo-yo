@@ -74,13 +74,15 @@ def fmt_run_id(uuid_hex: str | None) -> str:
     return f"{uuid_hex[:8]}…"
 
 
-def fmt_band(score: float) -> tuple[Band, str]:
+def fmt_band(score: float, max_score: float = 100.0) -> tuple[Band, str]:
     """Return the audit band and a color hint for the score.
 
     Delegates band assignment to :func:`aeo.audit.scoring.band_for` so UI
-    labels never drift from the canonical scoring rules.
+    labels never drift from the canonical scoring rules. `max_score` defaults
+    to 100 for back-compat with older Streamlit call sites; new callers should
+    pass `audit.score_max` so the bands rescale with the registry.
     """
-    band = band_for(score)
+    band = band_for(score, max_score=max_score)
     return band, _BAND_COLORS[band]
 
 

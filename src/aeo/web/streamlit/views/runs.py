@@ -216,7 +216,7 @@ def _render_audit_tab(audit: AuditRow | None, checks: list[CheckResultRow]) -> N
     if audit is None:
         st.info("No audit recorded for this run yet.")
         return
-    band, _color = fmt_band(audit.score_total)
+    band, _color = fmt_band(audit.score_total, audit.score_max)
     col_a, col_b = st.columns(2)
     col_a.metric("Score", f"{audit.score_total:.1f} / {audit.score_max:.0f}")
     col_b.metric("Band", band)

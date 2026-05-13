@@ -1,30 +1,41 @@
 """Composite AEO score and band classification (PRD §8.2).
 
-Bands:
-    81-100 -> Strong
-    61-80  -> Adequate
-    31-60  -> Poor
-    0-30   -> Critical
+Bands are percentage-aware so the iAR-parity expansion (10 → 15 checkers,
+100 → 119 max) can land without breaking the rubric:
+
+    >80% -> Strong
+    >60% -> Adequate
+    >30% -> Poor
+    else -> Critical
+
+`max_score(checkers)` replaces the old `MAX_SCORE` constant — it sums each
+registered checker's `POINTS_POSSIBLE` so future churn doesn't require touching
+every caller.
 """
 
 from __future__ import annotations
 
 from collections.abc import Iterable
+from types import ModuleType
 from typing import Literal
 
 from aeo.types.audit import CheckResult
 
-MAX_SCORE: float = 100.0
-
 Band = Literal["Critical", "Poor", "Adequate", "Strong"]
 
 
-def band_for(score: float) -> Band:
-    if score > 80.0:
+def max_score(checkers: Iterable[ModuleType]) -> float:
+    """Sum `POINTS_POSSIBLE` across every registered checker."""
+    return sum(float(c.POINTS_POSSIBLE) for c in checkers)
+
+
+def band_for(score: float, *, max_score: float) -> Band:
+    pct = (score / max_score) if max_score > 0 else 0.0
+    if pct > 0.80:
         return "Strong"
-    if score > 60.0:
+    if pct > 0.60:
         return "Adequate"
-    if score > 30.0:
+    if pct > 0.30:
         return "Poor"
     return "Critical"
 

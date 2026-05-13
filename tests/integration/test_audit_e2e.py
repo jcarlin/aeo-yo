@@ -36,7 +36,11 @@ async def _crawl_and_audit(fixture: str, url: str, run_id: str) -> AuditResult:
 @pytest.mark.usefixtures("tmp_data_dir")
 def test_wordpress_fixture_scores_in_adequate_or_better_band(tmp_data_dir: Path) -> None:
     audit = asyncio.run(_crawl_and_audit("wordpress", "https://wordpress.example/", "run-wp-aud"))
-    assert len(audit.check_results) == 10
+    assert len(audit.check_results) == 15
+    # WordPress fixture has robots.txt + sitemap + JSON-LD. The 5 iAR-parity
+    # additions soft-warn at 0 (no markdown probe in the fixture, no
+    # well-known files), so the bound is the same as before in absolute
+    # points — just expressed against a 119-pt scale now.
     assert audit.score_total >= 60.0, (
         f"WordPress fixture has robots.txt + sitemap + JSON-LD; "
         f"expected ≥ 60, got {audit.score_total}"
