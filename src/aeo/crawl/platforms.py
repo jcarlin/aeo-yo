@@ -2,9 +2,16 @@
 
 Detection is order-sensitive: profiles in `crawl_profiles.yaml` are tried
 top-to-bottom, and the first profile whose signatures match wins. The
-synthetic `raw_html` fallback is intentionally narrow — pages that match
-nothing raise `UnregisteredPlatformError` (Open Decision #5: refuse rather
-than ship garbage).
+`raw_html` profile is both the precise match for hand-rolled HTML (via its
+`fallback_requires` rule) and the unconditional last-resort fallback —
+when nothing else matches, `detect_platform` returns `"raw_html"` rather
+than raising.
+
+This reverses Open Decision #5 (refuse-on-unknown) as of May 2026: an audit
+of every consumer of `platform_id`/`PlatformProfile` showed nothing
+downstream branches on it, and `ground_truth.extract_business_facts` has
+regex fallbacks that work without platform-specific selectors. The gate
+was friction without safety — see docs/PLATFORM-DETECTION-FALLBACK-PLAN.md.
 """
 
 from __future__ import annotations
@@ -27,10 +34,12 @@ _TEL_LINK_RE = re.compile(r'<a[^>]+href=["\']tel:', flags=re.IGNORECASE)
 
 
 class UnregisteredPlatformError(Exception):
-    """Raised when no profile matches a fetched page.
+    """No longer raised at runtime by `detect_platform` (May 2026).
 
-    Carries the detected `<meta name="generator">` value (if any) so the
-    caller can write a useful diagnostic dump.
+    Retained as a type so any future strict-mode caller (batch QA, CI smoke)
+    can opt back into refusing unfingerprinted pages by checking for the
+    `"raw_html"` fallback themselves and raising this. Carries the detected
+    `<meta name="generator">` value (if any) for diagnostic dumps.
     """
 
     def __init__(self, *, generator: str | None, url: str | None = None):
@@ -88,7 +97,7 @@ def load_profiles(path: Path | None = None) -> dict[str, PlatformProfile]:
     return profiles
 
 
-def _read_generator(html: str) -> str | None:
+def read_generator(html: str) -> str | None:
     match = _GENERATOR_RE.search(html)
     return match.group(1).strip() if match else None
 
@@ -97,7 +106,7 @@ def _matches_known_signatures(profile: PlatformProfile, html: str, server: str) 
     sigs = profile.signatures
     if any(needle in html for needle in sigs.html_contains):
         return True
-    generator = _read_generator(html) or ""
+    generator = read_generator(html) or ""
     if any(generator.startswith(prefix) for prefix in sigs.meta_generator_prefix):
         return True
     return any(needle.lower() in server.lower() for needle in sigs.header_server_contains)
@@ -111,7 +120,7 @@ def _matches_fallback(profile: PlatformProfile, html: str) -> bool:
     if requires.tel_link and not _TEL_LINK_RE.search(html):
         return False
     if requires.no_unknown_generator:
-        gen = _read_generator(html)
+        gen = read_generator(html)
         if gen and gen != "":
             return False
     return True
@@ -126,8 +135,10 @@ def detect_platform(
 ) -> str:
     """Identify the publishing platform behind a fetched page.
 
-    Returns the platform_id of the first matching profile. Raises
-    `UnregisteredPlatformError` if no profile matches.
+    Returns the platform_id of the first matching profile. If no signature
+    matches and the precise `fallback_requires` check fails, falls back to
+    the `raw_html` profile so the crawl can continue with generic selectors.
+    Never raises — see the module docstring for the rationale.
     """
     profiles = profiles if profiles is not None else load_profiles()
     server = ""
@@ -150,4 +161,7 @@ def detect_platform(
     if fallback_id and fallback_profile and _matches_fallback(fallback_profile, html):
         return fallback_id
 
-    raise UnregisteredPlatformError(generator=_read_generator(html), url=url)
+    # Unconditional last resort. `raw_html` is the generic profile; if it
+    # isn't in the registry the configuration is broken and a KeyError
+    # downstream is the right signal.
+    return "raw_html"

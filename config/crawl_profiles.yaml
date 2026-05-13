@@ -18,7 +18,11 @@ wordpress:
     html_contains:
       - "wp-content/"
       - "wp-includes/"
-    header_server_contains: []
+      # `wp-json` covers WordPress.com Atomic / wpcloud-hosted sites where
+      # JS post-processing (WP Rocket, Otto/MetaSync) can strip wp-content
+      # references but the oEmbed/REST link tags in <head> survive.
+      - "wp-json"
+    header_server_contains: ["wpcloud"]
   requires_js: false
   wait_for: null
   ground_truth_selectors:

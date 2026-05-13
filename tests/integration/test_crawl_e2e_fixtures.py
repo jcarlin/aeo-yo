@@ -14,7 +14,6 @@ from pathlib import Path
 import pytest
 
 from aeo.crawl import ingest
-from aeo.crawl.platforms import UnregisteredPlatformError
 
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "sites"
 
@@ -103,13 +102,20 @@ async def test_cloudflare_challenge_recorded_not_crashed(tmp_data_dir: Path) -> 
     assert result.antibot_block.platform == "cloudflare"
 
 
-async def test_unregistered_platform_refuses_with_clear_error(tmp_data_dir: Path) -> None:
+async def test_unregistered_platform_falls_back_to_raw_html(tmp_data_dir: Path) -> None:
+    """An unknown CMS should crawl successfully under the raw_html profile.
+
+    Reversal of Open Decision #5: nothing downstream branches on platform_id,
+    so refusing on unknown was friction without safety. See
+    docs/PLATFORM-DETECTION-FALLBACK-PLAN.md.
+    """
     fetcher = _make_fixture_fetcher(["unregistered"])
-    with pytest.raises(UnregisteredPlatformError):
-        await ingest.crawl_site(
-            url=_file_url("unregistered"),
-            run_id="run-unreg",
-            fetcher=fetcher,
-            max_depth=0,
-            max_pages=1,
-        )
+    result = await ingest.crawl_site(
+        url=_file_url("unregistered"),
+        run_id="run-unreg",
+        fetcher=fetcher,
+        max_depth=0,
+        max_pages=1,
+    )
+    assert result.platform_id == "raw_html"
+    assert result.pages_succeeded >= 1

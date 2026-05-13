@@ -26,6 +26,13 @@ FIXTURES = Path(__file__).resolve().parents[2] / "fixtures" / "sites"
         ("duda", "duda"),
         ("react_spa", "react_spa"),
         ("raw_html", "raw_html"),
+        # WordPress-on-wpcloud fixture: rendered HTML has had wp-content/
+        # wp-json/wp-includes scrubbed by Otto/MetaSync, and the generator
+        # meta is not "WordPress". No known signature matches → must fall
+        # back to raw_html rather than refuse the page.
+        ("wordpress_wpcloud", "raw_html"),
+        # Synthetic "we don't know what this CMS is" fixture — same expectation.
+        ("unregistered", "raw_html"),
     ],
 )
 def test_detect_platform_classifies_each_fixture(fixture_dir: str, expected_platform: str) -> None:
@@ -40,11 +47,23 @@ def test_detect_platform_uses_response_headers_when_provided() -> None:
     assert platforms.detect_platform(html=minimal_html, headers=headers) == "squarespace"
 
 
-def test_detect_platform_raises_on_unregistered() -> None:
+def test_detect_platform_classifies_wpcloud_wordpress_via_server_header() -> None:
+    """WordPress.com Atomic / wpcloud-hosted sites should classify as wordpress via Server header."""
+    minimal_html = "<!DOCTYPE html><html><head><title>Hi</title></head><body>Hi</body></html>"
+    headers = {"Server": "WordPress.com (wpcloud)"}
+    assert platforms.detect_platform(html=minimal_html, headers=headers) == "wordpress"
+
+
+def test_detect_platform_falls_back_to_raw_html_when_unregistered() -> None:
+    """Unknown CMS + unknown generator → raw_html, not a raised exception.
+
+    Open Decision #5 (refuse-on-unknown) was reversed in May 2026: nothing
+    downstream branches on platform_id, and `raw_html` selectors + the
+    regex fallbacks in ground_truth.extract_business_facts are good enough
+    for a generic site. See docs/PLATFORM-DETECTION-FALLBACK-PLAN.md.
+    """
     html = (FIXTURES / "unregistered" / "index.html").read_text(encoding="utf-8")
-    with pytest.raises(platforms.UnregisteredPlatformError) as exc:
-        platforms.detect_platform(html=html)
-    assert "ObscureCMS" in str(exc.value) or "unregistered" in str(exc.value).lower()
+    assert platforms.detect_platform(html=html) == "raw_html"
 
 
 def test_load_profiles_returns_registered_keys() -> None:
